@@ -83,4 +83,4 @@ La Arduino Nano ESP32 ha la stessa forma della Nano, ma dentro è un'altra sched
 - la porta sul Mac è `/dev/cu.usbmodem...`; sul Raspberry diventa `/dev/ttyACM0` (il programma del robot la cerca già);
 - si carica `InoSensorRobusto2_ESP32/InoSensorRobusto2_ESP32.ino` (quello della Nano classica non si compila:
   usa il watchdog dell'ATmega);
-- non compilato da Claude (niente compilatore nella sessione): "Verifica" prima di "Carica".
+- **30/11: compilato e caricato dal prof, funziona al banco** (senza sensori: righe di 10 zeri, 20 al secondo).
