@@ -11,6 +11,7 @@ laser1,laser2,laser3,rotta,rollio,beccheggio,switch1,switch2,(9o valore),(10o va
 |---|---|
 | `InoSensorRobusto/` | lo sketch del 21/10, così come il prof l'ha mandato il 28/11 ("dovrebbe essere questo") |
 | `InoSensorRobusto2/` | la versione nuova del 28/11: stessa riga di 10 valori, il Raspberry non va cambiato |
+| `InoSensorRobusto2_ESP32/` | la stessa versione per la **Arduino Nano ESP32** (30/11): leggere "Nano ESP32" in fondo prima di montarla |
 
 ## Cosa c'è di nuovo in InoSensorRobusto2 (segnato nel codice con `[ARDUINO n]`)
 
@@ -68,3 +69,18 @@ dmesg | grep -i -E "usb|ttyUSB|voltage" | tail -20
 
 Dalla V63 il programma del robot si accorge, ferma i motori e riapre la porta da solo (in cabina "ARDUINO STACCATO" e
 poi "(riconnesso 1x)").
+
+## Nano ESP32 (30/11)
+
+La Arduino Nano ESP32 ha la stessa forma della Nano, ma dentro è un'altra scheda:
+
+- **lavora a 3,3 V e i suoi pin NON sopportano 5 V.** I laser e il BNO055 vanno alimentati dal pin **3.3V**, così
+  anche SDA/SCL restano a 3,3 V. Se oggi i sensori prendono 5 V, montandola così si rovina la scheda. Prima di
+  montarla Gabriel deve controllare con il tester la tensione su VCC dei sensori e su SDA/SCL;
+- dove la Nano classica ha **5V** la Nano ESP32 ha **VBUS** (5 V solo quando è collegata all'USB);
+- nell'IDE: **Strumenti > Scheda > Arduino ESP32 Boards > Arduino Nano ESP32** (prima installare il pacchetto
+  "Arduino ESP32 Boards" da Gestione schede) e **Strumenti > Pin Numbering > By Arduino pin (default)**;
+- la porta sul Mac è `/dev/cu.usbmodem...`; sul Raspberry diventa `/dev/ttyACM0` (il programma del robot la cerca già);
+- si carica `InoSensorRobusto2_ESP32/InoSensorRobusto2_ESP32.ino` (quello della Nano classica non si compila:
+  usa il watchdog dell'ATmega);
+- non compilato da Claude (niente compilatore nella sessione): "Verifica" prima di "Carica".
