@@ -1,13 +1,13 @@
 # ClaudeRob – Changelog
 
 Robot RoboCup Junior Rescue Line – IISS "Erodoto di Thurii", Cassano allo Ionio
-Versione attuale: **ClaudeRob V63** (28 novembre 2026)
+Versione attuale: **ClaudeRob V64** (1 dicembre 2026)
 
 Questo file riassume, versione per versione, cosa è cambiato e perché. Il dettaglio tecnico di ogni
-modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 152) e nel codice è
+modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 156) e nel codice è
 segnata con un commento `# [FIX n]`, così si ritrova subito con "Cerca" in Notepad++.
 
-Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V63` (oppure `./avvia.sh`).
+Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V64` (oppure `./avvia.sh`).
 Nella cartella vanno copiate anche le 4 cartelle dei modelli YOLO (`best_ncnn_model_...`), che non
 sono nello zip.
 
@@ -78,8 +78,88 @@ sono nello zip.
 | V61 | La scatola dell'ostacolo non è più presa per l'ingresso dell'arena; ostacolo aggirato dall'altro lato se c'è il bordo della pista |
 | V62 | Salti finti della bussola tolti (la svolta a sinistra al verde non si rovina più); uscita dall'arena in discesa riconosciuta |
 | V63 | Arduino che si stacca: motori fermi e porta riaperta da sola; stato dell'Arduino in tempo reale nella cabina |
+| V64 | Uscita dall'arena: fermo appena fuori sulla linea giusta, uscita cercata prima con la camera; argento preso di sbieco all'ingresso non più scambiato per un'interruzione |
 
 ---
+
+## V64 – 1 dicembre 2026
+
+**Issue #73.** Dalle scatole nere V63 del 01/12 (11:15-11:35, in `ScatoleNere/` le run delle 11:19, 11:24 e 11:35) e da quello
+che ha visto il prof: "trova l'uscita, il robot effettivamente esce ma avanza molto e attiva nuovamente la modalità seguilinea
+quando si trova su una piastrella che non è più quella subito dopo l'uscita ... Durante la ricerca dell'uscita il robot perde
+troppo tempo nel giro dell'arena ... Nella situazione in cui ingresso e uscita sono sullo stesso lato dell'arena divisi solo da
+una singola guida facciamo fatica". La linea dopo l'uscita, nella pista della scuola, gira subito.
+
+**FIX 153 – uscita corta: fermo appena fuori, sulla linea che parte dall'uscita.** 11:24, 548-570 s: vista la striscia nera, il
+robot passa la porta andando dritto a velocità 68 per 3,1 s (circa 45 cm, la piastrella è di 30), "la linea non si vede", gira
+di 30 gradi, trova la linea di un'altra piastrella e dopo 3 s vede l'argento dell'ingresso. La linea che porta via dall'arena
+parte proprio dalla striscia d'uscita: ora, uscendo, appena la striscia è passata sotto la camera (non si vede più) e la camera
+vede la linea, il robot si ferma e parte il seguilinea. Se la linea non si vede, si ferma al massimo `USCITA_DOPO_STRISCIA_CM`
+(20) dopo la striscia; tutta l'uscita è lunga al massimo `USCITA_MAX_CM` (35). Interruttore `USCITA_CORTA`.
+
+**FIX 154 – l'uscita trovata con la camera ora si passa davvero.** 11:35, 474-483 s: "Arrivato alla porta", "Uscito storto",
+"Uscita confermata" in 1,3 s, poi il seguilinea, ancora dentro la porta, prende la linea che va all'ingresso lì accanto, vede
+l'argento e fa dietrofront. Era un errore della V38 (FIX 103): `TrovaUscitaIA` chiamava `EsciDallaPorta(rotta_porta, TipoAzione)`,
+ma da allora `EsciDallaPorta` vuole (rotta, DURATA): con TipoAzione = 0 il robot "usciva" in 0 secondi, senza guardare il
+pavimento. Ora esce con `EsciControllando` come dal giro dei muri (argento = ingresso, torna dentro; nero = uscita, si
+squadra e passa). Interruttore `USCITA_CAMERA_ESCI_BENE`.
+
+**FIX 155 – uscita: prima si guarda con la camera, poi i muri.** Il giro dei muri ha impiegato 73 s (11:24) e 165 s (11:35:
+passato l'ingresso, ha saltato l'uscita lì accanto e non l'ha trovata). Ora, dopo l'ultima pallina, il robot gira sul posto a
+passi di `USCITA_GUARDA_PASSO` (45) gradi e con il modello Exit3 della camera arena (0 = uscita, 1 = ingresso) si segna dove
+vede l'USCITA (`UscitaConLaCamera`, `WebCam.PorteViste`). Poi ci va guardando il pavimento (`VaiAllUscitaVista`):
+- striscia NERA sotto il muso: esce (come prima, con il FIX 153);
+- ARGENTO: era l'ingresso, torna indietro e prova l'altra porta vista (al massimo `USCITA_GUARDA_TENTATIVI`, 2);
+- muro davanti, i tre laser fermi per 3 s (incastrato) o `USCITA_GUARDA_MAX_S` (20 s) passati: giro dei muri come prima.
+Se la camera non vede nessuna uscita: giro dei muri come prima. Interruttore `USCITA_GUARDA_PRIMA`.
+
+**FIX 156 – l'argento preso di sbieco non è un'interruzione.** 11:18 a 21 s, 11:19 a 86 s, 11:35 a 82 e 100 s: il robot arriva
+all'ingresso a metà curva, YOLO vede la fine della linea contro la striscia argento di traverso e dice "Di" (interruzione,
+0,83-0,89); il robot "attraversa il vuoto" verso l'arena e il prof lo ferma: 4 LoP. Fermo, subito dopo, YOLO vedeva "In" al
+100% (nei fotogrammi della scatola nera la linea finisce contro la striscia argento). Ora a fine nastro, prima di attraversare,
+il robot riguarda da fermo (3 foto; se non basta arretra di `GAP_ARGENTO_INDIETRO_S` e riguarda): argento in 2 foto su 3 = è
+l'ingresso e lo prova come quando la linea finisce dopo l'argento (FIX 75). Interruttore `GAP_ARGENTO_CONTROLLO`.
+
+**Prove.**
+- `prova_uscita_arena.py` (arena con ingresso e uscita sullo stesso muro, divisi da un pezzo di muro):
+
+| Modo | V63 | V64 |
+|---|---|---|
+| normale | uscita 53 s dopo l'ultima pallina, seguilinea parte 25 cm oltre il muro, arrivo 227 s | uscita 46 s, seguilinea parte appena fuori, arrivo 218 s |
+| gira_subito (linea che gira subito dopo l'uscita) | uscita 53 s, 25 cm, arrivo 230 s | uscita 46 s, appena fuori, arrivo 215 s |
+| di_sbieco (YOLO dice "Di" sull'argento lontano) | **bloccata** a 100 s, 0 palline | entra ("a fine nastro vedo la striscia ARGENTO"), 3 palline, arrivo 220 s |
+| confusa (la camera chiama "uscita" anche l'ingresso) | uscita 53 s, arrivo 227 s | va all'ingresso, vede l'argento, torna e prova l'altra porta: uscita 86 s, arrivo 258 s |
+
+- Batteria (seme 1): uscita dopo l'ultima pallina e arrivo.
+
+| Pista | V63 | V64 |
+|---|---|---|
+| arena_parete | 53 s, arrivo 227 s | 46 s, arrivo 218 s |
+| arena | 95 s, arrivo 265 s | 71 s, arrivo 238 s |
+| gara | 99 s, arrivo 352 s | 71 s, arrivo 325 s |
+| scuola | 40 s, arrivo 252 s | 54 s, arrivo 253 s |
+| lunga | arrivo 465 s | arrivo 473 s |
+| rcj2026 | arrivo 391 s, 0 LoP | arrivo 401 s, 0 LoP |
+| scuola_nuova 1 / 2 | arrivo 283 s / 312 s (1 LoP) | arrivo 296 s / 325 s (1 LoP) |
+| contorto | tempo scaduto | tempo scaduto |
+
+  Nessun errore Python, stesse LoP, sempre all'arrivo. Il giro sul posto con la camera costa circa 14 s: dove nel simulatore il
+  giro dei muri è già svelto (scuola, rcj2026, scuola_nuova) la V64 arriva 1-13 s dopo; dove è lento (arena, gara) prima. Sul
+  robot vero il giro dei muri è molto più lento che nel simulatore (73 e 165 s il 01/12).
+- Nel simulatore (rcj2026) andando verso l'uscita vista il robot si è incastrato con il fianco contro lo stipite: dopo 3 s di
+  laser fermi passa al giro dei muri ed esce.
+- `controlla_versione.py` e `confronta_simulatore.py`: OK.
+
+**Sul robot.** Impronta nella scatola nera e in `controlla_versione.py`. Guardare:
+- "Uscita: con la camera vedo l'USCITA verso ... gradi" e poi "Striscia NERA sotto il muso";
+- "Uscita: la striscia nera è passata sotto la camera da ... cm, vedo la linea: parto da qui";
+- "Ingresso: a fine nastro vedo la striscia ARGENTO".
+Se peggio: `USCITA_GUARDA_PRIMA = False` (giro dei muri come la V63), `USCITA_CORTA = False`, `GAP_ARGENTO_CONTROLLO = False`.
+Il modello Exit3 sul robot vero l'01/12 ha riconosciuto bene ingresso (11:35, 363 s) e uscita (11:24, 548 s); se scambia le
+porte il pavimento lo corregge (argento = torna indietro), ma si perde tempo.
+
+**Ancora aperto (dalle stesse scatole nere):** la pallina nera ripresa 5 volte dallo stesso punto (11:24, 369-443 s); i 1-2
+"tocco lo stipite" a ogni ingresso; con lo switch spento durante l'ingresso il programma scrive comunque "Sono entrato".
 
 ## V63 – 28 novembre 2026
 
