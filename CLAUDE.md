@@ -295,10 +295,6 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   riavvii dei sensori, nella scatola nera primo numero di `tilt`; watchdog spento, si accende solo col bootloader nuovo). Non compilato
   qui (niente arduino-cli): "Verifica" nell'IDE. Da capire: InoSensorRobusto manda anche a switch spento, ma nelle scatole nere a
   switch spento l'Arduino tace → forse sulla Nano c'è un altro sketch (prova in `Arduino/LEGGIMI.md`).
-  30/11: la Nano clone (CH340, VID 1A86) non si carica né con Old Bootloader né senza ("not in sync", resp 0x00/0x13/0xf4:
-  forse bootloader mancante). Il prof prova una **Arduino Nano ESP32**: `Arduino/InoSensorRobusto2_ESP32/` (senza watchdog e timeout
-  flag dell'ATmega, `Wire.setTimeOut(25)`), **caricata e funzionante al banco** (righe di 10 zeri senza sensori). Sul robot: sensori a
-  **3,3 V** (i pin dell'ESP32 non reggono 5 V), "5V" della Nano = "VBUS" sull'ESP32, porta `/dev/ttyACM0` (già cercata da Python).
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
