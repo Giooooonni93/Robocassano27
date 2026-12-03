@@ -13,6 +13,7 @@ Controlli (le regole di CLAUDE.md e COME_LAVORARE.md):
   3. la versione contiene TUTTI i [FIX n] delle altre versioni nel repository ("ogni versione nuova contiene tutte
      le precedenti": il 12/11 la V47 non aveva il FIX 112 della V46 e nessuno se n'era accorto);
   4. ci sono CHANGELOG.md e LEGGIMI_MODIFICHE.md, con fine riga CRLF, e parlano dell'ultimo FIX;
+     (avviso, non errore) il README.md del repository nomina la versione;
   5. con --base: la pull request non modifica le cartelle delle versioni già unite.
 Stampa anche l'impronta (la stessa della scatola nera). Esce con 1 se qualcosa non va.
 """
@@ -106,6 +107,14 @@ def main():
             errori.append(f"{doc}: {lf_soli} righe senza CRLF (Windows): vanno salvate con fine riga CRLF")
         if ultimo is not None and f"{ultimo}".encode() not in dati:
             avvisi.append(f"{doc} non nomina il FIX {ultimo}")
+
+    # 4bis. il README della pagina del repository (dal 02/12: era fermo alla V45 dal 12/11 e nessuno se n'era accorto).
+    # Solo un avviso: il README non deve bloccare una versione del robot.
+    readme = os.path.join(RADICE, "README.md")
+    if os.path.exists(readme):
+        testo = open(readme, encoding="utf-8").read()
+        if f"ClaudeRob V{n}" not in testo and f"ClaudeRob_V{n}" not in testo:
+            avvisi.append(f"README.md non nomina la ClaudeRob V{n}: aggiorna intestazione, \"Sul campo\" e \"Cosa c'è qui\"")
 
     # 5. versioni vecchie non toccate
     if base:

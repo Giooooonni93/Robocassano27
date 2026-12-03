@@ -20,7 +20,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
-6. Aggiornare `VERSIONE = "ClaudeRob V<n>"` in `ViennaDataConf.py`. Parametri nuovi solo in `ViennaDataConf.py`,
+6. Aggiornare `VERSIONE = "ClaudeRob V<n>"` in `ViennaDataConf.py` e il **`README.md`** del repository (intestazione, badge,
+   numero di FIX, "Sul campo" con le run vere, "Cosa c'è qui"; dal 02/12: era fermo alla V45, `controlla_versione.py` avvisa). Parametri nuovi solo in `ViennaDataConf.py`,
    letti con `getattr(RwdConf, "NOME", valore_di_riserva)`.
 7. Prima di consegnare: provare la versione nel simulatore (vedi sotto) e confrontarla con la precedente.
    Consegna: cartella + zip `ClaudeRob_V<n>.zip` in `02_Robotica`.

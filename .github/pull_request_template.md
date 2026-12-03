@@ -33,5 +33,6 @@ Versione: V__ · FIX: ___ · Issue: #__ · Parte dalla: V__ (l'ultima unita in `
 - [ ] `VERSIONE` aggiornata in `ViennaDataConf.py`
 - [ ] `CHANGELOG.md` e `LEGGIMI_MODIFICHE.md` aggiornati (fine riga CRLF)
 - [ ] `CLAUDE.md` aggiornato ("ultima" versione, "ultimo FIX", storia)
+- [ ] `README.md` aggiornato (versione, numero di FIX, "Sul campo" con le run vere)
 - [ ] Se un'altra versione è stata unita nel frattempo: rifatta partendo da quella, prove rifatte
 - [ ] So spiegare questa modifica a voce, senza leggere il codice
