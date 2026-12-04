@@ -132,10 +132,11 @@ scatta (attraverso la porta non vede niente). Ora, passando la porta d'uscita, s
 per 60 s alla porta, con il FIX 159 arrivo a 312 s.
 Interruttore `USCITA_IMMAGINE_FERMA`.
 
-**Prove.** `confronta_simulatore.py` (contorno spento): CONFRONTO_QUI. `prova_uscita_arena.py` normale e di_sbieco = V64;
+**Prove.** `confronta_simulatore.py` (contorno spento): scuola_nuova 1-2, scuola 1, rcj2026 1 **identiche** alla V64 (i FIX 158 e 159
+scattano solo con la camera ferma o il robot incastrato). `prova_uscita_arena.py` normale e di_sbieco = V64;
 `prova_ostacolo_muso.py` e `prova_ostacolo_bordo.py` destra/sinistra: arrivo, non cade. `controlla_versione.py`: OK.
 
-**Sul robot.** Impronta IMPRONTA_QUI. Se la camera arena si ferma: "CAMERA ARENA FERMA" in cabina e nella scatola nera, il robot
+**Sul robot.** Impronta `afe4eaeb1aaee538`. Se la camera arena si ferma: "CAMERA ARENA FERMA" in cabina e nella scatola nera, il robot
 cerca l'uscita lungo i muri. Uscendo, "Uscita: l'immagine della camera linea non cambia ... sono fermo contro lo stipite". Se
 peggio: `CAM_ARENA_TEMPO_MAX = False`, `USCITA_IMMAGINE_FERMA = False`.
 
