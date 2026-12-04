@@ -1,13 +1,13 @@
 # ClaudeRob – Changelog
 
 Robot RoboCup Junior Rescue Line – IISS "Erodoto di Thurii", Cassano allo Ionio
-Versione attuale: **ClaudeRob V64** (1 dicembre 2026)
+Versione attuale: **ClaudeRob V65** (4 dicembre 2026)
 
 Questo file riassume, versione per versione, cosa è cambiato e perché. Il dettaglio tecnico di ogni
-modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 156) e nel codice è
+modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 159) e nel codice è
 segnata con un commento `# [FIX n]`, così si ritrova subito con "Cerca" in Notepad++.
 
-Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V64` (oppure `./avvia.sh`).
+Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V65` (oppure `./avvia.sh`).
 Nella cartella vanno copiate anche le 4 cartelle dei modelli YOLO (`best_ncnn_model_...`), che non
 sono nello zip.
 
@@ -79,8 +79,65 @@ sono nello zip.
 | V62 | Salti finti della bussola tolti (la svolta a sinistra al verde non si rovina più); uscita dall'arena in discesa riconosciuta |
 | V63 | Arduino che si stacca: motori fermi e porta riaperta da sola; stato dell'Arduino in tempo reale nella cabina |
 | V64 | Uscita dall'arena: fermo appena fuori sulla linea giusta, uscita cercata prima con la camera; argento preso di sbieco all'ingresso non più scambiato per un'interruzione |
+| V65 | La camera arena che si ferma non blocca più il programma; uscendo, robot incastrato contro lo stipite riconosciuto; ostacolo seguendo il contorno col laser (da provare, spento) |
 
 ---
+
+## V65 – 4 dicembre 2026
+
+**Issue #76.** Dalle scatole nere V64 del 03-04/12 e dal prof: "quando aggira l'ostacolo fa un giro troppo largo, sfruttiamo
+meglio i sensori laser". La V65 la fa Claude, la versione di Gioele diventa la V66 (decisione del prof, 04/12).
+
+**Camera della linea dopo la modifica (lente della Camera Module 3 Wide sulla camera nuova).** Confronto delle immagini delle
+scatole nere: stesso campo visivo (linea larga 23 pixel, prima 24), stesso verso (non specchiata: il robot gira dalla stessa
+parte di prima rispetto a dove vede la linea), taratura come prima (soglia 115-119, nero V=52-54, "VISTA OK"), un po' meno
+nitida (misura di nitidezza 139 contro 189): forse il fuoco a 8,3 cm non è perfetto con la lente spostata (`TaraNero.py`).
+04/12 10:16: giroscopio bloccato dal secondo 67 al 109 (BNO055: hardware).
+
+**FIX 157 – ostacolo seguendo il contorno col laser laterale (interruttore SPENTO, da provare sul robot).** 04/12 10:16: tre
+aggiramenti da 16,6, 23 e 22,5 s. Il programma fa un rettangolo: lato, poi altri 0,9 s, 90 gradi, lato, altri 0,3 + 0,6 s, 80
+gradi...; i laser dicono solo "c'è / non c'è più", e 2 volte su 3 una rotazione si è bloccata contro l'ostacolo. Con
+`OST_SEGUI_CONTORNO = True` (`SeguiContornoOstacolo`), dopo la prima rotazione il robot avanza a passi tenendo l'ostacolo a
+`OST_CONTORNO_CM` (9) col laser laterale, correggendo con piccole rotazioni sul posto; quando lo perde (spigolo) va ancora un
+poco dritto e poi ruota verso di lui a passi di 15 gradi finché lo rivede; la linea vale dopo 135 gradi girati intorno e con
+l'ostacolo non davanti. Restano il bordo della pista (FIX 148, ora per tutto il giro), "spingo contro qualcosa", e ci sono i
+controlli per lo spigolo che tocca (rotazione che non va, rotta e laser fermi 2 s).
+
+Nel simulatore i risultati sono **misti**, per questo è spento:
+
+| Prova (`prova_ostacolo_contorno.py`) | V64 (rettangolo) | V65 con il contorno |
+|---|---|---|
+| gara, semi 1-3 | 15,8-16,2 s, fino a 21-22 cm dall'ostacolo | 15,1-17,5 s, fino a 20 cm |
+| gara, ostacolo 20 x 20 cm, semi 1-2 | 24,8 e 25,7 s | 23,7 s (urto, poi linea persa) e 15,7 s |
+| rcj2026, semi 1-2 (linea diagonale) | 18,8 e 17,8 s | 26,5 e 29,4 s |
+| bordo della pista a destra / sinistra | non cade / non cade | non cade / non cade |
+
+Il simulatore ha un laser laterale sottile (quello vero è un cono) e un ostacolo di 10 x 10 cm (la scatola vera è più
+grande): seguire il contorno è più difficile che sul robot. **Da provare sul robot** mettendo `OST_SEGUI_CONTORNO = True`: nella
+scatola nera "Ostacolo: lo seguo col laser ... a 9 cm" e "Ostacolo: linea ritrovata dopo ... s, girato di ... gradi".
+
+**FIX 158 – la camera arena che si ferma non blocca più il programma.** 03/12 15:32 (V64): nella scatola nera nessun campione
+dal secondo 11 al 3173 (programma fermo 53 minuti), il giorno del "Camera frontend has timed out". `CamAr.capture_array()`
+aspettava la foto per sempre (14 punti nel programma). Ora ogni foto si chiede in un thread e si aspetta al massimo
+`CAM_ARENA_TIMEOUT_S` (1,5 s): se non arriva, "CAMERA ARENA FERMA", immagine nera e ricerca dell'uscita lungo i muri.
+Prova (`prova_cam_ferma`, camera arena bloccata davvero dal secondo 150 nell'arena con ingresso e uscita sullo stesso muro):
+V64 si pianta (fermata dopo 240 s reali), V65 "CAMERA ARENA FERMA", giro dei muri, uscita a 189 s, arrivo. Interruttore
+`CAM_ARENA_TEMPO_MAX`. Se si ferma la camera della linea, invece, il robot resta fermo: va controllato il cavo.
+
+**FIX 159 – uscendo, robot incastrato contro lo stipite riconosciuto.** Trovato nel simulatore provando la V65 (gara, seme 1,
+259-320 s): arrivato alla porta di sbieco, il robot esce col centro sullo stipite; uno spigolo si incastra, la camera ha già
+passato la striscia e vede la linea ("Uscita confermata"), il seguilinea spinge per 60 s. Il "non avanzo" del laser davanti non
+scatta (attraverso la porta non vede niente). Ora, passando la porta d'uscita, se l'immagine della camera linea resta uguale per
+`USCITA_IMMAGINE_FERMA_S` (1,2 s) è "non avanzo": arretra, si sposta e riprova. Gara, seme 1: senza il FIX 159 bloccato
+per 60 s alla porta, con il FIX 159 arrivo a 312 s.
+Interruttore `USCITA_IMMAGINE_FERMA`.
+
+**Prove.** `confronta_simulatore.py` (contorno spento): CONFRONTO_QUI. `prova_uscita_arena.py` normale e di_sbieco = V64;
+`prova_ostacolo_muso.py` e `prova_ostacolo_bordo.py` destra/sinistra: arrivo, non cade. `controlla_versione.py`: OK.
+
+**Sul robot.** Impronta IMPRONTA_QUI. Se la camera arena si ferma: "CAMERA ARENA FERMA" in cabina e nella scatola nera, il robot
+cerca l'uscita lungo i muri. Uscendo, "Uscita: l'immagine della camera linea non cambia ... sono fermo contro lo stipite". Se
+peggio: `CAM_ARENA_TEMPO_MAX = False`, `USCITA_IMMAGINE_FERMA = False`.
 
 ## V64 – 1 dicembre 2026
 

@@ -553,7 +553,7 @@ USCITA_GUARDA_TENTATIVI = 2       # [FIX 155] quante porte viste provo (se la pr
 GAP_ARGENTO_INDIETRO_S = 0.3      # [FIX 156] a fine nastro, se non vedo l'argento, arretro tanti secondi e riguardo
 
 # ---------------- [FIX 157-158] V65: ostacolo col laser, camera arena ferma ----------------
-OST_SEGUI_CONTORNO = True         # [FIX 157] interruttore: aggira l'ostacolo seguendone il contorno col laser laterale (False = rettangolo della V64)
+OST_SEGUI_CONTORNO = False        # [FIX 157] interruttore: True = aggira l'ostacolo seguendone il contorno col laser laterale (DA PROVARE sul robot: nel simulatore risultati misti); False = rettangolo della V64
 OST_CONTORNO_CM = 9               # [FIX 157] distanza da tenere dall'ostacolo col laser laterale (cm)
 OST_CONTORNO_KP = 3.0             # [FIX 157] gradi di rotazione per ogni cm di differenza dalla distanza voluta
 OST_CONTORNO_STERZO_MAX = 25      # [FIX 157] rotazione massima di una correzione (gradi)

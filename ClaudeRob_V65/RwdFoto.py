@@ -1654,7 +1654,7 @@ def OstAutDet(Verso=1): # Verso assume valori -1 e 1 e definisce il lato di agir
     if not UltimaRotazioneOk:                       # [FIX 90] da questo lato non riesco nemmeno a girarmi
         print("Ostacolo: non riesco a girarmi da questo lato (tocco qualcosa)")
         return TornaIndietroOst(rotta0)
-    if getattr(RwdConf, "OST_SEGUI_CONTORNO", True):
+    if getattr(RwdConf, "OST_SEGUI_CONTORNO", False):
         # [FIX 157] intorno all'ostacolo seguendone il contorno col laser laterale (prima: un rettangolo a tempo)
         esito = SeguiContornoOstacolo(Verso, rotta0, rotta)
         if esito == "bloccato":
