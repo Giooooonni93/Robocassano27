@@ -1,0 +1,60 @@
+{
+  "repository": {
+    "full_name": "Giooooonni93/Robocassano27",
+    "baseline_commit": "77f755c3894c0481cfa938359b4186d8a2a06ff1",
+    "robot_controller": "ClaudeRob_V62",
+    "simulator_baseline": "ClaudeRob_Simulatore_V32",
+    "simulator_experiment": "ClaudeRob_Simulatore_V33"
+  },
+  "auto_update": {
+    "enabled": true,
+    "branch": "main",
+    "timeout_s": 10,
+    "scope": "controller_only"
+  },
+  "experiment": {
+    "runs": 100,
+    "scenario": "rcj2027_random",
+    "seed_start": 1000,
+    "tmax_s": 480,
+    "workers": 1,
+    "output_dir": "risultati_lotti"
+  },
+  "rules": {
+    "geometry_profile": "RoboCupJunior Rescue Line Rules 2027 final",
+    "local_exception_source": null,
+    "scoring_profile": "V32/2026",
+    "scoring_is_2027_official": false
+  },
+  "per_run_seeds": {
+    "physical": "seed_start + run_index",
+    "realism": "seed_start + run_index",
+    "map": "seed_start + run_index",
+    "llm": null
+  },
+  "llm": {
+    "adapter_status": "NOT_IMPLEMENTED",
+    "backend": null,
+    "model_id_exact": null,
+    "temperature": null,
+    "prompt_sha256": null
+  },
+  "end_of_batch_artifact": {
+    "one_outer_zip": true,
+    "contains_nested_replay_zip": true,
+    "contains_nested_blackbox_zip": true,
+    "contains_map_png_and_json_per_run": true,
+    "contains_per_run_outcomes": true,
+    "contains_statistical_summary": true,
+    "contains_sha256_manifest": true
+  },
+  "calibration": {
+    "status": "SIMULATOR_HYPOTHESES_NOT_PHYSICAL_VALIDATION",
+    "notes": [
+      "Every map is deterministic for its map seed.",
+      "The V33 map generator reuses V32 tile-layout templates and randomizes evacuation-zone arrangement.",
+      "Regional organizer exceptions must be recorded in local_exception_source.",
+      "The existing V32/V33 scoring engine has not been upgraded to official 2027 scoring."
+    ]
+  }
+}
