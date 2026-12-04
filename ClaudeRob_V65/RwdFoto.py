@@ -3226,6 +3226,9 @@ def UscitaConLaCamera():
     for k in range(int(360 / passo)):
         if not Rwd.GetSensori()['switch'][1]:
             return False
+        if getattr(WebCam, "CameraArenaFerma", [0])[0]:      # [FIX 158] si è fermata adesso: inutile girare ancora
+            print("Uscita: la camera arena è ferma (FIX 158): cerco l'uscita lungo i muri")
+            return False
         Rwd.RuotaVerso((h0 + k * passo) % 360, tolleranza=4, timeout=2.0)
         Rwd.Stop()
         time.sleep(0.15)
