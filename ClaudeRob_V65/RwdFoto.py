@@ -1474,6 +1474,7 @@ def SeguiContornoOstacolo(Verso, rotta0, rotta):
     girato = 0.0                                      # gradi girati intorno all'ostacolo (verso di lui), da adesso
     bordo_di_fila = 0
     t_perso = None                                    # da quando il laser laterale non vede più l'ostacolo
+    storia = []                                       # (istante, rotta, laser): per accorgersi di essere incastrato
     print(f"Ostacolo: lo seguo col laser {'destro' if Verso == 1 else 'sinistro'} a {dist} cm")
     while time.time() - t0 < getattr(RwdConf, "OST_CONTORNO_MAX_S", 20):
         if not Rwd.GetSwitch()['sw_sof']:
@@ -1485,15 +1486,39 @@ def SeguiContornoOstacolo(Verso, rotta0, rotta):
         girato += angle_difference(hd, h_prec) * Verso   # verso l'ostacolo = positivo (a destra se aggiro a sinistra)
         h_prec = hd
         fatto = time.time() - t0
-        if girato < 30:
-            # all'inizio il robot va verso il lato da cui aggira: lì può esserci il bordo della pista (FIX 148)
-            b = BordoPista()
-            bordo_di_fila = bordo_di_fila + 1 if b is not None else 0
-            if bordo_di_fila >= 2:
-                LatoBordo[0], LatoBordo[1] = Verso, time.time()
-                print(f"Ostacolo: BORDO DELLA PISTA a {'sinistra' if Verso == 1 else 'destra'} (pavimento bianco solo "
-                      f"{b * 100:.0f}%): torno indietro e lo aggiro dall'altro lato")
-                return TornaIndietroOst(rotta0, fatto)
+        # il bordo della pista (FIX 148) si controlla per tutto il giro: girando intorno all'ostacolo dalla parte del
+        # bordo il robot ci passa accanto (simulatore, bordo a 16 cm: caduto controllando solo all'inizio)
+        b = BordoPista()
+        bordo_di_fila = bordo_di_fila + 1 if b is not None else 0
+        if bordo_di_fila >= 2:
+            LatoBordo[0], LatoBordo[1] = Verso, time.time()
+            print(f"Ostacolo: BORDO DELLA PISTA a {'sinistra' if Verso == 1 else 'destra'} (pavimento bianco solo "
+                  f"{b * 100:.0f}%): torno indietro e lo aggiro dall'altro lato")
+            Rwd.Stop()
+            Rwd.Sterzo(-VelCross, 0)                      # prima via dal bordo, poi indietro fino alla partenza
+            time.sleep(RwdConf.OST_SPINTA_ARRETRA_S)
+            Rwd.Stop()
+            return TornaIndietroOst(rotta0, 0.0)
+        # incastrato: rotta e laser fermi da OST_CONTORNO_FERMO_S (uno spigolo del robot contro uno spigolo
+        # dell'ostacolo, che il laser davanti, stretto, non vede: simulatore rcj2026, 12 s fermo)
+        storia.append((time.time(), hd, sx, fr, dx))
+        while storia and time.time() - storia[0][0] > getattr(RwdConf, "OST_CONTORNO_FERMO_S", 2.0) + 0.5:
+            storia.pop(0)
+        vecchi = [x for x in storia if time.time() - x[0] >= getattr(RwdConf, "OST_CONTORNO_FERMO_S", 2.0)]
+        if vecchi and abs(angle_difference(hd, vecchi[-1][1])) < 3 and \
+                all(abs(min(a, 150) - min(b, 150)) < 2 for a, b in zip(vecchi[-1][2:], (sx, fr, dx))):
+            print("Ostacolo: sono fermo (tocco uno spigolo): arretro e mi stacco")
+            Rwd.Stop()
+            Rwd.Sterzo(-VelCross, 0)
+            time.sleep(RwdConf.OST_SPINTA_ARRETRA_S)
+            Rwd.Stop()
+            Rwd.Gira(-30 * Verso, VelCross)
+            Rwd.Stop()
+            _, _, h_prec = Rwd.GetGyro()
+            girato -= 30
+            storia.clear()
+            t_perso = None
+            continue
         if Spinge():
             Rwd.Stop()
             if girato < 30:
@@ -1508,7 +1533,7 @@ def SeguiContornoOstacolo(Verso, rotta0, rotta):
             _, _, h_prec = Rwd.GetGyro()
             girato -= 25
             continue
-        if girato >= getattr(RwdConf, "OST_CONTORNO_LINEA_GRADI", 80) and LineaDavanti(Verso):
+        if girato >= getattr(RwdConf, "OST_CONTORNO_LINEA_GRADI", 80) and fr >= perso and LineaDavanti(Verso):
             Rwd.Stop()
             print(f"Ostacolo: linea ritrovata dopo {fatto:.1f} s, girato di {girato:.0f} gradi intorno")
             return "linea"
@@ -1541,18 +1566,37 @@ def SeguiContornoOstacolo(Verso, rotta0, rotta):
                 ruotato = 0
                 while ruotato < getattr(RwdConf, "OST_CONTORNO_RUOTA_MAX", 100) and Rwd.GetSwitch()['sw_sof']:
                     passo = getattr(RwdConf, "OST_CONTORNO_PASSO_GRADI", 15)
-                    Rwd.Gira(Verso * passo, VelCross)
+                    _, _, h_a = Rwd.GetGyro()
+                    Rwd.RuotaVerso((h_a + Verso * passo) % 360, VelCross, tolleranza=3, timeout=1.5)
                     Rwd.Stop()
+                    _, _, h_b = Rwd.GetGyro()
+                    if abs(angle_difference(h_b, h_a)) < passo / 3:
+                        # la rotazione non va: uno spigolo tocca l'ostacolo (simulatore rcj2026: 12 s fermo qui)
+                        print("Ostacolo: non riesco a girarmi verso l'ostacolo (tocco uno spigolo): arretro e mi stacco")
+                        Rwd.Sterzo(-VelCross, 0)
+                        time.sleep(RwdConf.OST_SPINTA_ARRETRA_S)
+                        Rwd.Stop()
+                        Rwd.RuotaVerso((h_b - Verso * 20) % 360, VelCross, tolleranza=3, timeout=1.5)
+                        Rwd.Stop()
+                        break
                     ruotato += passo
                     time.sleep(0.05)
                     sx, fr, dx = LaserVeri()
                     if (dx if Verso == 1 else sx) < perso:
                         break
+                    if fr < perso:
+                        # l'ostacolo è DAVANTI: non avevo passato uno spigolo, mi ero solo allontanato (simulatore,
+                        # rcj2026: arrivando di sbieco il laser laterale lo perde prima di essergli accanto). Torno a
+                        # metà rotazione e avanzo: il laser laterale lo ritrova
+                        Rwd.Gira(-Verso * min(ruotato, 45), VelCross)
+                        Rwd.Stop()
+                        break
                 _, _, hd = Rwd.GetGyro()
                 girato += angle_difference(hd, h_prec) * Verso
                 h_prec = hd
                 t_perso = time.time()                    # se non lo rivedo: un altro poco dritto e riprovo
-                if girato >= getattr(RwdConf, "OST_CONTORNO_LINEA_GRADI", 80) and LineaDavanti(Verso):
+                if girato >= getattr(RwdConf, "OST_CONTORNO_LINEA_GRADI", 80) and LaserVeri()[1] >= perso \
+                        and LineaDavanti(Verso):
                     print(f"Ostacolo: linea ritrovata dopo {time.time() - t0:.1f} s, girato di {girato:.0f} gradi intorno")
                     return "linea"
                 continue

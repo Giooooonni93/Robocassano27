@@ -563,7 +563,8 @@ OST_CONTORNO_PASSO_GRADI = 15     # [FIX 157] perso l'ostacolo (passato uno spig
 OST_CONTORNO_RUOTA_MAX = 100      # [FIX 157] ...finché il laser laterale lo rivede, al massimo tanti gradi
 OST_CONTORNO_DRITTO_S = 0.3       # [FIX 157] perso l'ostacolo, ancora tanti secondi dritto prima di curvare (il muso supera lo spigolo)
 OST_CONTORNO_PERSO_CM = 15        # [FIX 157] laser laterale oltre OST_CONTORNO_CM + tanto = ostacolo perso
-OST_CONTORNO_LINEA_GRADI = 80     # [FIX 157] la linea vale solo dopo aver girato di tanto intorno all'ostacolo
+OST_CONTORNO_LINEA_GRADI = 135    # [FIX 157] la linea vale solo dopo aver girato di tanto intorno all'ostacolo (il rettangolo della V64: 170)
+OST_CONTORNO_FERMO_S = 2.0        # [FIX 157] rotta e laser fermi da tanti secondi = incastrato: arretra e si stacca
 OST_CONTORNO_MAX_S = 20           # [FIX 157] secondi al massimo intorno all'ostacolo
 OST_CONTORNO_AVANTI_S = 0.3       # [FIX 157] trovata la linea, avanza tanto prima di girarsi (prima 0,5)
 USCITA_IMMAGINE_FERMA = True      # [FIX 159] interruttore: passando la porta d'uscita, immagine della camera linea ferma = incastrato
