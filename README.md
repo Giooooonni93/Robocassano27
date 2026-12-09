@@ -9,7 +9,7 @@
   |                                                                                   |
   |        -=[  RoboCup Junior  :::  Rescue Line  :::  Cassano allo Ionio  ]=-        |
   |                                                                                   |
-  |       [ ClaudeRob V65 ]     [ 159 FIX ]     [ una scatola nera alla volta ]       |
+  |       [ ClaudeRob V67 ]     [ 160 FIX ]     [ una scatola nera alla volta ]       |
   `-=================================================================================-'
 ```
 
@@ -19,7 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/RoboCup%20Junior-Rescue%20Line-1f8a70" alt="RoboCup Junior Rescue Line">
-  <img src="https://img.shields.io/badge/codice-ClaudeRob%20V65-0d1b2a" alt="Versione ClaudeRob V65">
+  <img src="https://img.shields.io/badge/codice-ClaudeRob%20V67-0d1b2a" alt="Versione ClaudeRob V67">
   <img src="https://img.shields.io/badge/FIX-159-d64545" alt="159 correzioni">
   <img src="https://img.shields.io/badge/Raspberry%20Pi-5-c51a4a?logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5">
   <img src="https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white" alt="Python 3">
@@ -84,7 +84,7 @@ flowchart LR
 ```
 
 Dal primo programma della squadra a oggi: **159 correzioni** (FIX), ognuna con il suo perché, raccontate nel
-[`CHANGELOG`](ClaudeRob_V65/CHANGELOG.md).
+[`CHANGELOG`](ClaudeRob_V67/CHANGELOG.md).
 
 ## 👥 La squadra
 
@@ -119,6 +119,7 @@ Lavoriamo con persone e agenti di intelligenza artificiale insieme, ma con una r
 | 1 dicembre 2026 | V63 | Arduino sempre collegato, ostacolo e altalena superati, **3 vittime su 3**; l'uscita dall'arena troppo lenta e la linea sbagliata subito fuori diventano la V64 |
 | 3-4 dicembre 2026 | V64 | camera della linea nuova (lente Wide): stesso campo visivo; ostacolo superato 3 volte su 3, ma con un giro largo (16-23 s); il 3/12 la camera arena si è fermata e ha bloccato il programma |
 | prossima prova | **V65** | 🔜 la camera arena che si ferma non blocca più il robot; ostacolo seguendo il contorno col laser, da provare (interruttore) |
+| prove a squadre | **V67** | 🔜 comunicazione con il robot compagno (SuperTeam): Wi-Fi e Bluetooth, guida in inglese per l'altra squadra (`SQUADRA_LEGGIMI.md`) |
 
 Nel simulatore V32 ogni versione nuova viene confrontata con quella prima dal **controllo automatico** a ogni pull request
 (pista della scuola a piastrelle con ponte, tunnel e altalena, e i campi RoboCup di prova). La V64, nell'arena con ingresso
@@ -128,8 +129,8 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 
 | Cartella | Cosa c'è |
 |---|---|
-| [`ClaudeRob_V65/`](ClaudeRob_V65/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
-| `ClaudeRob_V39/` … [`ClaudeRob_V64/`](ClaudeRob_V64/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V65/CHANGELOG.md)) |
+| [`ClaudeRob_V67/`](ClaudeRob_V67/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
+| `ClaudeRob_V39/` … [`ClaudeRob_V65/`](ClaudeRob_V65/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V67/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
 | [`ClaudeRob_Simulatore_V31/`](ClaudeRob_Simulatore_V31/) | il simulatore precedente, tenuto per i confronti |
 | [`Strumenti_prove_Claude/`](Strumenti_prove_Claude/) | prove automatiche di porte e altalena nel simulatore |
@@ -149,14 +150,14 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 ```
 pip3 install numpy opencv-python
 cd Strumenti_prove_Claude
-python3 gira.py ../ClaudeRob_V65 prova scuola_nuova 480 seme=1
+python3 gira.py ../ClaudeRob_V67 prova scuola_nuova 480 seme=1
 ```
 
 E per vederlo muoversi nel browser:
 
 ```
 cd ../ClaudeRob_Simulatore_V32
-python3 crea_replay.py prova.html replay_prova.json:"Prova V65"
+python3 crea_replay.py prova.html replay_prova.json:"Prova V67"
 ```
 
 ---

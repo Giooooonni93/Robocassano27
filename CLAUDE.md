@@ -12,11 +12,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Si scrive in **italiano**, in modo diretto e semplice (i ragazzi devono capire).
 
 ## Regole fisse (da rispettare sempre)
-1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V65**; la V49 è prenotata da Gioele, issue #34).
+1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V67**; la V49 è prenotata da Gioele, issue #34; la **V66** è di Gioele).
    Il simulatore ha la sua numerazione: `ClaudeRob_Simulatore_V<n>` (ultimo: **V32**).
 2. **Non modificare mai** le cartelle delle versioni già consegnate: si copia l'ultima e si lavora sulla copia.
 3. I **nomi dei file** delle classi non cambiano mai (`RwdFoto.py`, `ViennaClsRobot.py`, `ViennaDataConf.py`, ...).
-4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 159**), con il motivo (di solito: quale scatola
+4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 171**; i FIX 160-170 sono lasciati alla V66 di Gioele), con il motivo (di solito: quale scatola
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
@@ -108,7 +108,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   lato corto accanto al triangolo rosso; i triangoli (rosso e verde) vengono spostati tra le prove; c'è una parete a
   destra di una parte della pista e un'altalena dopo l'uscita.
 
-## Il codice (ClaudeRob_V65, impronta afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
+## Il codice (ClaudeRob_V67, impronta 41ca953092a8ffc7; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
 - `RwdFoto.py` – programma di gara (~4500 righe): seguilinea `InseguitoreIA`, verdi e incroci, ostacolo, ingresso
   (`TrovaIngressoArena`, `DirezioneIngresso`, `CentraSullIngresso`, `EntraDallaPorta`), palline (`ArenaAI`), uscita
   (`TrovaUscitaArena` → `AvvicinatiAlMuro` / `GiroDeiMuri` / `SeguiParete` / `EsciDallaPortaDavanti` /
@@ -386,6 +386,13 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
+- **V67** (10/12, parte dalla V65; la V66 è di Gioele) FIX 171: **comunicazione con il robot compagno** per le prove a squadre
+  (SuperTeam, challenge): `ViennaSquadra.py`, IDENTICO al robot coi cingoli (repository JusticeLeaugue, Cingoli V4). Wi-Fi
+  UDP/TCP porta 5005 (UDP a tutta la rete o a `SQUADRA_COMPAGNO_IP`, ogni parola 3 volte), pagina web porta 8080
+  (`http://IP:8080/GO`, pulsanti dal telefono, `/ultimo`), Bluetooth classico (`/dev/rfcomm0` o `SQUADRA_BT_MAC`, come
+  un HC-05; il vecchio `_init_bluetooth` si spegne). Parole semplici una per riga; `SQUADRA_ASPETTA_PARTENZA` (acceso lo
+  switch aspetta la parola, anche arrivata prima, al massimo `SQUADRA_ASPETTA_MAX_S`), `SQUADRA_EVENTI` (ARENA, EXIT,
+  DONE). Interruttore `SQUADRA` (spento nelle gare normali). `ProvaSquadra.py`, `SQUADRA_LEGGIMI.md` (kit in inglese).
 - **V47 / FIX 113 – collaudo sul robot:** misurare Lux, ExposureTime e AnalogueGain di entrambe le camere con luci normali, luci spente e torcia; coprire una camera alla volta; verificare VISTA OK/ATTENZIONE, scatola nera e moviola. Le soglie attuali sono provvisorie.
 - **Esposizione camera arena:** decidere dopo le misure reali se mantenere l'autoesposizione, bloccarla dopo l'assestamento o impostare un valore fisso. Non considerare la scelta definitiva prima delle prove.
 - **V48 sul robot**: impronta `2be0cb5b232b454e`; nella scatola nera all'inizio "AVVIO: CAMERA LINEA: soglia ..." e "AVVIO: VISTA OK".
