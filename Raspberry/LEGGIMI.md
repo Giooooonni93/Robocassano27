@@ -1,3 +1,50 @@
+# Il BIOS del robot: `bios.py` (10/12, V69; pagina SuperTeam dalla V70)
+
+Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accensione** del robot:
+
+- **conto alla rovescia di 5 s**: se nessuno tocca la tastiera parte da sola la versione di gara (come prima
+  `avvia_ultima_versione.sh`, che il BIOS usa: modelli YOLO ricopiati se mancano, `ClaudeRob_GARA`, `avvio_robot.log`);
+- premendo un tasto si entra nel **menu**:
+  1. **Avvia una versione**: tutte le `ClaudeRob_V<n>` sul robot con impronta, modelli YOLO (4/4 o in rosso) e interruttori
+     cambiati. Quando il programma del robot si chiude, si torna nel BIOS.
+  2. **Interruttori**: i parametri vero/falso di `ViennaDataConf.py` della versione scelta, a gruppi (Ostacolo, Linea,
+     Arena, Uscita, Arduino, Camere...), con la spiegazione presa dal commento del codice e il numero del FIX.
+     Frecce, Invio/Spazio per ACCESO/SPENTO, `C` = come il codice, `F10` o `S` = salva. Si salvano in
+     `impostazioni.json` nella cartella della versione: **il codice e l'impronta non cambiano**. Li legge la **V69 e dopo**
+     (le versioni prima si possono lanciare, ma ignorano il file: il BIOS lo dice). Nella scatola nera:
+     "BIOS: interruttori cambiati: ..." e il campo `impostazioni` nell'intestazione. Ogni salvataggio finisce in `~/bios.log`.
+  3. **Versione di gara**: l'ultima copiata sul robot oppure una fissata (scrive `~/ClaudeRob_FISSA`).
+  4. **Controllo dei pezzi**: Arduino (righe al secondo, laser, bussola, switch), camere, temperatura, disco, alimentazione.
+  5. **Ultime scatole nere**: durata, LoP, interruttori cambiati.
+  6. **Ripristina interruttori**: `impostazioni.json` diventa `impostazioni.json.bak` (non si cancella niente).
+  7. **SuperTeam** (BIOS 1.1, V70): la comunicazione col robot compagno (Wi-Fi, Bluetooth, **LEGO SPIKE** con Pybricks):
+     acceso/spento, i canali, la parola per partire, l'IP del compagno, il nome dello SPIKE...; a destra cosa dire al
+     compagno (i nostri IP e porte). **P** = prova di collegamento dal vivo (si scrive una parola e parte, si vede cosa
+     arriva; q = torna al BIOS). Per lo SPIKE, una volta sola: `sudo apt install python3-bleak`.
+
+Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tutto da solo.
+
+![Accensione](../immagini/bios/1_accensione.png)
+![Menu](../immagini/bios/2_menu.png)
+![Interruttori](../immagini/bios/7_salvato.png)
+![SuperTeam](../immagini/bios/superteam.png)
+
+Le schermate si rifanno con `python3 Strumenti_prove_Claude/prova_bios.py` (terminale finto, niente robot).
+
+## Metterlo sul robot (una volta sola)
+
+```
+curl -L -o ~/bios.py https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/bios.py
+curl -L -o ~/avvia_ultima_versione.sh https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/avvia_ultima_versione.sh
+chmod +x ~/bios.py ~/avvia_ultima_versione.sh
+python3 ~/bios.py --subito          # prova: deve aprirsi il menu (Q per uscire)
+cp ~/.config/labwc/autostart ~/.config/labwc/autostart.prima_del_bios
+echo 'env LANG=C.UTF-8 LC_ALL=C.UTF-8 lxterminal --geometry=120x40 -e python3 /home/pi/bios.py &' > ~/.config/labwc/autostart
+```
+
+Per tornare all'avvio di prima: `cp ~/.config/labwc/autostart.prima_del_bios ~/.config/labwc/autostart`.
+Altre opzioni: `python3 ~/bios.py --secondi 10` (attesa più lunga), `--subito` (niente attesa).
+
 # Avvio semplice del robot: `avvia_robot.sh` (23/11)
 
 Un solo comando, dal terminale del robot, da VNC **o anche da SSH** (la finestra si apre comunque sullo schermo del robot):
