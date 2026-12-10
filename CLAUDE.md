@@ -12,11 +12,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Si scrive in **italiano**, in modo diretto e semplice (i ragazzi devono capire).
 
 ## Regole fisse (da rispettare sempre)
-1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V64**; la V49 è prenotata da Gioele, issue #34).
+1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V65**; la V49 è prenotata da Gioele, issue #34).
    Il simulatore ha la sua numerazione: `ClaudeRob_Simulatore_V<n>` (ultimo: **V32**).
 2. **Non modificare mai** le cartelle delle versioni già consegnate: si copia l'ultima e si lavora sulla copia.
 3. I **nomi dei file** delle classi non cambiano mai (`RwdFoto.py`, `ViennaClsRobot.py`, `ViennaDataConf.py`, ...).
-4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 156**), con il motivo (di solito: quale scatola
+4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 159**), con il motivo (di solito: quale scatola
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
@@ -44,7 +44,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   una pull request) → un'issue per pezzo (es. Battista l'altalena, Gioele l'uscita) → ognuno la sua versione, analisi della
   scatola nera, simulatore, pull request con prima/dopo → il prof controlla e unisce → chi arriva secondo si aggiorna → la
   versione nuova va sul robot. Dettagli per gli studenti in `COME_LAVORARE.md`.
-- Il repository contiene le **ultime versioni** del codice (V39-V63 come riferimento, V64), i simulatori V31 e V32, gli strumenti
+- Il repository contiene le **ultime versioni** del codice (V39-V64 come riferimento, V65), i simulatori V31 e V32, gli strumenti
   di prova, il Laboratorio Shuri (solo gli strumenti), i pezzi stampati (`Meccanica_STL/`) e alcune scatole nere recenti, con gli **stessi nomi di cartella** del Mac (così i percorsi relativi funzionano uguale). Le versioni
   vecchie (V25-V38) restano sul Mac; la loro storia è nel `CHANGELOG.md`.
 - **Come nelle aziende (dal 12/11, dopo V46 e V47 partite tutte e due dalla V45 e unite senza aggiornarsi)**: sezione 3bis di
@@ -108,7 +108,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   lato corto accanto al triangolo rosso; i triangoli (rosso e verde) vengono spostati tra le prove; c'è una parete a
   destra di una parte della pista e un'altalena dopo l'uscita.
 
-## Il codice (ClaudeRob_V64, impronta a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
+## Il codice (ClaudeRob_V65, impronta afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
 - `RwdFoto.py` – programma di gara (~4500 righe): seguilinea `InseguitoreIA`, verdi e incroci, ostacolo, ingresso
   (`TrovaIngressoArena`, `DirezioneIngresso`, `CentraSullIngresso`, `EntraDallaPorta`), palline (`ArenaAI`), uscita
   (`TrovaUscitaArena` → `AvvicinatiAlMuro` / `GiroDeiMuri` / `SeguiParete` / `EsciDallaPortaDavanti` /
@@ -304,6 +304,12 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   o laser fermi 3 s = giro dei muri; `USCITA_GUARDA_PRIMA`). FIX 156: a fine nastro ("Di") si riguarda da fermi: argento = ingresso
   (`ArgentoAllaFineDelNastro`, `GAP_ARGENTO_CONTROLLO`). Prova: `prova_uscita_arena.py` (normale, gira_subito, di_sbieco: V63 bloccata,
   V64 arriva; confusa: V64 più lenta). Batteria: arena e gara prima, scuola/rcj2026/scuola_nuova 1-13 s dopo (giro con la camera ~14 s).
+- **V65** (04/12, issue #76; Gioele fa la V66) FIX 157: **ostacolo seguendo il contorno col laser laterale** (`SeguiContornoOstacolo`,
+  interruttore `OST_SEGUI_CONTORNO`, **spento**: nel simulatore risultati misti, gara meglio, rcj2026 peggio, ostacolo 20 cm una volta linea
+  persa; da provare sul robot). FIX 158: **camera arena con tempo massimo** (foto in un thread, `CAM_ARENA_TIMEOUT_S` 1,5 s, "CAMERA ARENA
+  FERMA", immagine nera, uscita lungo i muri; 03/12 15:32 programma fermo 53 minuti). FIX 159: uscendo, immagine della camera linea ferma
+  1,2 s = incastrato contro lo stipite ("non avanzo"). Prove: `prova_ostacolo_contorno.py`, camera bloccata (V64 si pianta, V65 arriva).
+  Contorno spento: 4 gare del controllo identiche alla V64.
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
@@ -374,6 +380,9 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   superato, altalena ok (salto +157 tolto), palline 3/3 ma 5 prese mancate dallo stesso punto (65 s), giro dei muri 73 s, uscito andando
   45 cm oltre e preso un'altra linea (→ FIX 153). 11:35: palline 3/3 in 95 s, giro dei muri 165 s senza uscita (ingresso e uscita sullo
   stesso lato), camera → uscita in 0 s (→ FIX 154), linea dell'ingresso e dietrofront. 4 LoP all'ingresso preso di sbieco ("Di", → FIX 156).
+- 03-04/12 (**V64**, camera della linea nuova con la lente Wide): stesso campo visivo e stesso verso, taratura normale, un po' meno nitida.
+  03/12 15:32 programma fermo 53 minuti (camera arena, → FIX 158); 04/12 10:16 ostacolo aggirato 3 volte (16,6, 23, 22,5 s, giro largo, →
+  FIX 157 da provare), giroscopio bloccato 67-109 s, 7 LoP.
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
@@ -383,6 +392,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   Se il seguilinea va peggio della V47: `CAM_LINEA_AUTOTARATURA = False`.
 - **Due palline vicine** viste come una sola (scatola nera V46 17:52): riquadro largo → puntare a una pallina sola. Versione nuova.
 - **Gioele: issue #34 è la V49**: se la V50 viene unita prima, parte dalla V50 e prende il numero dopo (chi arriva secondo si aggiorna).
+- **V65 sul robot**: impronta `afe4eaeb1aaee538`. Provare `OST_SEGUI_CONTORNO = True` all'ostacolo ("Ostacolo: lo seguo col laser ... a 9 cm").
+  Camera arena ferma: "CAMERA ARENA FERMA". Se peggio: `CAM_ARENA_TEMPO_MAX = False`, `USCITA_IMMAGINE_FERMA = False`.
 - **V64 sul robot**: impronta `a07d35c733bb6559`. Uscita: "con la camera vedo l'USCITA", "la striscia nera è passata sotto la camera ...
   vedo la linea: parto da qui"; ingresso: "a fine nastro vedo la striscia ARGENTO". Se peggio: `USCITA_GUARDA_PRIMA = False`, `USCITA_CORTA =
   False`, `GAP_ARGENTO_CONTROLLO = False`. Ancora da fare: pallina ripresa dallo stesso punto, switch spento durante l'ingresso.
