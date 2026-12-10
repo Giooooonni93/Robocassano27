@@ -11,6 +11,7 @@ laser1,laser2,laser3,rotta,rollio,beccheggio,switch1,switch2,(9o valore),(10o va
 |---|---|
 | `InoSensorRobusto/` | lo sketch del 21/10, così come il prof l'ha mandato il 28/11 ("dovrebbe essere questo") |
 | `InoSensorRobusto2/` | la versione nuova del 28/11: stessa riga di 10 valori, il Raspberry non va cambiato |
+| `InoSensorRobusto2_ESP32_V4/` | per la **Nano ESP32** (10/12, V4, dalla V2 di Gioele e dalla V3): i due nuclei (uno legge i sensori, l'altro manda), 50 righe al secondo, laser più veloci, BNO055 senza magnetometro (niente salti della bussola), watchdog. Stessa riga di 10 valori. Spiegazioni in cima al file. La Nano ESP32 va alimentata **solo dal cavo USB** del Raspberry (niente filo dai 5 V del robot a VIN/VBUS). Non compilato da Claude: "Verifica" nell'IDE |
 
 ## Cosa c'è di nuovo in InoSensorRobusto2 (segnato nel codice con `[ARDUINO n]`)
 
