@@ -1,4 +1,4 @@
-# Il BIOS del robot: `bios.py` (10/12, V69)
+# Il BIOS del robot: `bios.py` (10/12, V69; pagina SuperTeam dalla V70)
 
 Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accensione** del robot:
 
@@ -17,12 +17,17 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
   4. **Controllo dei pezzi**: Arduino (righe al secondo, laser, bussola, switch), camere, temperatura, disco, alimentazione.
   5. **Ultime scatole nere**: durata, LoP, interruttori cambiati.
   6. **Ripristina interruttori**: `impostazioni.json` diventa `impostazioni.json.bak` (non si cancella niente).
+  7. **SuperTeam** (BIOS 1.1, V70): la comunicazione col robot compagno (Wi-Fi, Bluetooth, **LEGO SPIKE** con Pybricks):
+     acceso/spento, i canali, la parola per partire, l'IP del compagno, il nome dello SPIKE...; a destra cosa dire al
+     compagno (i nostri IP e porte). **P** = prova di collegamento dal vivo (si scrive una parola e parte, si vede cosa
+     arriva; q = torna al BIOS). Per lo SPIKE, una volta sola: `sudo apt install python3-bleak`.
 
 Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tutto da solo.
 
 ![Accensione](../immagini/bios/1_accensione.png)
 ![Menu](../immagini/bios/2_menu.png)
 ![Interruttori](../immagini/bios/7_salvato.png)
+![SuperTeam](../immagini/bios/superteam.png)
 
 Le schermate si rifanno con `python3 Strumenti_prove_Claude/prova_bios.py` (terminale finto, niente robot).
 

@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 CASA = os.path.join(OUT, "casa_finta")
 shutil.rmtree(CASA, ignore_errors=True)
 os.makedirs(os.path.join(CASA, "OneDrive", "ScatolaNera"))
-for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V68", "ClaudeRob_V69"):
+for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V68", "ClaudeRob_V69", "ClaudeRob_V70"):
     os.makedirs(os.path.join(CASA, v))
     for f in os.listdir(os.path.join(REPO, v)):
         if f.endswith(".py") or f == "avvia.sh":
@@ -25,7 +25,7 @@ for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V68", "ClaudeRob_V69"):
             os.makedirs(os.path.join(CASA, v, m))
             with open(os.path.join(CASA, v, m, "model.ncnn.bin"), "wb") as f: f.truncate(2_000_000)
             with open(os.path.join(CASA, v, m, "model.ncnn.param"), "wb") as f: f.truncate(5000)
-with open(os.path.join(CASA, "ClaudeRob_V69", "impostazioni.json"), "w") as f:
+with open(os.path.join(CASA, "ClaudeRob_V70", "impostazioni.json"), "w") as f:
     json.dump({"OST_SEGUI_CONTORNO": True}, f)
 # scatole nere di esempio (solo intestazione e qualche campione)
 for nome, imp, dur, lop in (("run_2026-12-10_12-09-58_V64.jsonl", None, 643.2, 9), ("run_2026-12-11_10-15-02_V69.jsonl", {"OST_SEGUI_CONTORNO": [False, True]}, 412.6, 3)):
@@ -87,5 +87,16 @@ tasto(INVIO); foto("6_interruttore_cambiato.png")
 tasto("s", 0.8); foto("7_salvato.png")
 tasto(ESC); tasto("5", 1.0); foto("8_scatole_nere.png")
 tasto(ESC); tasto("4", 4.0); foto("9_controllo_pezzi.png")
+tasto(ESC); tasto("7", 1.0); tasto(INVIO, 2.0); foto("10_superteam.png")
+tasto(INVIO)                                             # SQUADRA acceso
+for _ in range(7): tasto(GIU, 0.2)
+tasto(INVIO, 0.5); tasto("GO", 0.3); tasto(INVIO)       # parola per partire = GO
+for _ in range(3): tasto(GIU, 0.2)
+tasto(INVIO, 0.5); tasto("192.168.4.1", 0.3); tasto(INVIO)   # IP del compagno
+for _ in range(6): tasto(GIU, 0.2)
+tasto(INVIO, 0.5); tasto("JusticeHub", 0.3); tasto(INVIO)    # nome dello SPIKE
+tasto("s", 0.8); foto("11_superteam_salvato.png")
+tasto("p", 4.0); tasto("GO\r", 2.0); foto("12_prova_collegamento.png")
+tasto("q\r", 2.0); foto("13_ritorno.png")
 tasto(ESC); tasto("q", 1.0)
-print(open(os.path.join(CASA, "ClaudeRob_V69", "impostazioni.json")).read())
+print(open(os.path.join(CASA, "ClaudeRob_V70", "impostazioni.json")).read())

@@ -26,7 +26,7 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.0"
+VERSIONE_BIOS = "1.1"   # 1.1 (V70): pagina SuperTeam
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -166,38 +166,134 @@ def file_impostazioni(nome):
 
 
 def leggi_impostazioni(nome):
+    """Tutto impostazioni.json della versione (interruttori e impostazioni della squadra)."""
     try:
         with open(file_impostazioni(nome), encoding="utf-8") as f:
             d = json.load(f)
-        return {k: v for k, v in d.items() if isinstance(v, bool)} if isinstance(d, dict) else {}
+        return d if isinstance(d, dict) else {}
     except (OSError, ValueError):
         return {}
 
 
-def salva_impostazioni(nome, valori, elenco):
-    """Scrive solo gli interruttori DIVERSI dal codice. Nessuno diverso = il file si mette da parte (.bak)."""
-    diversi = {x["nome"]: valori[x["nome"]] for x in elenco if valori[x["nome"]] != x["codice"]}
+def salva_impostazioni(nome, valori, codice):
+    """Aggiorna impostazioni.json con 'valori' ({nome: valore}): chi torna uguale al codice ('codice' = {nome: valore del
+    codice}) si toglie, le altre voci del file restano. File vuoto = si mette da parte (.bak). Restituisce quante voci
+    restano diverse dal codice."""
+    tutto = leggi_impostazioni(nome)
+    for n, v in valori.items():
+        if n in codice and v == codice[n]:
+            tutto.pop(n, None)
+        else:
+            tutto[n] = v
     percorso = file_impostazioni(nome)
-    if not diversi:
+    if not tutto:
         if os.path.exists(percorso):
             os.replace(percorso, percorso + ".bak")
         return 0
     tmp = percorso + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(diversi, f, indent=1, sort_keys=True)
+        json.dump(tutto, f, indent=1, sort_keys=True, ensure_ascii=False)
         f.write("\n")
     os.replace(tmp, percorso)
     with open(os.path.join(CASA, "bios.log"), "a", encoding="utf-8") as f:
-        f.write(f"{time.strftime('%d/%m %H:%M:%S')} {nome}: {json.dumps(diversi, sort_keys=True)}\n")
-    return len(diversi)
+        f.write(f"{time.strftime('%d/%m %H:%M:%S')} {nome}: {json.dumps(tutto, sort_keys=True, ensure_ascii=False)}\n")
+    return len(tutto)
 
 
 def cambiati(nome):
-    """Quanti interruttori di questa versione il BIOS ha cambiato (solo quelli che esistono davvero)."""
+    """Quante impostazioni di questa versione il BIOS ha cambiato (solo quelle che esistono davvero nel codice)."""
     imp = leggi_impostazioni(nome)
     if not imp:
         return 0
-    return sum(1 for x in leggi_interruttori(nome) if x["nome"] in imp and imp[x["nome"]] != x["codice"])
+    codice = {x["nome"]: x["codice"] for x in leggi_interruttori(nome)}
+    codice.update({k: v["codice"] for k, v in leggi_squadra(nome).items()})
+    return sum(1 for k, v in imp.items() if k in codice and v != codice[k])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+#  [V70] SuperTeam: le impostazioni SQUADRA_* di una versione (lette con ast, senza eseguire il file)
+# ---------------------------------------------------------------------------------------------------------------------
+CAMPI_SQUADRA = [
+    # (nome, etichetta, spiegazione)
+    ("SQUADRA", "Comunicazione col compagno", "ACCESO solo nelle prove a squadre (SuperTeam, challenge): apre le porte "
+     "Wi-Fi e il Bluetooth. Nelle gare normali SPENTO."),
+    ("CANALE:udp", "Canale Wi-Fi UDP", "Pacchetti UDP sulla porta della squadra (5005): il più facile per un ESP32 o un "
+     "Raspberry. Mandiamo a tutta la rete o all'IP del compagno."),
+    ("CANALE:tcp", "Canale Wi-Fi TCP", "Il compagno si collega alla nostra porta TCP e scrive una parola per riga."),
+    ("CANALE:http", "Canale pagina web", "http://<nostro IP>:8080/GO manda GO al robot; dal telefono la pagina ha i "
+     "pulsanti. Se il compagno vuole una richiesta web: 'URL del compagno'."),
+    ("CANALE:bt", "Canale Bluetooth classico", "Come un HC-05/HC-06: MAC del compagno qui sotto, oppure /dev/rfcomm0."),
+    ("CANALE:spike", "Canale LEGO SPIKE (BLE)", "Hub LEGO SPIKE Prime/Essential con il firmware Pybricks e il programma "
+     "spike_compagno.py (nella cartella della versione). Serve la libreria bleak."),
+    ("SQUADRA_NOME", "Nome del nostro robot", "Si vede sulla pagina web."),
+    ("SQUADRA_ASPETTA_PARTENZA", "Parola per partire", "Se c'è (es. GO): acceso lo switch il robot aspetta questa parola "
+     "dal compagno prima di partire (vale anche se è arrivata prima). Vuota = parte subito."),
+    ("SQUADRA_ASPETTA_MAX_S", "Attesa massima (s)", "Mai aspettare per sempre: dopo tanti secondi senza la parola..."),
+    ("SQUADRA_PARTI_DOPO_MAX", "...e poi parto lo stesso", "ACCESO = finita l'attesa parte lo stesso; SPENTO = resta fermo."),
+    ("SQUADRA_COMPAGNO_IP", "IP del compagno", "Vuoto = UDP a tutta la rete. Con l'IP, UDP e TCP vanno solo a lui."),
+    ("SQUADRA_COMPAGNO_PORTA", "Porta del compagno", "0 = la nostra."),
+    ("SQUADRA_COMPAGNO_URL", "URL del compagno", "Se il compagno vuole una richiesta web, es. http://192.168.4.1/go?m={m} "
+     "({m} = la parola)."),
+    ("SQUADRA_PORTA", "Nostra porta UDP/TCP", "Di solito 5005: si cambia per andare d'accordo col compagno."),
+    ("SQUADRA_PORTA_HTTP", "Nostra porta web", "Di solito 8080."),
+    ("SQUADRA_BT_MAC", "MAC Bluetooth del compagno", "Il suo HC-05/ESP32, già associato con bluetoothctl (pair, trust)."),
+    ("SQUADRA_SPIKE_NOME", "Nome dello SPIKE", "Il nome dell'hub LEGO (si vede in code.pybricks.com). Vuoto = il primo hub "
+     "Pybricks acceso che si trova."),
+    ("SQUADRA_SPIKE_MAC", "Indirizzo dello SPIKE", "In alternativa al nome."),
+    ("SQUADRA_SPIKE_AVVIA", "Avvia il programma dello SPIKE", "Appena collegati, fa partire il programma caricato sull'hub."),
+]
+
+
+def leggi_squadra(nome):
+    """{nome: {"codice": valore, "commento": testo}} delle impostazioni SQUADRA_* (anche SQUADRA e SQUADRA_MODI)."""
+    import ast
+    percorso = os.path.join(CASA, nome, "ViennaDataConf.py")
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            testo = f.read()
+        albero = ast.parse(testo)
+    except (OSError, SyntaxError, ValueError):
+        return {}
+    righe = testo.splitlines()
+    trovate = {}
+    for nodo in albero.body:
+        if (isinstance(nodo, ast.Assign) and len(nodo.targets) == 1 and isinstance(nodo.targets[0], ast.Name)
+                and nodo.targets[0].id.startswith("SQUADRA")):
+            try:
+                valore = ast.literal_eval(nodo.value)
+            except ValueError:
+                continue
+            riga = righe[nodo.lineno - 1]
+            trovate[nodo.targets[0].id] = {"codice": valore,
+                                           "commento": riga.split("#", 1)[1].strip() if "#" in riga else ""}
+    return trovate
+
+
+def squadra_dal_bios(nome):
+    """La V70 e dopo leggono dal BIOS anche le impostazioni della squadra (FIX 177)."""
+    try:
+        with open(os.path.join(CASA, nome, "ViennaDataConf.py"), encoding="utf-8") as f:
+            return "FIX 177" in f.read()
+    except OSError:
+        return False
+
+
+def info_rete():
+    ip = []
+    try:
+        ip = [x for x in subprocess.run(["hostname", "-I"], capture_output=True, text=True, timeout=2).stdout.split()
+              if "." in x]
+    except Exception:
+        pass
+    mac = ""
+    try:
+        out = subprocess.run(["bluetoothctl", "show"], capture_output=True, text=True, timeout=3).stdout
+        m = re.search(r"Controller ([0-9A-Fa-f:]{17})", out)
+        mac = m.group(1) if m else ""
+    except Exception:
+        pass
+    import importlib.util
+    return ip, mac, importlib.util.find_spec("bleak") is not None
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -445,11 +541,13 @@ def menu_principale(S, stato):
             ("5", "Ultime scatole nere", "Le ultime run registrate: durata, LoP, interruttori cambiati."),
             ("6", "Ripristina interruttori", "Rimette gli interruttori della versione scelta come nel codice"
              " (impostazioni.json diventa .bak)."),
+            ("7", "SuperTeam", "Comunicazione col robot compagno (Wi-Fi, Bluetooth, LEGO SPIKE): impostazioni e prova di"
+             " collegamento dal vivo."),
             ("Q", "Esci al terminale", "Chiude il BIOS senza far partire il robot.")]
     sel = stato.get("menu", 0)
     while True:
         scelta = stato["versione"]
-        S.base("Menu principale", [("↑↓", "scegli"), ("Invio", "entra"), ("1-6", "diretto"), ("Q", "esci")])
+        S.base("Menu principale", [("↑↓", "scegli"), ("Invio", "entra"), ("1-7", "diretto"), ("Q", "esci")])
         H, W = S.dim
         sx = min(46, W // 2)
         S.cornice(3, 1, H - 5, sx, "MENU")
@@ -537,7 +635,9 @@ def interruttori(S, stato):
         stato["messaggio"] = f"Nessun interruttore trovato in {nome}/ViennaDataConf.py"
         return
     salvati = leggi_impostazioni(nome)
-    valori = {x["nome"]: salvati.get(x["nome"], x["codice"]) for x in elenco}
+    valori = {x["nome"]: salvati.get(x["nome"], x["codice"]) if isinstance(salvati.get(x["nome"]), bool) else x["codice"]
+              for x in elenco}
+    codice = {x["nome"]: x["codice"] for x in elenco}
     iniziali = dict(valori)
     gruppi = []
     for x in elenco:
@@ -622,9 +722,9 @@ def interruttori(S, stato):
         elif k in (ord("c"), ord("C")):
             valori[v["nome"]] = v["codice"]
         elif k in (curses.KEY_F10, ord("s"), ord("S")):
-            n = salva_impostazioni(nome, valori, elenco)
+            n = salva_impostazioni(nome, valori, codice)
             iniziali = dict(valori)
-            messaggio = (f"Salvato: {n} interruttori diversi dal codice in {nome}/impostazioni.json" if n
+            messaggio = (f"Salvato: {n} impostazioni diverse dal codice in {nome}/impostazioni.json" if n
                          else "Salvato: tutto come nel codice")
         elif k in (27, ord("q"), ord("Q")):
             if valori != iniziali:
@@ -633,14 +733,204 @@ def interruttori(S, stato):
                 S.scr.refresh()
                 r = S.scr.getch()
                 if r in (ord("s"), ord("S"), curses.KEY_F10):
-                    n = salva_impostazioni(nome, valori, elenco)
-                    stato["messaggio"] = f"Salvato: {n} interruttori diversi dal codice"
+                    n = salva_impostazioni(nome, valori, codice)
+                    stato["messaggio"] = f"Salvato: {n} impostazioni diverse dal codice"
                     return
                 if r in (ord("n"), ord("N")):
                     stato["messaggio"] = "Uscito senza salvare"
                     return
                 continue
             return
+
+
+def chiedi_testo(S, etichetta, valore):
+    """Riga di scrittura in fondo allo schermo. Invio = conferma, Esc = annulla (restituisce None)."""
+    testo = str(valore)
+    S.scr.timeout(-1)
+    curses.curs_set(1)
+    try:
+        while True:
+            H, W = S.dim
+            S.scrivi(H - 2, 0, " " * (W - 1), "sel")
+            S.scrivi(H - 2, 1, f"{etichetta}: {testo}", "sel")
+            try:
+                S.scr.move(H - 2, min(W - 2, 3 + len(etichetta) + len(testo)))
+            except curses.error:
+                pass
+            S.scr.refresh()
+            k = S.scr.get_wch()
+            if k in ("\n", "\r", curses.KEY_ENTER):
+                return testo
+            if k in ("\x1b",):
+                return None
+            if k in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+                testo = testo[:-1]
+            elif isinstance(k, str) and k.isprintable() and len(testo) < 80:
+                testo += k
+    finally:
+        curses.curs_set(0)
+
+
+def superteam(S, stato):
+    """[V70] Pagina SuperTeam: le impostazioni della squadra della versione scelta e la prova di collegamento."""
+    nome = stato["versione"]
+    squadra = leggi_squadra(nome)
+    if "SQUADRA" not in squadra:
+        stato["messaggio"] = f"{nome} non ha la comunicazione col compagno (serve la V70, o la V67)"
+        return
+    salvati = leggi_impostazioni(nome)
+    codice = {k: v["codice"] for k, v in squadra.items()}
+    valori = {k: (salvati[k] if k in salvati and type(salvati[k]) is type(codice[k]) else codice[k]) for k in codice}
+    iniziali = dict(valori)
+    campi = [c for c in CAMPI_SQUADRA if c[0] in codice or (c[0].startswith("CANALE:") and "SQUADRA_MODI" in codice)]
+    ha_spike = "SQUADRA_SPIKE_NOME" in codice
+    if not ha_spike:
+        campi = [c for c in campi if c[0] != "CANALE:spike"]
+    ip, mac, bleak_ok = info_rete()
+    sel, messaggio = 0, ""
+    if not squadra_dal_bios(nome):
+        messaggio = (f"ATTENZIONE: {nome} legge dal BIOS solo gli interruttori vero/falso: i testi (IP, parole) qui "
+                     "valgono solo per la prova")
+
+    def valore_di(campo):
+        if campo.startswith("CANALE:"):
+            return campo[7:] in valori.get("SQUADRA_MODI", [])
+        return valori[campo]
+
+    while True:
+        modificato = valori != iniziali
+        S.base(f"SuperTeam: comunicazione col robot compagno ({nome})" + ("   * NON SALVATO" if modificato else ""),
+               [("↑↓", "scegli"), ("Invio", "cambia"), ("C", "come il codice"), ("S", "salva"),
+                ("P", "PROVA DI COLLEGAMENTO"), ("Esc", "indietro")])
+        H, W = S.dim
+        lista_w = min(72, W - 34)
+        S.cornice(3, 1, H - 5, lista_w, "IMPOSTAZIONI DELLA SQUADRA")
+        alt = H - 7
+        primo = max(0, min(sel - alt // 2, len(campi) - alt))
+        for i, (campo, etichetta, _) in enumerate(campi[primo:primo + alt]):
+            j = primo + i
+            v = valore_di(campo)
+            if isinstance(v, bool):
+                testo_v, stile_v = ("[ ACCESO ]" if v else "[ SPENTO ]"), ("verde" if v else "rosso")
+            else:
+                testo_v, stile_v = (str(v) if str(v) != "" else "(vuoto)"), "giallo"
+            diverso = (v != (campo[7:] in codice.get("SQUADRA_MODI", [])) if campo.startswith("CANALE:")
+                       else v != codice[campo])
+            rientro = "   " if campo.startswith("CANALE:") else ""
+            S.scrivi(4 + i, 3, f"{rientro}{etichetta}"[:30].ljust(31), "sel" if j == sel else "fondo")
+            S.scrivi(4 + i, 35, testo_v[:lista_w - 39].ljust(lista_w - 39), "sel" if j == sel else stile_v)
+            S.scrivi(4 + i, lista_w - 2, "*" if diverso else " ", "giallo")
+        # a destra: aiuto e cosa dire al compagno
+        dx = W - lista_w - 3
+        S.cornice(3, lista_w + 2, H - 5, dx, "AIUTO")
+        campo, etichetta, aiuto = campi[sel]
+        y = 5
+        S.scrivi(y, lista_w + 4, etichetta, "giallo")
+        y += 1
+        if not campo.startswith("CANALE:"):
+            S.scrivi(y, lista_w + 4, campo, "ciano")
+            y += 1
+        y += 1
+        for r in a_capo(aiuto, dx - 4)[:8]:
+            S.scrivi(y, lista_w + 4, r)
+            y += 1
+        y += 1
+        S.scrivi(y, lista_w + 4, "IL NOSTRO ROBOT (da dire al compagno)", "giallo")
+        y += 1
+        porta, web = valori.get("SQUADRA_PORTA", 5005), valori.get("SQUADRA_PORTA_HTTP", 8080)
+        for r in [f"IP: {', '.join(ip) or '? (Wi-Fi spento?)'}",
+                  f"UDP e TCP porta {porta}",
+                  f"web: http://{ip[0] if ip else '<IP>'}:{web}/GO",
+                  f"Bluetooth: {mac or '?'}",
+                  ("SPIKE: pronto (bleak installato)" if bleak_ok else "SPIKE: manca bleak: sudo apt install python3-bleak")
+                  if ha_spike else "SPIKE: serve la V70"]:
+            for rr in a_capo(r, dx - 4):
+                S.scrivi(y, lista_w + 4, rr, "ciano")
+                y += 1
+        if ha_spike:
+            y += 1
+            for r in a_capo("Allo SPIKE: firmware Pybricks e spike_compagno.py (cartella della versione) caricato da "
+                            "code.pybricks.com.", dx - 4):
+                S.scrivi(y, lista_w + 4, r)
+                y += 1
+        if messaggio:
+            S.avvisa(messaggio, "rosso" if messaggio.startswith("ATTENZIONE") else "giallo")
+        S.scr.refresh()
+        k = S.scr.getch()
+        messaggio = ""
+        if k == curses.KEY_UP:
+            sel = (sel - 1) % len(campi)
+        elif k == curses.KEY_DOWN:
+            sel = (sel + 1) % len(campi)
+        elif k in (10, 13, curses.KEY_ENTER, ord(" ")):
+            v = valore_di(campo)
+            if campo.startswith("CANALE:"):
+                modi = [m for m in valori["SQUADRA_MODI"] if m != campo[7:]]
+                if not v:
+                    modi.append(campo[7:])
+                ordine = ["udp", "tcp", "http", "bt", "spike"]
+                valori["SQUADRA_MODI"] = sorted(modi, key=lambda m: ordine.index(m) if m in ordine else 99)
+            elif isinstance(v, bool):
+                valori[campo] = not v
+            else:
+                nuovo = chiedi_testo(S, etichetta, v)
+                if nuovo is not None:
+                    try:
+                        valori[campo] = type(codice[campo])(nuovo.strip()) if not isinstance(codice[campo], str) \
+                            else nuovo.strip()
+                    except ValueError:
+                        messaggio = f"'{nuovo}' non è un numero"
+        elif k in (ord("c"), ord("C")):
+            if campo.startswith("CANALE:"):
+                valori["SQUADRA_MODI"] = list(codice["SQUADRA_MODI"])
+            else:
+                valori[campo] = codice[campo]
+        elif k in (ord("s"), ord("S"), curses.KEY_F10):
+            n = salva_impostazioni(nome, valori, codice)
+            iniziali = dict(valori)
+            messaggio = f"Salvato in {nome}/impostazioni.json ({n} impostazioni diverse dal codice)"
+        elif k in (ord("p"), ord("P")):
+            messaggio = prova_collegamento(S, nome, valori)
+        elif k in (27, ord("q"), ord("Q")):
+            if valori != iniziali:
+                S.avvisa("Modifiche NON salvate: S = salva ed esci, N = esci senza salvare, altro = resta", "rosso")
+                S.scr.refresh()
+                r = S.scr.getch()
+                if r in (ord("s"), ord("S")):
+                    salva_impostazioni(nome, valori, codice)
+                    stato["messaggio"] = "SuperTeam: salvato"
+                    return
+                if r in (ord("n"), ord("N")):
+                    return
+                continue
+            return
+
+
+def prova_collegamento(S, nome, valori):
+    """Lancia ProvaSquadra.py della versione con le impostazioni della pagina (le porte si liberano quando finisce)."""
+    cartella = os.path.join(CASA, nome)
+    if not os.path.isfile(os.path.join(cartella, "ProvaSquadra.py")):
+        return f"{nome} non ha ProvaSquadra.py"
+    if programma_in_corso():
+        return "Il programma del robot sta girando e usa le stesse porte: chiudilo prima della prova"
+    cmd = [sys.executable, "ProvaSquadra.py", "--modi", ",".join(valori.get("SQUADRA_MODI", []))]
+    for chiave, campo in (("--ip", "SQUADRA_COMPAGNO_IP"), ("--url", "SQUADRA_COMPAGNO_URL"),
+                          ("--mac", "SQUADRA_BT_MAC"), ("--porta", "SQUADRA_PORTA"), ("--http", "SQUADRA_PORTA_HTTP"),
+                          ("--spike", "SQUADRA_SPIKE_NOME"), ("--spike-mac", "SQUADRA_SPIKE_MAC"),
+                          ("--nome", "SQUADRA_NOME")):
+        if valori.get(campo) not in (None, ""):
+            cmd += [chiave, str(valori[campo])]
+    curses.def_prog_mode()
+    curses.endwin()
+    print("\033[2J\033[H\033[44;97m" + " PROVA DI COLLEGAMENTO COL COMPAGNO ".center(80) + "\033[0m")
+    print("Scrivete una parola e Invio per mandarla (GO, DONE...). s = stato, q = torna al BIOS.\n", flush=True)
+    try:
+        codice = subprocess.call(cmd, cwd=cartella)
+    except KeyboardInterrupt:
+        codice = 130
+    curses.reset_prog_mode()
+    S.scr.clear()
+    return f"Prova di collegamento finita (codice {codice})"
 
 
 def versione_gara(S, stato):
@@ -807,6 +1097,10 @@ def principale(scr, args):
             scatole_nere(S, stato)
         elif scelta == "6":
             ripristina(S, stato)
+        elif scelta == "7":
+            nome = scegli_versione(S, stato, "SuperTeam: di quale versione?", "apri")
+            if nome:
+                superteam(S, stato)
         elif scelta == "Q":
             return ("esci", None)
 
