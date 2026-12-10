@@ -17,7 +17,16 @@ dici() { echo "$1"; echo "$(date '+%d/%m %H:%M:%S') $1" >> "$LOG"; }
 cd "$CASA" || exit 1
 
 SCELTA=""
-if [ -f "$CASA/ClaudeRob_FISSA" ]; then
+# (10/12, V69) il BIOS (bios.py) passa la versione scelta dal menu in CLAUDEROB_SCELTA: vale solo per questa partenza
+if [ -n "$CLAUDEROB_SCELTA" ]; then
+    if [ -f "$CASA/$CLAUDEROB_SCELTA/RwdFoto.py" ]; then
+        SCELTA="$CLAUDEROB_SCELTA"
+        dici "Versione scelta nel BIOS: $SCELTA"
+    else
+        dici "ATTENZIONE: il BIOS ha scelto '$CLAUDEROB_SCELTA' ma la cartella non c'è (o è senza RwdFoto.py)"
+    fi
+fi
+if [ -z "$SCELTA" ] && [ -f "$CASA/ClaudeRob_FISSA" ]; then
     SCELTA=$(head -n 1 "$CASA/ClaudeRob_FISSA" | tr -d '[:space:]')
     if [ -f "$CASA/$SCELTA/RwdFoto.py" ]; then
         dici "Versione FISSATA nel file ClaudeRob_FISSA: $SCELTA"
