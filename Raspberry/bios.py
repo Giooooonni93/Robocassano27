@@ -28,7 +28,7 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.3"   # 1.1 (V70): pagina SuperTeam; 1.2 (11/12): F2 = torna al BIOS; 1.3: finestra grande per la cabina
+VERSIONE_BIOS = "1.4"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: terminale in UTF-8
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -1247,7 +1247,34 @@ def principale(scr, args):
             return ("esci", None)
 
 
+def terminale_utf8():
+    """(1.4, 11/12) Foto del prof 11/12 (BIOS lanciato a mano in VNC): cabina piena di "â" e disegnata due volte. Il sistema
+    è in it_IT@euro, non UTF-8: lxterminal aperto a mano mostra i caratteri della cabina come lettere strane. Se il
+    terminale non è in UTF-8 e c'è lo schermo, il BIOS si riapre da solo in una finestra nuova 120 x 40 in UTF-8
+    (--no-remote: un lxterminal nuovo, che non riusa quello vecchio con la lingua sbagliata)."""
+    import locale
+    import shutil
+    lingua = " ".join(os.environ.get(v, "") for v in ("LC_ALL", "LC_CTYPE", "LANG")).upper()
+    utf8 = ("UTF-8" in lingua or "UTF8" in lingua) and "utf" in (locale.getpreferredencoding(False) or "").lower()
+    if utf8 or os.environ.get("BIOS_RIAPERTO"):
+        return
+    schermo = os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    if schermo and shutil.which("lxterminal"):
+        print("BIOS: questo terminale non e' in UTF-8 (la cabina si vedrebbe piena di lettere strane):")
+        print("      lo riapro in una finestra nuova 120 x 40 in UTF-8. Questa finestra si puo' chiudere.")
+        env = dict(os.environ, LANG="C.UTF-8", LC_ALL="C.UTF-8", BIOS_RIAPERTO="1")
+        subprocess.Popen(["lxterminal", "--no-remote", "--geometry=120x40", "-e",
+                          sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env=env,
+                         start_new_session=True)
+        sys.exit(0)
+    os.environ.update(LANG="C.UTF-8", LC_ALL="C.UTF-8")
+    print("BIOS: ATTENZIONE, terminale non in UTF-8: se la cabina si vede con lettere strane apri il BIOS cosi':")
+    print("      env LANG=C.UTF-8 LC_ALL=C.UTF-8 lxterminal --no-remote --geometry=120x40 -e python3 ~/bios.py")
+    time.sleep(3)
+
+
 def main():
+    terminale_utf8()                               # (1.4)
     args = {"subito": "--subito" in sys.argv, "secondi": SECONDI_ATTESA}
     if "--secondi" in sys.argv:
         try:

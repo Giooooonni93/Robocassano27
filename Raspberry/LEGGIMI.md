@@ -29,7 +29,11 @@ scatola nera chiusa; se non si chiude in 6 s lo ferma a forza e spegne le uscite
 **Finestra piccola** (BIOS 1.3, 11/12): la cabina vuole almeno 100 x 38; con meno la versione mostra il pannello vecchio
 (righe LASER / ASSETTO / MOTORI). Prima di lanciare il programma il BIOS chiede al terminale di diventare 120 x 40; se resta
 piccolo lo dice in rosso e aspetta Invio (al massimo 15 s). Ingrandendo la finestra anche dopo, la cabina compare da sola.
-Lanciato a mano: `env LANG=C.UTF-8 LC_ALL=C.UTF-8 lxterminal --geometry=120x40 -e python3 ~/bios.py`.
+Lanciato a mano: `env LANG=C.UTF-8 LC_ALL=C.UTF-8 lxterminal --no-remote --geometry=120x40 -e python3 ~/bios.py`.
+
+**Lettere strane ("â") nella cabina** (BIOS 1.4, 11/12): il Raspberry è in `it_IT@euro`, non in UTF-8, e un terminale aperto a
+mano (anche in VNC) mostra male i caratteri della cabina, che si disegna anche storta. Se il BIOS si accorge che il terminale
+non è in UTF-8, si riapre da solo in una finestra nuova 120 x 40 in UTF-8 (la finestra vecchia si può chiudere).
 
 Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tutto da solo.
 
