@@ -336,6 +336,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   attesa di Invio (max 15 s); avviso anche nel menu. Foto del prof 11/12: finestra di ~34 righe → pannello vecchio invece della cabina
   (la V70 passa da sola alla cabina se la finestra viene ingrandita). Nella stessa foto: "Ricerca porta Arduino" ogni 20 s = Nano ESP32
   non vista dal Raspberry (da capire: cavo, sketch V4).
+- **BIOS 1.4** (11/12): terminale non UTF-8 (lxterminal aperto a mano o in VNC, sistema it_IT@euro: cabina piena di "â" e disegnata
+  storta, foto 11/12 09:12) → il BIOS si riapre in `lxterminal --no-remote --geometry=120x40` con LANG/LC_ALL=C.UTF-8 (`BIOS_RIAPERTO`).
+  Stessa foto: la Nano ESP32 sparisce ancora (Errno 5) allo switch spento anche con il LED acceso; con l'Arduino zitto `LaserVeri`
+  aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
