@@ -13,6 +13,8 @@
 #        python3 ~/bios.py --subito      (niente conto alla rovescia: va diretto al menu)
 #        python3 ~/bios.py --secondi 10  (conto alla rovescia di 10 s)
 #  Tasti: frecce, Invio, Esc (indietro), numeri del menu, F10 o S (salva), Q (esci al terminale).
+#  (1.2, 11/12) Mentre gira il programma del robot, F2 lo ferma come Ctrl+C (motori fermi, scatola nera chiusa) e torna
+#  al BIOS. Il programma gira in un terminale "di mezzo" (pty): il BIOS passa tutto lo schermo e tutti i tasti, tranne F2.
 #  Serve un terminale di almeno 80 x 24 (la cabina usa 120 x 40) in UTF-8.
 # =====================================================================================================================
 import curses
@@ -26,7 +28,7 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.1"   # 1.1 (V70): pagina SuperTeam
+VERSIONE_BIOS = "1.2"   # 1.1 (V70): pagina SuperTeam; 1.2 (11/12): F2 = torna al BIOS mentre gira il programma
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -1055,21 +1057,125 @@ def script_avvio():
     return None
 
 
+# (1.2) F2 nei terminali più comuni: xterm/lxterminal/VTE, rxvt e VT220, console di Linux, xterm con modificatori
+TASTI_F2 = (b"\x1bOQ", b"\x1b[12~", b"\x1b[[B", b"\x1b[1;2Q", b"\x1b[1;5Q", b"\x1b[Q")
+
+
+def ferma_motori():
+    """Dopo un programma chiuso a forza: spegne le uscite delle due PCA9685 (come Rwd.SpegniPWM), per sicurezza."""
+    try:
+        import smbus2
+        bus = smbus2.SMBus(1)
+        for indirizzo in (0x41, 0x40):
+            try:
+                bus.write_byte_data(indirizzo, 0xFD, 0x10)    # ALL_LED_OFF_H: tutte le uscite spente
+            except OSError:
+                pass
+        bus.close()
+    except Exception:
+        pass
+
+
+def esegui_con_f2(cmd, cwd, env):
+    """Fa girare cmd in un terminale di mezzo (pty): schermo e tasti passano, F2 ferma il programma.
+    Restituisce (codice d'uscita, True se è stato premuto F2)."""
+    import pty
+    import select
+    import signal
+    import termios
+    import tty
+    import fcntl
+    import struct
+    pid, fd = pty.fork()
+    if pid == 0:                                   # figlio: il programma del robot
+        try:
+            if cwd:
+                os.chdir(cwd)
+            os.execvpe(cmd[0], cmd, env)
+        finally:
+            os._exit(127)
+
+    def misura(*_):
+        try:
+            dim = fcntl.ioctl(sys.stdout.fileno(), termios.TIOCGWINSZ, b"\0" * 8)
+            fcntl.ioctl(fd, termios.TIOCSWINSZ, dim)
+            os.killpg(pid, signal.SIGWINCH)
+        except Exception:
+            pass
+    misura()
+    vecchio_winch = signal.signal(signal.SIGWINCH, misura)
+    ingresso = sys.stdin.fileno()
+    vecchio_tty = termios.tcgetattr(ingresso)
+    tty.setraw(ingresso)
+    premuto_f2, codice, fine_f2 = False, None, None
+    try:
+        while True:
+            try:
+                pronti, _, _ = select.select([fd, ingresso], [], [], 0.2)
+            except InterruptedError:
+                continue
+            if fd in pronti:
+                try:
+                    dati = os.read(fd, 65536)
+                except OSError:
+                    dati = b""
+                if not dati:
+                    break                              # il programma è finito
+                os.write(sys.stdout.fileno(), dati)
+            if ingresso in pronti:
+                tasti = os.read(ingresso, 1024)
+                if any(f2 in tasti for f2 in TASTI_F2) and not premuto_f2:
+                    premuto_f2, fine_f2 = True, time.time()
+                    os.write(sys.stdout.fileno(), b"\r\n\x1b[0m\x1b[44;97m F2: fermo il programma e torno al BIOS... \x1b[0m\r\n")
+                    try:
+                        os.killpg(pid, signal.SIGINT)      # come Ctrl+C: arresto sicuro del programma (FIX 6)
+                    except ProcessLookupError:
+                        pass
+                elif not premuto_f2:
+                    os.write(fd, tasti)
+            if premuto_f2:                             # non si chiude da solo: prima SIGTERM, poi SIGKILL
+                attesa = time.time() - fine_f2
+                try:
+                    if attesa > 10:
+                        os.killpg(pid, signal.SIGKILL)
+                    elif attesa > 6:
+                        os.killpg(pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+    finally:
+        termios.tcsetattr(ingresso, termios.TCSADRAIN, vecchio_tty)
+        signal.signal(signal.SIGWINCH, vecchio_winch)
+        try:
+            _, stato = os.waitpid(pid, 0)
+            codice = os.waitstatus_to_exitcode(stato)
+        except ChildProcessError:
+            pass
+        os.close(fd)
+    if premuto_f2:
+        ferma_motori()
+    return codice, premuto_f2
+
+
 def lancia(nome):
     """Fa partire il robot con 'nome' (passando da avvia_ultima_versione.sh: modelli, ClaudeRob_GARA, log).
-    Restituisce il codice d'uscita del programma."""
+    Restituisce (codice d'uscita del programma, True se si è tornati al BIOS con F2)."""
     if programma_in_corso():
         print("Il programma del robot sta già girando: non ne parte un secondo (FIX 110).")
-        return None
+        return None, False
     env = dict(os.environ, CLAUDEROB_SCELTA=nome, LANG="C.UTF-8", LC_ALL="C.UTF-8")
     script = script_avvio()
-    print(f"\n=== BIOS: parte {nome} ===\n", flush=True)
+    cmd, cwd = (["bash", script], None) if script else (["bash", "./avvia.sh"], os.path.join(CASA, nome))
+    # (1.2) schermo e cronologia puliti: la cabina parte in alto (prima restava sotto le scritte del BIOS);
+    # nel titolo della finestra il promemoria di F2
+    sys.stdout.write(f"\033]0;{nome}  -  F2 = torna al BIOS\007\033[0m\033[3J\033[2J\033[H")
+    sys.stdout.write(f"=== BIOS: parte {nome}   (F2 = ferma il programma e torna al BIOS) ===\n\n")
+    sys.stdout.flush()
     try:
-        if script:
-            return subprocess.call(["bash", script], env=env)
-        return subprocess.call(["bash", "./avvia.sh"], cwd=os.path.join(CASA, nome), env=env)
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            return esegui_con_f2(cmd, cwd, env)
+        return subprocess.call(cmd, cwd=cwd, env=env), False
     except KeyboardInterrupt:
-        return 130
+        return 130, False
 
 
 def principale(scr, args):
@@ -1134,8 +1240,11 @@ def main():
         if azione != "lancia" or not nome:
             print("BIOS chiuso. Per riaprirlo: python3 ~/bios.py")
             return
-        codice = lancia(nome)
+        codice, con_f2 = lancia(nome)
         args["tornato"] = True
+        if con_f2:
+            args["messaggio"] = f"F2: programma di {nome} fermato (codice {codice}). Sei nel BIOS."
+            continue
         args["messaggio"] = f"Il programma di {nome} si è chiuso (codice {codice}). Sei di nuovo nel BIOS."
         try:
             input("\nIl programma del robot si è chiuso. Premi Invio per tornare al BIOS...")

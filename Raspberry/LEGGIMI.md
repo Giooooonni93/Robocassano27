@@ -22,6 +22,10 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
      compagno (i nostri IP e porte). **P** = prova di collegamento dal vivo (si scrive una parola e parte, si vede cosa
      arriva; q = torna al BIOS). Per lo SPIKE, una volta sola: `sudo apt install python3-bleak`.
 
+**F2 = torna al BIOS** (BIOS 1.2, 11/12): mentre gira il programma del robot, F2 lo ferma come Ctrl+C (motori fermi,
+scatola nera chiusa; se non si chiude in 6 s lo ferma a forza e spegne le uscite dei motori) e torna al menu. Il promemoria
+è nel titolo della finestra. Prima di lanciare il programma il BIOS pulisce lo schermo: la cabina parte in alto.
+
 Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tutto da solo.
 
 ![Accensione](../immagini/bios/1_accensione.png)
