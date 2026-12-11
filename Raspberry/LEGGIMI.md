@@ -26,6 +26,11 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
 scatola nera chiusa; se non si chiude in 6 s lo ferma a forza e spegne le uscite dei motori) e torna al menu. Il promemoria
 è nel titolo della finestra. Prima di lanciare il programma il BIOS pulisce lo schermo: la cabina parte in alto.
 
+**Finestra piccola** (BIOS 1.3, 11/12): la cabina vuole almeno 100 x 38; con meno la versione mostra il pannello vecchio
+(righe LASER / ASSETTO / MOTORI). Prima di lanciare il programma il BIOS chiede al terminale di diventare 120 x 40; se resta
+piccolo lo dice in rosso e aspetta Invio (al massimo 15 s). Ingrandendo la finestra anche dopo, la cabina compare da sola.
+Lanciato a mano: `env LANG=C.UTF-8 LC_ALL=C.UTF-8 lxterminal --geometry=120x40 -e python3 ~/bios.py`.
+
 Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tutto da solo.
 
 ![Accensione](../immagini/bios/1_accensione.png)

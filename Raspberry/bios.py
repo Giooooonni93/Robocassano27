@@ -28,7 +28,7 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.2"   # 1.1 (V70): pagina SuperTeam; 1.2 (11/12): F2 = torna al BIOS mentre gira il programma
+VERSIONE_BIOS = "1.3"   # 1.1 (V70): pagina SuperTeam; 1.2 (11/12): F2 = torna al BIOS; 1.3: finestra grande per la cabina
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -575,6 +575,9 @@ def menu_principale(S, stato):
             S.scrivi(y, sx + 4, f"{k:17s}: ", "fondo")
             S.scrivi(y, sx + 23, v, "giallo" if k in ("Versione scelta", "Versione di gara") else "fondo")
             y += 1
+        if H < 38 or W < 100:                            # (1.3)
+            S.avvisa(f"Finestra {W} x {H}: per la cabina serve almeno 100 x 38. Ingrandiscila (doppio clic sul titolo).",
+                     "rosso")
         if stato.get("messaggio"):
             S.avvisa(stato.pop("messaggio"))
         S.scr.refresh()
@@ -1156,6 +1159,36 @@ def esegui_con_f2(cmd, cwd, env):
     return codice, premuto_f2
 
 
+def finestra_grande(colonne=120, righe=40, minimo=(100, 38)):
+    """(1.3) Chiede al terminale di diventare colonne x righe; se resta più piccolo del minimo della cabina avvisa e
+    aspetta un tasto (con un tempo massimo, così all'accensione si parte lo stesso)."""
+    import shutil
+    if not sys.stdout.isatty():
+        return
+    c, r = shutil.get_terminal_size((0, 0))
+    if c >= minimo[0] and r >= minimo[1]:
+        return
+    sys.stdout.write(f"\033[8;{righe};{colonne}t")   # "ridimensiona la finestra" (xterm, lxterminal/VTE)
+    sys.stdout.flush()
+    time.sleep(0.5)
+    c, r = shutil.get_terminal_size((0, 0))
+    if c >= minimo[0] and r >= minimo[1]:
+        return
+    sys.stdout.write(f"\033[2J\033[H\033[41;97m FINESTRA PICCOLA: {c} x {r}. La cabina vuole almeno {minimo[0]} x {minimo[1]}. "
+                     "\033[0m\n\nIngrandisci la finestra (doppio clic sulla barra del titolo) e premi Invio.\n"
+                     "Fra 15 s parto lo stesso: si vedrà il pannello vecchio (anche dopo, ingrandendo, compare la cabina).\n")
+    sys.stdout.flush()
+    import select
+    fine = time.time() + 15
+    while time.time() < fine:
+        if select.select([sys.stdin], [], [], 0.5)[0]:
+            sys.stdin.readline()
+            break
+        c, r = shutil.get_terminal_size((0, 0))
+        if c >= minimo[0] and r >= minimo[1]:
+            break
+
+
 def lancia(nome):
     """Fa partire il robot con 'nome' (passando da avvia_ultima_versione.sh: modelli, ClaudeRob_GARA, log).
     Restituisce (codice d'uscita del programma, True se si è tornati al BIOS con F2)."""
@@ -1165,6 +1198,9 @@ def lancia(nome):
     env = dict(os.environ, CLAUDEROB_SCELTA=nome, LANG="C.UTF-8", LC_ALL="C.UTF-8")
     script = script_avvio()
     cmd, cwd = (["bash", script], None) if script else (["bash", "./avvia.sh"], os.path.join(CASA, nome))
+    # (1.3, 11/12) la cabina vuole almeno 100 x 38 (con meno la versione mostra il pannello vecchio, foto del prof 11/12:
+    # finestra di circa 34 righe). Si chiede al terminale di diventare 120 x 40 e, se resta piccolo, lo si dice in rosso.
+    finestra_grande()
     # (1.2) schermo e cronologia puliti: la cabina parte in alto (prima restava sotto le scritte del BIOS);
     # nel titolo della finestra il promemoria di F2
     sys.stdout.write(f"\033]0;{nome}  -  F2 = torna al BIOS\007\033[0m\033[3J\033[2J\033[H")

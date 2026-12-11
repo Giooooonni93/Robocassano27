@@ -332,6 +332,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - **BIOS 1.2** (11/12, nessuna versione nuova del robot): il programma gira in un pty "di mezzo"; **F2** = SIGINT al gruppo del
   programma (arresto sicuro, FIX 6), dopo 6 s SIGTERM, dopo 10 s SIGKILL, poi `ferma_motori()` (PCA9685 0x41/0x40, 0xFD = 0x10) e
   ritorno al menu; schermo pulito prima del lancio (la cabina restava sotto le scritte del BIOS); titolo della finestra "F2 = torna al BIOS".
+- **BIOS 1.3** (11/12): prima del lancio chiede al terminale 120 x 40 (`\033[8;40;120t`); se resta sotto 100 x 38 avviso rosso e
+  attesa di Invio (max 15 s); avviso anche nel menu. Foto del prof 11/12: finestra di ~34 righe → pannello vecchio invece della cabina
+  (la V70 passa da sola alla cabina se la finestra viene ingrandita). Nella stessa foto: "Ricerca porta Arduino" ogni 20 s = Nano ESP32
+  non vista dal Raspberry (da capire: cavo, sketch V4).
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
