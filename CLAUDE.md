@@ -329,6 +329,9 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   i vecchi); programma per lo SPIKE `spike_compagno.py`. FIX 177: `impostazioni.json` anche per `SQUADRA_*` (stesso tipo) e
   `SQUADRA_MODI`; BIOS 1.1 pagina **7 SuperTeam** + prova di collegamento (`ProvaSquadra.py`). Prove: `prova_spike.py` (hub finto),
   `prova_bios.py`. Non provato con uno SPIKE vero né con la Justice League.
+- **BIOS 1.2** (11/12, nessuna versione nuova del robot): il programma gira in un pty "di mezzo"; **F2** = SIGINT al gruppo del
+  programma (arresto sicuro, FIX 6), dopo 6 s SIGTERM, dopo 10 s SIGKILL, poi `ferma_motori()` (PCA9685 0x41/0x40, 0xFD = 0x10) e
+  ritorno al menu; schermo pulito prima del lancio (la cabina restava sotto le scritte del BIOS); titolo della finestra "F2 = torna al BIOS".
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
