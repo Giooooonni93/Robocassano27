@@ -12,11 +12,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Si scrive in **italiano**, in modo diretto e semplice (i ragazzi devono capire).
 
 ## Regole fisse (da rispettare sempre)
-1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V70**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34).
+1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V71**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34).
    Il simulatore ha la sua numerazione: `ClaudeRob_Simulatore_V<n>` (ultimo: **V32**).
 2. **Non modificare mai** le cartelle delle versioni già consegnate: si copia l'ultima e si lavora sulla copia.
 3. I **nomi dei file** delle classi non cambiano mai (`RwdFoto.py`, `ViennaClsRobot.py`, `ViennaDataConf.py`, ...).
-4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 177**; 160-170 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
+4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 179**; 160-170 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
@@ -108,7 +108,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   lato corto accanto al triangolo rosso; i triangoli (rosso e verde) vengono spostati tra le prove; c'è una parete a
   destra di una parte della pista e un'altalena dopo l'uscita.
 
-## Il codice (ClaudeRob_V70, impronta 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
+## Il codice (ClaudeRob_V71, impronta 57b9ec3309b33f45; V70: 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
 - `RwdFoto.py` – programma di gara (~4500 righe): seguilinea `InseguitoreIA`, verdi e incroci, ostacolo, ingresso
   (`TrovaIngressoArena`, `DirezioneIngresso`, `CentraSullIngresso`, `EntraDallaPorta`), palline (`ArenaAI`), uscita
   (`TrovaUscitaArena` → `AvvicinatiAlMuro` / `GiroDeiMuri` / `SeguiParete` / `EsciDallaPortaDavanti` /
@@ -340,6 +340,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   storta, foto 11/12 09:12) → il BIOS si riapre in `lxterminal --no-remote --geometry=120x40` con LANG/LC_ALL=C.UTF-8 (`BIOS_RIAPERTO`).
   Stessa foto: la Nano ESP32 sparisce ancora (Errno 5) allo switch spento anche con il LED acceso; con l'Arduino zitto `LaserVeri`
   aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
+- **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
+  e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
+  aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo
+  e "muro a 0 cm" con l'Arduino scollegato. Prove: `prova_lop_ingresso.py`, `prova_arduino_riavvio.py` (parte 3).
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
@@ -419,6 +423,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
+- **Nano ESP32 alimentata dallo switch** (dmesg 11/12: a ogni switch spento "USB disconnect" e la porta torna solo allo switch acceso,
+  1787→2039 s): il cavo USB non la alimenta. Prova: collegarla direttamente a una porta USB del Raspberry col cavo del Mac, switch spento,
+  `lsusb | grep -i nano`. Lo switch deve essere solo un segnale su D2.
+- **V71 sul robot**: impronta `57b9ec3309b33f45`. "Ingresso interrotto: switch spento durante ...", "Laser: Arduino scollegato ... aspetto che torni".
 - **V70 sul robot**: impronta `4044980a4880e9c6`. `sudo apt install python3-bleak`; BIOS aggiornato (1.1). Prova con la Justice League (cingoli):
   BIOS → 7 SuperTeam → P. Con uno SPIKE: firmware Pybricks + `spike_compagno.py`. Dopo le prove a squadre: SQUADRA spento.
   La PR #79 (V67) è dentro la V70: si può chiudere quando la V70 è unita.

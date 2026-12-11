@@ -9,7 +9,7 @@
   |                                                                                   |
   |        -=[  RoboCup Junior  :::  Rescue Line  :::  Cassano allo Ionio  ]=-        |
   |                                                                                   |
-  |       [ ClaudeRob V70 ]     [ 177 FIX ]     [ una scatola nera alla volta ]       |
+  |       [ ClaudeRob V71 ]     [ 179 FIX ]     [ una scatola nera alla volta ]       |
   `-=================================================================================-'
 ```
 
@@ -19,8 +19,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/RoboCup%20Junior-Rescue%20Line-1f8a70" alt="RoboCup Junior Rescue Line">
-  <img src="https://img.shields.io/badge/codice-ClaudeRob%20V70-0d1b2a" alt="Versione ClaudeRob V70">
-  <img src="https://img.shields.io/badge/FIX-177-d64545" alt="177 correzioni">
+  <img src="https://img.shields.io/badge/codice-ClaudeRob%20V71-0d1b2a" alt="Versione ClaudeRob V71">
+  <img src="https://img.shields.io/badge/FIX-179-d64545" alt="179 correzioni">
   <img src="https://img.shields.io/badge/Raspberry%20Pi-5-c51a4a?logo=raspberrypi&logoColor=white" alt="Raspberry Pi 5">
   <img src="https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/simulatore-V32-6b7280" alt="Simulatore V32">
@@ -83,8 +83,8 @@ flowchart LR
     P --> R
 ```
 
-Dal primo programma della squadra a oggi: **177 correzioni** (FIX), ognuna con il suo perché, raccontate nel
-[`CHANGELOG`](ClaudeRob_V70/CHANGELOG.md).
+Dal primo programma della squadra a oggi: **179 correzioni** (FIX), ognuna con il suo perché, raccontate nel
+[`CHANGELOG`](ClaudeRob_V71/CHANGELOG.md).
 
 ## 👥 La squadra
 
@@ -119,7 +119,8 @@ Lavoriamo con persone e agenti di intelligenza artificiale insieme, ma con una r
 | 1 dicembre 2026 | V63 | Arduino sempre collegato, ostacolo e altalena superati, **3 vittime su 3**; l'uscita dall'arena troppo lenta e la linea sbagliata subito fuori diventano la V64 |
 | 3-4 dicembre 2026 | V64 | camera della linea nuova (lente Wide): stesso campo visivo; ostacolo superato 3 volte su 3, ma con un giro largo (16-23 s); il 3/12 la camera arena si è fermata e ha bloccato il programma |
 | 10 dicembre 2026 | V64 | **Arduino Nano ESP32** al posto della Nano: funziona, ma è alimentata dallo switch: la cabina parte solo con lo switch acceso e a ogni LoP la scheda si riavvia; uscita dall'arena di 2 minuti per un riavvio sulla striscia nera |
-| prossima prova | **V69** | 🔜 il **BIOS del robot**: all'accensione schermata blu, si sceglie la versione e si accendono o spengono gli interruttori senza toccare il codice; e dalla V68: programma e cabina partono anche senza Arduino, niente decisioni con i laser a zero, rotta che continua dopo un riavvio; sketch V4 della Nano ESP32 (50 righe al secondo, niente magnetometro); con la V65: ostacolo col contorno, da provare (interruttore) |
+| 10-11 dicembre 2026 | V70 | **BIOS del robot** all'accensione (versione, interruttori, F2 per tornarci); la Nano ESP32 si scollega ancora allo switch spento |
+| prossima prova | **V71** | 🔜 switch spento durante l'ingresso: l'arena non conta; Arduino scollegato: niente "muro a 0 cm"; con il BIOS: ingresso dell'ostacolo col contorno (V65) da provare |
 | prove a squadre | **V70** | 🔜 comunicazione con il robot compagno (SuperTeam, dalla V67): Wi-Fi, Bluetooth e **LEGO SPIKE** (Pybricks); dal BIOS: pagina SuperTeam e prova di collegamento; guida in inglese per l'altra squadra (`SQUADRA_LEGGIMI.md`) |
 
 Nel simulatore V32 ogni versione nuova viene confrontata con quella prima dal **controllo automatico** a ogni pull request
@@ -130,9 +131,9 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 
 | Cartella | Cosa c'è |
 |---|---|
-| [`ClaudeRob_V70/`](ClaudeRob_V70/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
+| [`ClaudeRob_V71/`](ClaudeRob_V71/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
 | [`INTERRUTTORI.md`](INTERRUTTORI.md) | tutti i `True` / `False` di `ViennaDataConf.py`, con cosa fanno (si cambiano dal BIOS); si rifà con `Strumenti_prove_Claude/elenco_interruttori.py` |
-| `ClaudeRob_V39/` … [`ClaudeRob_V69/`](ClaudeRob_V69/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V70/CHANGELOG.md)) |
+| `ClaudeRob_V39/` … [`ClaudeRob_V70/`](ClaudeRob_V70/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V71/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
 | [`ClaudeRob_Simulatore_V31/`](ClaudeRob_Simulatore_V31/) | il simulatore precedente, tenuto per i confronti |
 | [`Strumenti_prove_Claude/`](Strumenti_prove_Claude/) | prove automatiche di porte e altalena nel simulatore |
@@ -152,14 +153,14 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 ```
 pip3 install numpy opencv-python
 cd Strumenti_prove_Claude
-python3 gira.py ../ClaudeRob_V70 prova scuola_nuova 480 seme=1
+python3 gira.py ../ClaudeRob_V71 prova scuola_nuova 480 seme=1
 ```
 
 E per vederlo muoversi nel browser:
 
 ```
 cd ../ClaudeRob_Simulatore_V32
-python3 crea_replay.py prova.html replay_prova.json:"Prova V70"
+python3 crea_replay.py prova.html replay_prova.json:"Prova V71"
 ```
 
 ---
