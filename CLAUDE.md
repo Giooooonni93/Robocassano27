@@ -340,6 +340,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   storta, foto 11/12 09:12) → il BIOS si riapre in `lxterminal --no-remote --geometry=120x40` con LANG/LC_ALL=C.UTF-8 (`BIOS_RIAPERTO`).
   Stessa foto: la Nano ESP32 sparisce ancora (Errno 5) allo switch spento anche con il LED acceso; con l'Arduino zitto `LaserVeri`
   aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
+- **BIOS 1.5** (13/12): oltre a F2 anche **Ctrl+B** torna al BIOS (il prof in VNC dal Mac: F2 non arrivava; sul Mac F2 = luminosità,
+  serve fn+F2); i tasti speciali ricevuti in `~/bios_tasti.log`.
 - **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo
