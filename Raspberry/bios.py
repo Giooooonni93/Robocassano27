@@ -13,7 +13,7 @@
 #        python3 ~/bios.py --subito      (niente conto alla rovescia: va diretto al menu)
 #        python3 ~/bios.py --secondi 10  (conto alla rovescia di 10 s)
 #  Tasti: frecce, Invio, Esc (indietro), numeri del menu, F10 o S (salva), Q (esci al terminale).
-#  (1.2, 11/12) Mentre gira il programma del robot, F2 lo ferma come Ctrl+C (motori fermi, scatola nera chiusa) e torna
+#  (1.2, 11/12) Mentre gira il programma del robot, F2 (o Ctrl+B, 1.5) lo ferma come Ctrl+C (motori fermi, scatola nera chiusa) e torna
 #  al BIOS. Il programma gira in un terminale "di mezzo" (pty): il BIOS passa tutto lo schermo e tutti i tasti, tranne F2.
 #  Serve un terminale di almeno 80 x 24 (la cabina usa 120 x 40) in UTF-8.
 # =====================================================================================================================
@@ -28,7 +28,7 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.4"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: terminale in UTF-8
+VERSIONE_BIOS = "1.5"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: UTF-8; 1.5: anche Ctrl+B
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -1061,7 +1061,10 @@ def script_avvio():
 
 
 # (1.2) F2 nei terminali più comuni: xterm/lxterminal/VTE, rxvt e VT220, console di Linux, xterm con modificatori
-TASTI_F2 = (b"\x1bOQ", b"\x1b[12~", b"\x1b[[B", b"\x1b[1;2Q", b"\x1b[1;5Q", b"\x1b[Q")
+TASTI_F2 = (b"\x1bOQ", b"\x1b[12~", b"\x1b[[B", b"\x1b[1;2Q", b"\x1b[1;5Q", b"\x1b[Q",
+            b"\x02")    # (1.5, 13/12) anche Ctrl+B ("B" di BIOS): il prof (VNC dal Mac) premeva F2 e non succedeva niente.
+                         # Sulla tastiera del Mac F2 è la luminosità: il vero F2 arriva solo con fn+F2, e non tutti i
+                         # programmi VNC lo passano. Ctrl+B arriva sempre e il programma del robot non lo usa.
 
 
 def ferma_motori():
@@ -1127,9 +1130,15 @@ def esegui_con_f2(cmd, cwd, env):
                 os.write(sys.stdout.fileno(), dati)
             if ingresso in pronti:
                 tasti = os.read(ingresso, 1024)
+                if tasti.startswith(b"\x1b") and len(tasti) > 1:     # (1.5) i tasti speciali che arrivano, per capire F2
+                    try:
+                        with open(os.path.join(CASA, "bios_tasti.log"), "a") as f:
+                            f.write(f"{time.strftime('%d/%m %H:%M:%S')} {tasti!r}\n")
+                    except OSError:
+                        pass
                 if any(f2 in tasti for f2 in TASTI_F2) and not premuto_f2:
                     premuto_f2, fine_f2 = True, time.time()
-                    os.write(sys.stdout.fileno(), b"\r\n\x1b[0m\x1b[44;97m F2: fermo il programma e torno al BIOS... \x1b[0m\r\n")
+                    os.write(sys.stdout.fileno(), b"\r\n\x1b[0m\x1b[44;97m F2 / Ctrl+B: fermo il programma e torno al BIOS... \x1b[0m\r\n")
                     try:
                         os.killpg(pid, signal.SIGINT)      # come Ctrl+C: arresto sicuro del programma (FIX 6)
                     except ProcessLookupError:
@@ -1203,8 +1212,8 @@ def lancia(nome):
     finestra_grande()
     # (1.2) schermo e cronologia puliti: la cabina parte in alto (prima restava sotto le scritte del BIOS);
     # nel titolo della finestra il promemoria di F2
-    sys.stdout.write(f"\033]0;{nome}  -  F2 = torna al BIOS\007\033[0m\033[3J\033[2J\033[H")
-    sys.stdout.write(f"=== BIOS: parte {nome}   (F2 = ferma il programma e torna al BIOS) ===\n\n")
+    sys.stdout.write(f"\033]0;{nome}  -  F2 o Ctrl+B = torna al BIOS\007\033[0m\033[3J\033[2J\033[H")
+    sys.stdout.write(f"=== BIOS: parte {nome}   (F2 o Ctrl+B = ferma il programma e torna al BIOS) ===\n\n")
     sys.stdout.flush()
     try:
         if sys.stdin.isatty() and sys.stdout.isatty():

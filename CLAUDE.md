@@ -340,6 +340,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   storta, foto 11/12 09:12) → il BIOS si riapre in `lxterminal --no-remote --geometry=120x40` con LANG/LC_ALL=C.UTF-8 (`BIOS_RIAPERTO`).
   Stessa foto: la Nano ESP32 sparisce ancora (Errno 5) allo switch spento anche con il LED acceso; con l'Arduino zitto `LaserVeri`
   aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
+- **BIOS 1.5** (13/12): oltre a F2 anche **Ctrl+B** torna al BIOS (il prof in VNC dal Mac: F2 non arrivava; sul Mac F2 = luminosità,
+  serve fn+F2); i tasti speciali ricevuti in `~/bios_tasti.log`.
 - **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo
@@ -426,6 +428,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - **Nano ESP32 alimentata dallo switch** (dmesg 11/12: a ogni switch spento "USB disconnect" e la porta torna solo allo switch acceso,
   1787→2039 s): il cavo USB non la alimenta. Prova: collegarla direttamente a una porta USB del Raspberry col cavo del Mac, switch spento,
   `lsusb | grep -i nano`. Lo switch deve essere solo un segnale su D2.
+- **Sketch V5 della Nano ESP32** (11/12, `Arduino/InoSensorRobusto2_ESP32_V5/`): come la V4, XSHUT del laser **sinistro su D8** (morsetto di D7
+  otturato); davanti D6, destro D5. Il Bi-Switch resta in serie ai 5 V del cavo USB (scelta del prof, 11/12): a ogni LoP la Nano riparte.
 - **V71 sul robot**: impronta `57b9ec3309b33f45`. "Ingresso interrotto: switch spento durante ...", "Laser: Arduino scollegato ... aspetto che torni".
 - **V70 sul robot**: impronta `4044980a4880e9c6`. `sudo apt install python3-bleak`; BIOS aggiornato (1.1). Prova con la Justice League (cingoli):
   BIOS → 7 SuperTeam → P. Con uno SPIKE: firmware Pybricks + `spike_compagno.py`. Dopo le prove a squadre: SQUADRA spento.
