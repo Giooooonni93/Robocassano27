@@ -12,7 +12,8 @@ laser1,laser2,laser3,rotta,rollio,beccheggio,switch1,switch2,(9o valore),(10o va
 | `InoSensorRobusto/` | lo sketch del 21/10, così come il prof l'ha mandato il 28/11 ("dovrebbe essere questo") |
 | `InoSensorRobusto2/` | la versione nuova del 28/11: stessa riga di 10 valori, il Raspberry non va cambiato |
 | `InoSensorRobusto2_ESP32_V4/` | per la **Nano ESP32** (10/12, V4, dalla V2 di Gioele e dalla V3): i due nuclei (uno legge i sensori, l'altro manda), 50 righe al secondo, laser più veloci, BNO055 senza magnetometro (niente salti della bussola), watchdog. Stessa riga di 10 valori. Spiegazioni in cima al file. La Nano ESP32 va alimentata **solo dal cavo USB** del Raspberry (niente filo dai 5 V del robot a VIN/VBUS). Non compilato da Claude: "Verifica" nell'IDE |
-| `InoSensorRobusto2_ESP32_V5/` | (11/12) uguale alla V4, ma il filo XSHUT del laser **sinistro** è su **D8** (il morsetto di D7 è otturato). È quella da usare sul robot |
+| `InoSensorRobusto2_ESP32_V5/` | (11/12) uguale alla V4, ma il filo XSHUT del laser **sinistro** è su **D8** (il morsetto di D7 è otturato). (sostituita dalla V6) |
+| `InoSensorRobusto2_ESP32_V6/` | (14/12) **quella da usare.** Come la V5 (laser sinistro su D8), ma il BNO055 torna come nella V3 (modo NDOF, "morto" solo con tre zeri per 0,5 s), un BNO055 morto si riprova sempre più di rado (5-30 s) e durante i riavvii dei sensori le righe continuano. Con la V4/V5: bussola sempre a 0 e uno STOP ogni 1,2 s (scatole nere 14/12) |
 
 ## Cosa c'è di nuovo in InoSensorRobusto2 (segnato nel codice con `[ARDUINO n]`)
 

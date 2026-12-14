@@ -132,6 +132,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 | Cartella | Cosa c'è |
 |---|---|
 | [`ClaudeRob_V71/`](ClaudeRob_V71/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
+| [`ISTRUZIONI_PROVE.md`](ISTRUZIONI_PROVE.md) | **come si fa una prova del robot**, in una pagina: BIOS, controllo dei pezzi, versione, LoP, scatole nere |
 | [`INTERRUTTORI.md`](INTERRUTTORI.md) | tutti i `True` / `False` di `ViennaDataConf.py`, con cosa fanno (si cambiano dal BIOS); si rifà con `Strumenti_prove_Claude/elenco_interruttori.py` |
 | `ClaudeRob_V39/` … [`ClaudeRob_V70/`](ClaudeRob_V70/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V71/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
