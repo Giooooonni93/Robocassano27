@@ -342,6 +342,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
 - **BIOS 1.5** (13/12): oltre a F2 anche **Ctrl+B** torna al BIOS (il prof in VNC dal Mac: F2 non arrivava; sul Mac F2 = luminosità,
   serve fn+F2); i tasti speciali ricevuti in `~/bios_tasti.log`.
+- **BIOS 1.6** (14/12): spiegazioni semplici di tutti gli interruttori (cosa fa, ACCESO =, SPENTO =, "Cambialo se", consiglio) in
+  `Raspberry/interruttori_spiegati.json` (accanto a `~/bios.py`; senza, il commento del codice); gruppi nuovi "Ingresso dell'arena" e
+  "SuperTeam" (vince l'inizio del nome più lungo), anche gli interruttori della V72 di Gioele. Un interruttore nuovo = una voce nel file.
+  `prova_bios.py`: il terminale finto ora capisce "scorri" (CSI S/T) di ncurses (prima righe vecchie solo nell'anteprima).
 - **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo

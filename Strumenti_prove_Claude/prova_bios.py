@@ -35,7 +35,25 @@ for nome, imp, dur, lop in (("run_2026-12-10_12-09-58_V64.jsonl", None, 643.2, 9
         f.write(json.dumps(testa) + "\n" + json.dumps({"tipo": "c", "t": dur, "lop": lop}) + "\n")
 
 COL, RIG = 120, 40
-schermo = pyte.Screen(COL, RIG); flusso = pyte.ByteStream(schermo)
+class Schermo(pyte.Screen):
+    """(BIOS 1.6) pyte non conosce CSI n S / CSI n T (scorri su / giu' nella regione), che ncurses usa: senza, alcune
+    righe restavano quelle di prima solo nell'anteprima (sul terminale vero no)."""
+    def scroll_up(self, n=1, *a, **k):
+        x, y = self.cursor.x, self.cursor.y
+        alto, basso = self.margins or pyte.screens.Margins(0, self.lines - 1)
+        self.cursor.y = basso
+        for _ in range(max(1, n or 1)):
+            self.index()
+        self.cursor.x, self.cursor.y = x, y
+    def scroll_down(self, n=1, *a, **k):
+        x, y = self.cursor.x, self.cursor.y
+        alto, basso = self.margins or pyte.screens.Margins(0, self.lines - 1)
+        self.cursor.y = alto
+        for _ in range(max(1, n or 1)):
+            self.reverse_index()
+        self.cursor.x, self.cursor.y = x, y
+pyte.ByteStream.csi = dict(pyte.ByteStream.csi, S="scroll_up", T="scroll_down")
+schermo = Schermo(COL, RIG); flusso = pyte.ByteStream(schermo)
 pid, fd = pty.fork()
 if pid == 0:
     os.environ.update(CASA_ROBOT=CASA, TERM="xterm", LANG="C.UTF-8", LC_ALL="C.UTF-8", COLUMNS=str(COL), LINES=str(RIG))
