@@ -28,7 +28,8 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.5"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: UTF-8; 1.5: anche Ctrl+B
+VERSIONE_BIOS = "1.6"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: UTF-8; 1.5: anche Ctrl+B;
+                        # 1.6 (14/12): spiegazioni semplici degli interruttori (interruttori_spiegati.json)
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -37,14 +38,17 @@ SECONDI_ATTESA = 5
 # Gruppi degli interruttori: si riconoscono dall'inizio del nome (il primo che corrisponde vince)
 GRUPPI = [
     ("Ostacolo", ("OST_",)),
-    ("Linea, verdi, incroci", ("VERDE_", "CONTROLLO_VERDE", "DIETRO_", "INCROCI_", "RECUPERO_", "GAP_", "OSCILLA_")),
+    ("Linea, verdi, incroci", ("VERDE_", "CONTROLLO_VERDE", "DIETRO_", "INCROCI_", "RECUPERO_", "GAP_", "OSCILLA_",
+                               "CURVA_")),
     ("Salite, altalena, muso", ("FINE_SALITA", "ALTALENA", "IMPENNATA", "ROLLIO")),
-    ("Arena e palline", ("ARENA_", "RICERCA_", "PALLINA_", "LOP_", "ARGENTO_", "AZZERA_")),
+    ("Ingresso dell'arena", ("INGRESSO_", "ARGENTO_", "GAP_ARGENTO")),
+    ("Arena e palline", ("ARENA_", "RICERCA_", "PALLINA_", "LOP_", "AZZERA_", "SCARICO_")),
     ("Uscita dall'arena", ("USCITA_", "PARETE_")),
     ("Arrivo", ("ARRIVO_", "FERMO_DOPO", "FESTA")),
     ("Arduino e sensori", ("ARDUINO_", "LASER_", "BUSSOLA_", "SWITCH_")),
     ("Camere e luce", ("CAM_", "BLOCCA_ESPOSIZIONE", "LUCE_", "SALVA_FOTO")),
     ("Cabina e scatola nera", ("PANNELLO", "FINESTRE_", "CABINA_", "SCATOLA_", "CRUSCOTTO", "DEBUG", "UN_SOLO")),
+    ("SuperTeam", ("SQUADRA",)),
 ]
 ESCLUSI = {"BIOS_IMPOSTAZIONI"}
 
@@ -121,10 +125,58 @@ def legge_dalla_v69(nome):
 #  Gli interruttori di una versione (si LEGGE il file, non lo si esegue)
 # ---------------------------------------------------------------------------------------------------------------------
 def gruppo_di(nome):
+    """(1.6) Vince l'inizio piu' lungo: GAP_ARGENTO_CONTROLLO va nell'ingresso, GAP_SEGUI_... nella linea."""
+    migliore, lung = "Altro", 0
     for titolo, inizi in GRUPPI:
-        if nome.startswith(inizi):
-            return titolo
-    return "Altro"
+        for inizio in inizi:
+            if nome.startswith(inizio) and len(inizio) > lung:
+                migliore, lung = titolo, len(inizio)
+    return migliore
+
+
+def leggi_spiegazioni():
+    """(1.6) Spiegazioni semplici, scritte per la squadra, in interruttori_spiegati.json (accanto a bios.py o in CASA).
+    Una voce per interruttore: cosa, acceso, spento, spegni_se, consiglio. Se il file o la voce mancano: il commento del
+    codice, come prima. Il file non e' codice del robot: si corregge senza fare una versione nuova."""
+    for cartella in (os.path.dirname(os.path.abspath(__file__)), CASA):
+        try:
+            with open(os.path.join(cartella, "interruttori_spiegati.json"), encoding="utf-8") as f:
+                dati = json.load(f)
+            if isinstance(dati, dict):
+                return {k: v for k, v in dati.items() if isinstance(v, dict)}
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def aiuto_interruttore(S, v, y, x, larg, y_max):
+    """(1.6) Scrive la spiegazione di un interruttore nel riquadro AIUTO; restituisce la riga dopo l'ultima scritta."""
+    sp = v.get("semplice") or {}
+    if not sp.get("cosa"):
+        for r in a_capo(v["descr"], larg)[:max(0, y_max - y - 4)]:
+            S.scrivi(y, x, r)
+            y += 1
+        return y
+    pezzi = [("", sp.get("cosa", ""), "fondo"),
+             ("ACCESO = ", sp.get("acceso", ""), "verde"),
+             ("SPENTO = ", sp.get("spento", ""), "rosso"),
+             ("Cambialo se: ", sp.get("spegni_se", ""), "ciano"),
+             ("Consiglio: ", sp.get("consiglio", ""), "giallo")]
+    for etichetta, testo, stile in pezzi:
+        if not testo:
+            continue
+        righe = a_capo(etichetta + testo, larg)
+        for n, r in enumerate(righe):
+            if y >= y_max - 4:
+                return y
+            if n == 0 and etichetta:
+                S.scrivi(y, x, etichetta, stile)
+                S.scrivi(y, x + len(etichetta), r[len(etichetta):])
+            else:
+                S.scrivi(y, x, r)
+            y += 1
+        y += 1
+    return y - 1
 
 
 def leggi_interruttori(nome):
@@ -136,6 +188,7 @@ def leggi_interruttori(nome):
     except OSError:
         return []
     elenco = []
+    spiegate = leggi_spiegazioni()
     for i, riga in enumerate(righe):
         m = RE_BOOL.match(riga)
         if not m or m.group(1) in ESCLUSI:
@@ -157,7 +210,7 @@ def leggi_interruttori(nome):
         testo = re.sub(r"^interruttore\s*:\s*", "", testo, flags=re.I).strip()
         elenco.append({"nome": m.group(1), "codice": m.group(2) == "True", "fix": fix.group(1).strip() if fix else "",
                        "descr": testo or "(nessuna spiegazione nel codice)", "gruppo": gruppo_di(m.group(1)),
-                       "riga": i + 1})
+                       "riga": i + 1, "semplice": spiegate.get(m.group(1), {})})
     ordine = [g for g, _ in GRUPPI] + ["Altro"]
     elenco.sort(key=lambda x: (ordine.index(x["gruppo"]), x["riga"]))
     return elenco
@@ -701,9 +754,7 @@ def interruttori(S, stato):
             S.scrivi(y, lista_w + 4, f"FIX {v['fix']}", "ciano")
             y += 1
         y += 1
-        for r in a_capo(v["descr"], dx - 4)[:H - 16]:
-            S.scrivi(y, lista_w + 4, r)
-            y += 1
+        y = aiuto_interruttore(S, v, y, lista_w + 4, dx - 4, H - 12)
         y += 1
         S.scrivi(y, lista_w + 4, f"Nel codice: {'ACCESO' if v['codice'] else 'SPENTO'}", "ciano")
         S.scrivi(y + 1, lista_w + 4, f"Adesso:     {'ACCESO' if valori[v['nome']] else 'SPENTO'}",

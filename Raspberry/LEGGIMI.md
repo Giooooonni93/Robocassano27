@@ -8,7 +8,10 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
   1. **Avvia una versione**: tutte le `ClaudeRob_V<n>` sul robot con impronta, modelli YOLO (4/4 o in rosso) e interruttori
      cambiati. Quando il programma del robot si chiude, si torna nel BIOS.
   2. **Interruttori**: i parametri vero/falso di `ViennaDataConf.py` della versione scelta, a gruppi (Ostacolo, Linea,
-     Arena, Uscita, Arduino, Camere...), con la spiegazione presa dal commento del codice e il numero del FIX.
+     Arena, Uscita, Arduino, Camere...), con la spiegazione e il numero del FIX. **Dalla 1.6 (14/12)** la spiegazione è
+     in parole semplici: cosa fa, **ACCESO =**, **SPENTO =**, "Cambialo se" e un **consiglio** (lascia ACCESO / da provare /
+     non toccare / solo laboratorio). Le spiegazioni stanno in `interruttori_spiegati.json`, accanto a `bios.py`: si
+     correggono anche senza fare una versione nuova del robot. Se il file o una voce mancano, si vede il commento del codice.
      Frecce, Invio/Spazio per ACCESO/SPENTO, `C` = come il codice, `F10` o `S` = salva. Si salvano in
      `impostazioni.json` nella cartella della versione: **il codice e l'impronta non cambiano**. Li legge la **V69 e dopo**
      (le versioni prima si possono lanciare, ma ignorano il file: il BIOS lo dice). Nella scatola nera:
@@ -41,6 +44,7 @@ Per usarlo serve una tastiera collegata al robot o VNC. Senza tastiera parte tut
 ![Accensione](../immagini/bios/1_accensione.png)
 ![Menu](../immagini/bios/2_menu.png)
 ![Interruttori](../immagini/bios/7_salvato.png)
+![Interruttori spiegati (1.6)](../immagini/bios/interruttori_spiegati.png)
 ![SuperTeam](../immagini/bios/superteam.png)
 
 Le schermate si rifanno con `python3 Strumenti_prove_Claude/prova_bios.py` (terminale finto, niente robot).
@@ -49,6 +53,7 @@ Le schermate si rifanno con `python3 Strumenti_prove_Claude/prova_bios.py` (term
 
 ```
 curl -L -o ~/bios.py https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/bios.py
+curl -L -o ~/interruttori_spiegati.json https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/interruttori_spiegati.json
 curl -L -o ~/avvia_ultima_versione.sh https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/avvia_ultima_versione.sh
 chmod +x ~/bios.py ~/avvia_ultima_versione.sh
 python3 ~/bios.py --subito          # prova: deve aprirsi il menu (Q per uscire)
@@ -76,6 +81,7 @@ premete Invio. Non cancella niente.
 
 ```
 curl -L -o ~/avvia_robot.sh https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/avvia_robot.sh
+curl -L -o ~/interruttori_spiegati.json https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/interruttori_spiegati.json
 curl -L -o ~/avvia_ultima_versione.sh https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/avvia_ultima_versione.sh
 chmod +x ~/avvia_robot.sh ~/avvia_ultima_versione.sh
 ```
@@ -118,6 +124,7 @@ Finché c'è questo file parte quella versione. Per tornare all'ultima: `rm ~/Cl
 
 Dal terminale del robot (`pi@master:~ $`):
 ```
+curl -L -o ~/interruttori_spiegati.json https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/interruttori_spiegati.json
 curl -L -o ~/avvia_ultima_versione.sh https://raw.githubusercontent.com/Giooooonni93/Robocassano27/main/Raspberry/avvia_ultima_versione.sh
 chmod +x ~/avvia_ultima_versione.sh
 cp ~/.config/labwc/autostart ~/.config/labwc/autostart.prima_del_12nov_ultima

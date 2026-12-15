@@ -342,6 +342,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   aspetta 3 s e poi usa gli 0 ("muro a 0 cm" all'ingresso a 23 s): da guardare (dmesg allo switch).
 - **BIOS 1.5** (13/12): oltre a F2 anche **Ctrl+B** torna al BIOS (il prof in VNC dal Mac: F2 non arrivava; sul Mac F2 = luminosità,
   serve fn+F2); i tasti speciali ricevuti in `~/bios_tasti.log`.
+- **BIOS 1.6** (14/12): spiegazioni semplici di tutti gli interruttori (cosa fa, ACCESO =, SPENTO =, "Cambialo se", consiglio) in
+  `Raspberry/interruttori_spiegati.json` (accanto a `~/bios.py`; senza, il commento del codice); gruppi nuovi "Ingresso dell'arena" e
+  "SuperTeam" (vince l'inizio del nome più lungo), anche gli interruttori della V72 di Gioele. Un interruttore nuovo = una voce nel file.
+  `prova_bios.py`: il terminale finto ora capisce "scorri" (CSI S/T) di ncurses (prima righe vecchie solo nell'anteprima).
 - **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo
@@ -430,6 +434,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   `lsusb | grep -i nano`. Lo switch deve essere solo un segnale su D2.
 - **Sketch V5 della Nano ESP32** (11/12, `Arduino/InoSensorRobusto2_ESP32_V5/`): come la V4, XSHUT del laser **sinistro su D8** (morsetto di D7
   otturato); davanti D6, destro D5. Il Bi-Switch resta in serie ai 5 V del cavo USB (scelta del prof, 11/12): a ogni LoP la Nano riparte.
+- **Scatole nere 14/12** (V71 12:47, V72 di Gioele 12:14, sketch V5): bussola **sempre 0** (100% dei campioni) e **uno STOP ogni 1,2 s**
+  (201 e 275), riavvii dei sensori 80/213: il controllo "BNO055 risponde?" della V4/V5 lo dava per morto → riavvio ogni 0,5 s, righe ferme
+  ~0,7 s → "Arduino zitto". All'ostacolo "non riesco a girarmi da questo lato" (bussola ferma) e STOP a metà manovra: "super indeciso".
+  → **Sketch V6** (`Arduino/InoSensorRobusto2_ESP32_V6/`): BNO055 come la V3 (NDOF, tre zeri per 0,5 s), riprova 5→30 s, righe che
+  continuano durante i riavvii (`SENSORI_FERMI_MS` 1500). Non compilato qui. `ISTRUZIONI_PROVE.md`: una pagina per i ragazzi.
 - **V71 sul robot**: impronta `57b9ec3309b33f45`. "Ingresso interrotto: switch spento durante ...", "Laser: Arduino scollegato ... aspetto che torni".
 - **V70 sul robot**: impronta `4044980a4880e9c6`. `sudo apt install python3-bleak`; BIOS aggiornato (1.1). Prova con la Justice League (cingoli):
   BIOS → 7 SuperTeam → P. Con uno SPIKE: firmware Pybricks + `spike_compagno.py`. Dopo le prove a squadre: SQUADRA spento.
