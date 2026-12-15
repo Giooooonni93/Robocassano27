@@ -22,7 +22,7 @@
   "consiglio": "da provare (oggi spento)"
  },
  "CURVA_RECUPERO": {
-  "cosa": "(V72 di Gioele) In curva, se il robot spinge sempre dallo stesso lato senza girare, si rimette sulla linea.",
+  "cosa": "(Gioele, V72) In curva, se il robot spinge sempre dallo stesso lato senza girare, si rimette sulla linea.",
   "acceso": "Ruota di 12 gradi verso la curva e fa un passo.",
   "spento": "Come la V71.",
   "spegni_se": "Fa manovre strane nelle curve normali.",
@@ -218,7 +218,7 @@
   "consiglio": "lascia ACCESO"
  },
  "ARENA_TEMPO_DA_SCARICO": {
-  "cosa": "(V72 di Gioele) Il tempo per cercare la seconda argento parte da quando ha scaricato la prima.",
+  "cosa": "(Gioele, V72) Il tempo per cercare la seconda argento parte da quando ha scaricato la prima.",
   "acceso": "Il viaggio fino al triangolo non toglie tempo alla ricerca.",
   "spento": "Come la V71.",
   "spegni_se": "Resta troppo nell'arena.",
@@ -246,11 +246,11 @@
   "consiglio": "lascia ACCESO"
  },
  "SCARICO_GRADUALE": {
-  "cosa": "(V72 di Gioele) Si avvicina al triangolo guidato dal laser, con 1 cm di margine.",
+  "cosa": "(Gioele, V72) Si avvicina al triangolo guidato dal laser, con 1 cm di margine.",
   "acceso": "Non urta il bordo del triangolo.",
   "spento": "Come la V71 (avanza a tempo).",
   "spegni_se": "La pallina cade fuori dal triangolo.",
-  "consiglio": "da provare"
+  "consiglio": "lascia ACCESO (15/12: funziona)"
  },
  "AZZERA_CONTATORI_A_OGNI_AVVIO": {
   "cosa": "Gara nuova (switch spento più di 2 minuti): azzera palline e posizioni.",
@@ -302,14 +302,14 @@
   "consiglio": "lascia ACCESO"
  },
  "USCITA_DIRETTA": {
-  "cosa": "(V72 di Gioele) Dopo l'ultima pallina si stacca dal triangolo e cerca subito la porta.",
+  "cosa": "(Gioele, V72) Dopo l'ultima pallina si stacca dal triangolo e cerca subito la porta.",
   "acceso": "Risparmia il giro di ricerca finale.",
   "spento": "Come la V71.",
   "spegni_se": "Esce con una pallina ancora in arena.",
-  "consiglio": "da provare"
+  "consiglio": "lascia ACCESO (15/12: funziona)"
  },
  "USCITA_CONFERMA_RAPIDA": {
-  "cosa": "(V72 di Gioele) Se due foto vedono l'uscita nello stesso punto, ci va subito.",
+  "cosa": "(Gioele, V72) Se due foto vedono l'uscita nello stesso punto, ci va subito.",
   "acceso": "Non finisce il giro di ricerca.",
   "spento": "Come la V71 (finisce il giro).",
   "spegni_se": "Va verso l'ingresso credendolo l'uscita.",
@@ -558,6 +558,20 @@
   "acceso": "Dopo l'attesa massima parte.",
   "spento": "Resta fermo.",
   "spegni_se": "Le regole della prova dicono di aspettare.",
+  "consiglio": "lascia ACCESO"
+ },
+ "LUCE_SOCCORSO": {
+  "cosa": "Se la camera della linea ha la luce bloccata e il pavimento diventa quasi nero (ombra) o bruciato (sole), la rimette in automatico.",
+  "acceso": "Dopo 2 secondi di pavimento nero o bruciato la luce torna automatica e il robot continua a vedere la linea.",
+  "spento": "La luce resta bloccata: col sole o all'ombra il robot può vedere tutto nero (15/12).",
+  "spegni_se": "Scrive \"SOCCORSO\" quando la luce è normale.",
+  "consiglio": "lascia ACCESO"
+ },
+ "CAM_LINEA_RITARA_DOPO_SOCCORSO": {
+  "cosa": "Dopo un soccorso della luce, alla LoP successiva rifà la taratura della camera della linea.",
+  "acceso": "Robot fermo 2,5 s sulla linea, poi luce di nuovo bloccata e giusta.",
+  "spento": "Resta la luce automatica fino alla fine della gara.",
+  "spegni_se": "La ritaratura dopo la LoP viene male o fa perdere tempo.",
   "consiglio": "lascia ACCESO"
  }
 }

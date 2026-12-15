@@ -53,6 +53,8 @@ Il secondo problema è la verifica del deposito. Sul seme 2091 il robot conta un
 
 ## Cinque coppie di replay
 
+> Nel repository della squadra i cinque replay compressi (2,8 MB) non ci sono: si rifanno con il banco, comando in fondo a questa pagina (`confronta_lotti.py ... --replay`). Sono nel fork di Gioele, ramo `codex/v72-rapporto-200-run`.
+
 Seleziona un seme nella tabella, scarica il file compresso e decomprimilo. Apri il file HTML in un browser e seleziona la V71 o la V72 per rivedere la stessa mappa. I tempi del replay partono da un istante diverso rispetto al monitor di bordo. Le copie pubbliche omettono il percorso locale del computer.
 
 | Seme | Cosa osservare |
