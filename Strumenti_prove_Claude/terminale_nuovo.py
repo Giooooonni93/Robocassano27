@@ -25,8 +25,8 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 
 def _carica_cabina():
     def numero(c):
-        m = re.search(r"_V(\d+)$", c)
-        return int(m.group(1)) if m else 0
+        m = re.search(r"_V(\d+)(?:\.(\d+))?$", c)          # anche V72.1 (dal 15/12)
+        return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
     cartelle = [c for c in glob.glob(os.path.join(QUI, "..", "ClaudeRob_V*"))
                 if os.path.exists(os.path.join(c, "ViennaCabina.py"))]
     if not cartelle:

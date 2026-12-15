@@ -37,7 +37,8 @@ if [ -z "$SCELTA" ] && [ -f "$CASA/ClaudeRob_FISSA" ]; then
 fi
 if [ -z "$SCELTA" ]; then
     # le cartelle ClaudeRob_V<numero> in ordine di numero, dalla più alta: la prima con RwdFoto.py
-    for d in $(ls -d ClaudeRob_V[0-9]* 2>/dev/null | grep -E '^ClaudeRob_V[0-9]+$' | sed 's/^ClaudeRob_V//' | sort -n -r); do
+    # (15/12) anche col punto: ClaudeRob_V72.1 viene dopo ClaudeRob_V72 e prima di ClaudeRob_V73 (sort -V)
+    for d in $(ls -d ClaudeRob_V[0-9]* 2>/dev/null | grep -E '^ClaudeRob_V[0-9]+(\.[0-9]+)?$' | sed 's/^ClaudeRob_V//' | sort -V -r); do
         if [ -f "$CASA/ClaudeRob_V$d/RwdFoto.py" ]; then SCELTA="ClaudeRob_V$d"; break; fi
     done
 fi
@@ -58,7 +59,7 @@ for m in $MODELLI; do
     SORGENTE=""
     if buono "$CASA/$m"; then SORGENTE="$CASA/$m"; fi
     if [ -z "$SORGENTE" ]; then
-        for d in $(ls -d ClaudeRob_V[0-9]* 2>/dev/null | grep -E '^ClaudeRob_V[0-9]+$' | sed 's/^ClaudeRob_V//' | sort -n -r); do
+        for d in $(ls -d ClaudeRob_V[0-9]* 2>/dev/null | grep -E '^ClaudeRob_V[0-9]+(\.[0-9]+)?$' | sed 's/^ClaudeRob_V//' | sort -V -r); do
             if [ "ClaudeRob_V$d" != "$SCELTA" ] && buono "$CASA/ClaudeRob_V$d/$m"; then SORGENTE="$CASA/ClaudeRob_V$d/$m"; break; fi
         done
     fi

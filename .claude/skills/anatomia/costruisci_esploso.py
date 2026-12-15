@@ -126,7 +126,10 @@ SENZA_MODELLO = [
 
 def ultima_versione():
     c = [p for p in glob.glob(os.path.join(RADICE, "ClaudeRob_V*")) if os.path.isdir(os.path.join(p, "cruscotto"))]
-    return max(c, key=lambda p: int(re.findall(r"\d+", os.path.basename(p))[-1])) if c else None
+    def numero(p):                                     # V71 = (71, 0), V72.1 = (72, 1)
+        m = re.search(r"_V(\d+)(?:\.(\d+))?$", os.path.basename(p))
+        return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    return max(c, key=numero) if c else None
 
 
 def misure(dati):

@@ -6,7 +6,9 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
   `avvia_ultima_versione.sh`, che il BIOS usa: modelli YOLO ricopiati se mancano, `ClaudeRob_GARA`, `avvio_robot.log`);
 - premendo un tasto si entra nel **menu**:
   1. **Avvia una versione**: tutte le `ClaudeRob_V<n>` sul robot con impronta, modelli YOLO (4/4 o in rosso) e interruttori
-     cambiati. Quando il programma del robot si chiude, si torna nel BIOS.
+     cambiati. Quando il programma del robot si chiude, si torna nel BIOS. **Dalla 1.7 (15/12)** anche le versioni col
+     punto (`ClaudeRob_V72.1`): vengono dopo la V72 e prima della V73, anche per l'avvio automatico
+     (`avvia_ultima_versione.sh` nuovo: va ricopiato in `~/` insieme a `bios.py`).
   2. **Interruttori**: i parametri vero/falso di `ViennaDataConf.py` della versione scelta, a gruppi (Ostacolo, Linea,
      Arena, Uscita, Arduino, Camere...), con la spiegazione e il numero del FIX. **Dalla 1.6 (14/12)** la spiegazione è
      in parole semplici: cosa fa, **ACCESO =**, **SPENTO =**, "Cambialo se" e un **consiglio** (lascia ACCESO / da provare /
