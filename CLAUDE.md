@@ -348,6 +348,14 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   `Raspberry/interruttori_spiegati.json` (accanto a `~/bios.py`; senza, il commento del codice); gruppi nuovi "Ingresso dell'arena" e
   "SuperTeam" (vince l'inizio del nome più lungo), anche gli interruttori della V72 di Gioele. Un interruttore nuovo = una voce nel file.
   `prova_bios.py`: il terminale finto ora capisce "scorri" (CSI S/T) di ncurses (prima righe vecchie solo nell'anteprima).
+- **BIOS 1.8** (17/12, chiesto da Battista: 15 voci non capite): ogni voce di `interruttori_spiegati.json` ha anche `esempio_acceso` e
+  `esempio_spento`; riquadro AIUTO alto quanto la finestra ("... continua: premi I"), tasto **I** = spiegazione intera. Riscritte le 15 voci
+  (GAP_*, RECUPERO_SICURO, INCROCI_DRITTI, IMPENNATA_TOLLERANTE, FINE_SALITA_NO_ALTALENA, ROLLIO_POSITIVO_A_DESTRA (cambia solo la parola
+  destra/sinistra), ARGENTO_OGGETTO, INGRESSO_LOP_ANNULLA, ARENA_LIBERA_DOPO_LOP, ARENA_RIENTRO_USCITA, ARENA_TEMPO_DA_SCARICO,
+  AZZERA_CONTATORI_A_OGNI_AVVIO, USCITA_CONFERMA_RAPIDA, USCITA_IMMAGINE_FERMA) + LOP_TIENE_LA_GARA e LOP_RIFAI_ARENA. **Corretta**
+  `AZZERA_CONTATORI_A_OGNI_AVVIO`: SPENTO = all'accensione dello switch nessun `NuovaRun` (né gara nuova né regole delle LoP); il 15/12
+  09:06 era SPENTO dal BIOS, insieme a `LOP_RIFAI_ARENA`. Pagina `INTERRUTTORI_SPIEGATI.md` (`spiega_interruttori.py`) con la tabella delle
+  regole delle LoP (dove era il robot → quale interruttore).
 - **V71** (11/12, issue #87) FIX 178: **switch spento durante l'ingresso = l'arena non conta** (`IngressoInterrotto` in `TrovaIngressoArena`
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo

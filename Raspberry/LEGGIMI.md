@@ -14,6 +14,9 @@ Una schermata blu come il "Setup" dei vecchi computer, che parte **all'accension
      in parole semplici: cosa fa, **ACCESO =**, **SPENTO =**, "Cambialo se" e un **consiglio** (lascia ACCESO / da provare /
      non toccare / solo laboratorio). Le spiegazioni stanno in `interruttori_spiegati.json`, accanto a `bios.py`: si
      correggono anche senza fare una versione nuova del robot. Se il file o una voce mancano, si vede il commento del codice.
+     **Dalla 1.8 (17/12, chiesto da Battista)** ogni voce ha anche un **esempio** da ACCESO e uno da SPENTO; il tasto **I** apre la
+     spiegazione intera su tutta la pagina. Le stesse spiegazioni da leggere al computer: [`INTERRUTTORI_SPIEGATI.md`](../INTERRUTTORI_SPIEGATI.md)
+     (si rifà con `python3 Strumenti_prove_Claude/spiega_interruttori.py`).
      Frecce, Invio/Spazio per ACCESO/SPENTO, `C` = come il codice, `F10` o `S` = salva. Si salvano in
      `impostazioni.json` nella cartella della versione: **il codice e l'impronta non cambiano**. Li legge la **V69 e dopo**
      (le versioni prima si possono lanciare, ma ignorano il file: il BIOS lo dice). Nella scatola nera:
