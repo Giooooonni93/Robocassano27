@@ -9,7 +9,7 @@ dello schermo.
 
 ## 2. Accensione: il BIOS (schermata blu)
 - Parte da solo. **Premi un tasto** durante il conto alla rovescia per entrare nel menu.
-- In alto a destra deve esserci la versione del BIOS (oggi **v1.7**).
+- In alto a destra deve esserci la versione del BIOS (oggi **v1.8**).
 
 ## 3. Controllo dei pezzi (menu **4**) — con lo switch ACCESO
 Con il nostro cablaggio la Nano si accende solo con lo switch: accendi lo switch, aspetta 3 secondi, poi **4**.
