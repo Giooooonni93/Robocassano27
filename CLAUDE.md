@@ -12,11 +12,13 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Si scrive in **italiano**, in modo diretto e semplice (i ragazzi devono capire).
 
 ## Regole fisse (da rispettare sempre)
-1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V71**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34).
+1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V72.1**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34; la V72 è di Gioele).
+   **Dal 15/12 (scelta del prof) i numeri possono avere il punto**: `ClaudeRob_V72.1`, `VERSIONE = "ClaudeRob V72.1"`; viene dopo la V72 e
+   prima della V73 (BIOS 1.7, `avvia_ultima_versione.sh` con `sort -V`, `controlla_versione.py`, `confronta_simulatore.py`, il controllo su GitHub).
    Il simulatore ha la sua numerazione: `ClaudeRob_Simulatore_V<n>` (ultimo: **V32**).
 2. **Non modificare mai** le cartelle delle versioni già consegnate: si copia l'ultima e si lavora sulla copia.
 3. I **nomi dei file** delle classi non cambiano mai (`RwdFoto.py`, `ViennaClsRobot.py`, `ViennaDataConf.py`, ...).
-4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 179**; 160-170 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
+4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 187**; 160-170 e 180-183 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
@@ -108,7 +110,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   lato corto accanto al triangolo rosso; i triangoli (rosso e verde) vengono spostati tra le prove; c'è una parete a
   destra di una parte della pista e un'altalena dopo l'uscita.
 
-## Il codice (ClaudeRob_V71, impronta 57b9ec3309b33f45; V70: 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
+## Il codice (ClaudeRob_V72.1, impronta 5c62265e6791a023; V72 (Gioele): 6384d236472cf2eb; V71: 57b9ec3309b33f45; V70: 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
 - `RwdFoto.py` – programma di gara (~4500 righe): seguilinea `InseguitoreIA`, verdi e incroci, ostacolo, ingresso
   (`TrovaIngressoArena`, `DirezioneIngresso`, `CentraSullIngresso`, `EntraDallaPorta`), palline (`ArenaAI`), uscita
   (`TrovaUscitaArena` → `AvvicinatiAlMuro` / `GiroDeiMuri` / `SeguiParete` / `EsciDallaPortaDavanti` /
@@ -350,6 +352,18 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   e `IngressoDopoArgento`, `Monitor.switch_spento_dopo`; `INGRESSO_LOP_ANNULLA`). FIX 179: con la porta dell'Arduino sparita `LaserVeri`
   aspetta che torni (max 60 s, `LASER_ASPETTA_ARDUINO_ASSENTE`). Foto della cabina 11/12 09:12: "Sono entrato nell'arena" a robot fermo
   e "muro a 0 cm" con l'Arduino scollegato. Prove: `prova_lop_ingresso.py`, `prova_arduino_riavvio.py` (parte 3).
+- **V72** (13/12, **Gioele**, dal suo fork, ramo `codex/v72-rapporto-200-run`, commit a60f91d; entrata nel repository il 15/12 senza cambiamenti,
+  impronta `6384d236472cf2eb` = quella sul robot) FIX 180 recupero in curva (`CURVA_RECUPERO`), 181 accostamento al triangolo col laser
+  (`SCARICO_GRADUALE`), 182 uscita subito dopo l'ultima pallina e conferma della porta con due foto (`USCITA_DIRETTA`, `USCITA_CONFERMA_RAPIDA`),
+  183 tempo di ricerca dallo scarico (`ARENA_TEMPO_DA_SCARICO`). 200 gare su 100 mappe nel suo simulatore V33: arrivi 55 → 81, urti 292 → 195
+  (`docs/Prove_V72/`, senza i 5 replay). I suoi `.py` sono CRLF (la V72 resta così: l'impronta legge i byte).
+- **V72.1** (15/12, scelta del prof: "teniamo per buono il lavoro di Gioele", numero col punto) = V72 con i `.py` di nuovo LF + FIX 184:
+  **taratura della camera linea scartata col sole** (esposizione < `CAM_LINEA_ESPOSIZIONE_MIN_US` 2500 us; camera arena < 1000 us non si blocca).
+  FIX 185: **soccorso della luce** (`LUCE_SOCCORSO`, in `ViennaMonitor._soccorso_luce` ogni secondo: esposizione bloccata, LED accesi, bianco V
+  < 60 o >= 245 per 2 letture → `WebCam.SoccorsoLuceLinea`: luce automatica e soglia di riserva). FIX 186: dopo il soccorso, taratura rifatta alla
+  LoP (`CAM_LINEA_RITARA_DOPO_SOCCORSO`, `WebCam.LineaDaRitarare`). FIX 187: scatola nera `_V72.1.jsonl`. Scatola nera 15/12 09:06: 515 us
+  bloccati col sole, all'ombra V=24-40, tutto nero per 259 s. Prova `prova_luce_sole.py` (funzioni vere, camera finta): V72 cieca 90 / 30 / 90 s,
+  V72.1 0 / 1 / 2 s; LED spenti: nessun soccorso. Simulatore identico alla V72 (la luce non gira nel simulatore).
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
@@ -423,12 +437,22 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - 03-04/12 (**V64**, camera della linea nuova con la lente Wide): stesso campo visivo e stesso verso, taratura normale, un po' meno nitida.
   03/12 15:32 programma fermo 53 minuti (camera arena, → FIX 158); 04/12 10:16 ostacolo aggirato 3 volte (16,6, 23, 22,5 s, giro largo, →
   FIX 157 da provare), giroscopio bloccato 67-109 s, 7 LoP.
+- 15/12 08:48 (**V72**, sketch V6, BIOS 1.6): bussola viva (STOP solo alle LoP), ostacolo e altalena superati, palline 3/3, FIX 181 e 182 ok
+  ("Ultimo deposito: mi stacco e cerco la porta"); uscita dall'arena 143 s. 09:06: sole durante la taratura (515 us), poi tutto nero (→ V72.1).
+  A ogni LoP la Nano ESP32 si scollega e si ricollega (Bi-Switch sui 5 V, scelta del prof): "ARDUINO STACCATO" e poi "di nuovo OK".
 - 10/12 12:08-12:09 (**V64**, **Nano ESP32** con lo sketch V3): la Nano è alimentata dallo switch → cabina solo con lo switch acceso
   (VISTA OK a 90 s), USB persa a ogni switch spento (10 riconnessioni, BNO055 che riparte); laser sinistro morto (0 nel 96%);
   ostacolo ancora a rettangolo (2 LoP); arena 3/3; uscita: riavvio sulla striscia nera, "muro a 0 cm", fuori dopo 2 minuti (→ V68).
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
+- **V72.1 sul robot**: impronta `5c62265e6791a023`. Ricopiare anche `~/bios.py` (1.7), `~/avvia_ultima_versione.sh` e `~/interruttori_spiegati.json`.
+  Col sole all'avvio: "ATTENZIONE CAMERA LINEA ... esposizione troppo corta"; in gara "LUCE: ... SOCCORSO". Se peggio: `LUCE_SOCCORSO`,
+  `CAM_LINEA_RITARA_DOPO_SOCCORSO` SPENTI dal BIOS. Soluzione vera: **gonna** (paraluce) intorno alla camera linea e ai LED (proposta al prof).
+- **Uscita dall'arena lenta** (15/12 08:48, V72): ultima pallina a 361 s, fuori a 504 s; la camera non vede mai l'uscita, 15 "rotazione bloccata"
+  nel giro dei muri, ingresso trovato a 466 s. Da analizzare (versione a parte).
+- **Strumenti di Shuri e versioni col punto**: `Laboratorio Shuri/batteria.py` e `analizza_scatola.py` cercano `V(\d+)`: con la V72.1 prendono la
+  V72. Sono file di Shuri: li cambia solo il prof (o lo chiede).
 - **Nano ESP32 alimentata dallo switch** (dmesg 11/12: a ogni switch spento "USB disconnect" e la porta torna solo allo switch acceso,
   1787→2039 s): il cavo USB non la alimenta. Prova: collegarla direttamente a una porta USB del Raspberry col cavo del Mac, switch spento,
   `lsusb | grep -i nano`. Lo switch deve essere solo un segnale su D2.

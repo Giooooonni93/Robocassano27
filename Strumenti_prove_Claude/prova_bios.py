@@ -1,6 +1,6 @@
 """Prova del BIOS (V69): fa girare Raspberry/bios.py in un terminale finto 120 x 40 (pyte), con una "casa" finta del Raspberry
-(versioni V64, V65, V68, V69 copiate dal repository, modelli YOLO finti, due scatole nere finte), preme i tasti e salva le
-schermate in PNG. Alla fine stampa impostazioni.json della V69 (deve esserci USCITA_DISCESA_FUORI false).
+(versioni V64, V65, V70, V72, V72.1 copiate dal repository, modelli YOLO finti, due scatole nere finte), preme i tasti e salva le
+schermate in PNG. Alla fine stampa impostazioni.json della V72.1 (deve esserci USCITA_DISCESA_FUORI false).
 
 Uso:  pip install pyte pillow
       python3 prova_bios.py [cartella dove salvare le schermate]     (di base: ./anteprima_bios)
@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 CASA = os.path.join(OUT, "casa_finta")
 shutil.rmtree(CASA, ignore_errors=True)
 os.makedirs(os.path.join(CASA, "OneDrive", "ScatolaNera"))
-for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V68", "ClaudeRob_V69", "ClaudeRob_V70"):
+for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V70", "ClaudeRob_V72", "ClaudeRob_V72.1"):   # (1.7) anche col punto
     os.makedirs(os.path.join(CASA, v))
     for f in os.listdir(os.path.join(REPO, v)):
         if f.endswith(".py") or f == "avvia.sh":
@@ -25,7 +25,7 @@ for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V68", "ClaudeRob_V69", "C
             os.makedirs(os.path.join(CASA, v, m))
             with open(os.path.join(CASA, v, m, "model.ncnn.bin"), "wb") as f: f.truncate(2_000_000)
             with open(os.path.join(CASA, v, m, "model.ncnn.param"), "wb") as f: f.truncate(5000)
-with open(os.path.join(CASA, "ClaudeRob_V70", "impostazioni.json"), "w") as f:
+with open(os.path.join(CASA, "ClaudeRob_V72.1", "impostazioni.json"), "w") as f:
     json.dump({"OST_SEGUI_CONTORNO": True}, f)
 # scatole nere di esempio (solo intestazione e qualche campione)
 for nome, imp, dur, lop in (("run_2026-12-10_12-09-58_V64.jsonl", None, 643.2, 9), ("run_2026-12-11_10-15-02_V69.jsonl", {"OST_SEGUI_CONTORNO": [False, True]}, 412.6, 3)):
@@ -117,4 +117,4 @@ tasto("s", 0.8); foto("11_superteam_salvato.png")
 tasto("p", 4.0); tasto("GO\r", 2.0); foto("12_prova_collegamento.png")
 tasto("q\r", 2.0); foto("13_ritorno.png")
 tasto(ESC); tasto("q", 1.0)
-print(open(os.path.join(CASA, "ClaudeRob_V70", "impostazioni.json")).read())
+print(open(os.path.join(CASA, "ClaudeRob_V72.1", "impostazioni.json")).read())

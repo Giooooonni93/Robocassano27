@@ -28,8 +28,9 @@ import time
 import hashlib
 import textwrap
 
-VERSIONE_BIOS = "1.6"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: UTF-8; 1.5: anche Ctrl+B;
-                        # 1.6 (14/12): spiegazioni semplici degli interruttori (interruttori_spiegati.json)
+VERSIONE_BIOS = "1.7"   # 1.1 (V70): SuperTeam; 1.2 (11/12): F2; 1.3: finestra grande; 1.4: UTF-8; 1.5: anche Ctrl+B;
+                        # 1.6 (14/12): spiegazioni semplici degli interruttori (interruttori_spiegati.json);
+                        # 1.7 (15/12): versioni col punto (ClaudeRob_V72.1)
 CASA = os.environ.get("CASA_ROBOT", "/home/pi" if os.path.isdir("/home/pi") else os.path.expanduser("~"))
 CARTELLA_SCATOLE = os.path.join(CASA, "OneDrive", "ScatolaNera")
 MODELLI = ["best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"]
@@ -60,14 +61,15 @@ RE_FIX = re.compile(r"\[FIX ([0-9][0-9/ ,\-]*)\]")
 #  Le versioni sul robot
 # ---------------------------------------------------------------------------------------------------------------------
 def numero(nome):
-    m = re.match(r"^ClaudeRob_V(\d+)$", nome)
-    return int(m.group(1)) if m else -1
+    """(1.7) V71 = (71, 0), V72.1 = (72, 1): dal 15/12 le versioni possono avere il punto. (-1,) = non è una versione."""
+    m = re.match(r"^ClaudeRob_V(\d+)(?:\.(\d+))?$", nome)
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else (-1,)
 
 
 def versioni():
     """Le cartelle ClaudeRob_V<n> con RwdFoto.py, dalla più alta."""
     tutte = [os.path.basename(p) for p in glob.glob(os.path.join(CASA, "ClaudeRob_V*"))]
-    tutte = [n for n in tutte if numero(n) >= 0 and os.path.isfile(os.path.join(CASA, n, "RwdFoto.py"))]
+    tutte = [n for n in tutte if numero(n) >= (0,) and os.path.isfile(os.path.join(CASA, n, "RwdFoto.py"))]
     return sorted(tutte, key=numero, reverse=True)
 
 

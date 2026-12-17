@@ -1,0 +1,248 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,13 +1,13 @@
+ # ClaudeRob – Changelog
+ 
+ Robot RoboCup Junior Rescue Line – IISS "Erodoto di Thurii", Cassano allo Ionio
+-Versione attuale: **ClaudeRob V71** (11 dicembre 2026)
++Versione attuale: **ClaudeRob V72** (13 dicembre 2026, sperimentale locale)
+ 
+ Questo file riassume, versione per versione, cosa è cambiato e perché. Il dettaglio tecnico di ogni
+-modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 179) e nel codice è
++modifica è in `LEGGIMI_MODIFICHE.md`: ogni correzione è numerata (FIX 1 … FIX 183) e nel codice è
+ segnata con un commento `# [FIX n]`, così si ritrova subito con "Cerca" in Notepad++.
+ 
+-Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V71` (oppure `./avvia.sh`).
++Il programma da lanciare è sempre `RwdFoto.py` dalla cartella `ClaudeRob_V72` (oppure `./avvia.sh`).
+ Nella cartella vanno copiate anche le 4 cartelle dei modelli YOLO (`best_ncnn_model_...`), che non
+ sono nello zip.
+ 
+@@ -85,6 +85,30 @@
+ | V67 | Comunicazione con il robot compagno nelle prove a squadre (SuperTeam): Wi-Fi UDP/TCP, pagina web, Bluetooth (V66 lasciata a Gioele) |
+ | V70 | Unione con la V67; il robot compagno può essere un LEGO SPIKE (Pybricks); pagina SuperTeam nel BIOS con la prova di collegamento |
+ | V71 | Switch spento durante l'ingresso: l'arena non conta; Arduino scollegato: niente "muro a 0 cm" |
++| V72 | Recupero delle curve strette, accostamento guidato al triangolo, uscita dopo il deposito e tempo di ricerca della seconda argento |
++
++---
++
++## V72 – 13 dicembre 2026 · Esperimento locale
++
++Base V71 del ramo main, commit 518a5c0. Nel simulatore V33 la V71 ha concluso
++55 gare su 100. In 32 casi è scaduto il tempo dopo la porta senza rientrare.
++Questi cambiamenti si provano insieme. Il confronto non isola i singoli effetti.
++
++- **FIX 180** · Se la spinta insiste dallo stesso lato e il giroscopio mostra poca rotazione,
++  il robot corregge la rotta. Avanza solo se la rotazione riesce, il laser è libero e lo switch è acceso.
++  Adattamento del recupero della V64 sperimentale locale. Interruttore `CURVA_RECUPERO`.
++- **FIX 181** · L'ultimo tratto verso il triangolo usa il laser. Il robot inizia a fermarsi un centimetro
++  prima per tenere conto dell'inerzia. Interruttore `SCARICO_GRADUALE`.
++- **FIX 182** · Dopo la nera, se le due argento sono già conteggiate e la pinza è vuota, il robot
++  arretra brevemente e cerca la porta. Due viste concordi consentono di interrompere il giro.
++  Si controllano ancora pavimento e ingressi scartati. Se il passaggio fallisce restano i muri.
++  Interruttori `USCITA_DIRETTA` e `USCITA_CONFERMA_RAPIDA`.
++- **FIX 183** · La ricerca della seconda argento riparte dal rilascio della prima. Il trasporto
++  non consuma il tempo a disposizione. Interruttore `ARENA_TEMPO_DA_SCARICO`.
++
++Da provare sul campo, in particolare la distanza di rilascio, il giroscopio in curva e la
++distinzione tra ingresso e uscita con la camera reale. Le soglie si trovano in ViennaDataConf.py.
+ 
+ ---
+ 
+--- a/LEGGIMI_MODIFICHE.md
++++ b/LEGGIMI_MODIFICHE.md
+@@ -1,4 +1,4 @@
+-# ClaudeRob V59 – codice del robot
++# ClaudeRob V72 – codice del robot (sperimentale locale)
+ 
+ Ogni modifica nel codice è segnata con un commento `# [FIX n]`.
+ Per trovarle tutte in Notepad++: **Cerca → Trova nei file → `[FIX`**.
+@@ -181,6 +181,10 @@
+ | 177 | DataConf, Monitor (+ `Raspberry/bios.py` 1.1) | `impostazioni.json`: anche `SQUADRA_*` (stesso tipo del codice) e `SQUADRA_MODI`; nel BIOS la pagina SuperTeam e la prova di collegamento (`ProvaSquadra.py`) | Il prof, 10/12: la parte SuperTeam nel BIOS, per provare con il robot della Justice League |
+ | 178 | RwdFoto, Monitor, DataConf | `IngressoInterrotto` in `TrovaIngressoArena` e `IngressoDopoArgento` (prima di entrare e dopo la porta): switch spento per più di `SWITCH_CONFERMA_S` dall'inizio dell'ingresso (`Monitor.switch_spento_dopo`, `_run["spenti"]`) o spento adesso = l'ingresso non conta, si torna al seguilinea (interruttore `INGRESSO_LOP_ANNULLA`) | Foto della cabina 11/12 09:12 (V70): switch spento a 6,4 s, ingresso continuato a motori fermi, "Sono entrato nell'arena" a 25,6 s con il robot fuori |
+ | 179 | RwdFoto, DataConf | `LaserVeri`: con la porta dell'Arduino sparita aspetta che torni (max `ARDUINO_ASSENTE_MAX_S` 60 s, avviso ogni 10 s), i 3 s del FIX 173 ripartono quando la porta ricompare (interruttore `LASER_ASPETTA_ARDUINO_ASSENTE`) | Stessa foto: 5 volte "aspettato 3.0 s (ancora zitto)", poi "davanti c'è muro a 0 cm" |
++| 180 | RwdFoto, DataConf | Corregge la spinta ripetuta a rotta quasi ferma | V33, seme 2014, 30–44 s, oscillazione nella curva |
++| 181 | RwdFoto, DataConf | Accosta al triangolo usando il laser anche da vicino | V33, seme 2002, contatto a 260,08 s |
++| 182 | RwdFoto, DataConf | Arretra e cerca la porta dopo la nera, verifica con due foto e controlla la striscia | V33, seme 2000, ultimo deposito a 383,4 s e porta a 445,88 s |
++| 183 | RwdFoto, DataConf | Riavvia il tempo di ricerca dopo il primo deposito | V33, seme 2007, nera consegnata prima della seconda argento |
+ 
+ ## FIX 113 – Lux, controllo vista e camera arena
+ 
+--- a/RwdFoto.py
++++ b/RwdFoto.py
+@@ -1094,6 +1094,26 @@
+     spinte_n = sum(1 for x in StoriaOscilla if abs(x[2]) == 2)          # quante "BOOOOOSter" nella finestra
+     h0 = StoriaOscilla[0][1]
+     giro = max(abs(angle_difference(x[1], h0)) for x in StoriaOscilla)
++    # [FIX 180] V33, seme 2014, 30–44 s. Spinte a sinistra senza avanzare.
++    # Recupero adattato dalla V64 locale. Una curva che sta girando va lasciata finire.
++    if (getattr(RwdConf, "CURVA_RECUPERO", False) and abs(segno) == 2
++            and giro <= getattr(RwdConf, "CURVA_STALLO_GRADI", 16)
++            and not any(x[2] == -segno for x in StoriaOscilla)
++            and spinte_n >= getattr(RwdConf, "CURVA_QUOTA_SPINTE", 0.30) * len(StoriaOscilla)):
++        StoriaOscilla.clear()
++        OscillaPausaFino[0] = ora + getattr(RwdConf, "OSCILLA_PAUSA_S", 8.0)
++        Rwd.Stop()
++        verso = 1 if segno > 0 else -1
++        rotta = (hd + verso * getattr(RwdConf, "CURVA_RICENTRA_GRADI", 12)) % 360
++        print("Curva: spinta ripetuta senza rotazione, ricentro la linea")
++        esito = Rwd.RuotaVerso(rotta, VelCross, tolleranza=3, timeout=1.5)
++        Rwd.Stop()
++        if (esito is True and not SwitchSpento("il recupero della curva")
++                and Rwd.FrontaleFiltrato() >= 15):
++            Rwd.Dritto(VelSl, getattr(RwdConf, "CURVA_AVANZA_S", 0.65), heading_ref=rotta, ruota=False)
++            Rwd.Stop()
++        FotogrammaNuovo()
++        return True
+     if (cambi < getattr(RwdConf, "OSCILLA_CAMBI", 10) or giro > getattr(RwdConf, "OSCILLA_GRADI", 40)
+             or spinte_n < getattr(RwdConf, "OSCILLA_SPINTE", 3)):
+         return False
+@@ -3314,6 +3334,34 @@
+                             nero_gia_visto=True) not in ("ingresso", "bloccato")   # [FIX 84]
+ 
+ 
++def ConfermaUscitaVisibile(porte, hd, viste):
++    # [FIX 182] V33, seme 2009, 394–441 s. Due immagini da fermo, porta centrale,
++    # nessuna sovrapposizione con ingressi o porte scartate. Il pavimento resta decisivo.
++    minimo = getattr(RwdConf, "USCITA_CONFERMA_MIN", 0.75)
++    limite = getattr(RwdConf, "USCITA_CONFERMA_PX", 60)
++    toll = getattr(RwdConf, "USCITA_GUARDA_STESSA_GRADI", 10)
++
++    def candidate(foto, rotta):
++        return [(rotta + (cx - 112) * RwdConf.GradiPerPixelArena) % 360
++                for cls, conf, cx, _, _ in foto
++                if cls == 0 and conf >= minimo and abs(cx - 112) <= limite]
++
++    prime = candidate(porte, hd)
++    if not prime or SwitchSpento("la conferma della porta"):
++        return None
++    time.sleep(0.15)
++    _, _, hd2 = Rwd.GetGyro()
++    seconde = WebCam.PorteViste(WebCam.CamAr.capture_array())
++    viste.extend(((hd2 + (cx - 112) * RwdConf.GradiPerPixelArena) % 360, cls, area)
++                 for cls, _, cx, _, area in seconde)
++    for r in candidate(seconde, hd2):
++        if (any(abs(angle_difference(r, p)) < toll for p in prime)
++                and all(abs(angle_difference(r, p)) > toll for p, c, _ in viste if c == 1)
++                and all(abs(angle_difference(r, p)) > 12 for p in PorteScartate)):
++            return r
++    return None
++
++
+ def UscitaConLaCamera():
+     # [FIX 155] PRIMA SI GUARDA, POI I MURI. Scatole nere 01/12 (V63): il giro dei muri ha impiegato 73 s (11:24) e 165 s
+     # (11:35, senza trovarla: ingresso e uscita sullo stesso muro, divisi da un solo pannello; passato l'ingresso, il
+@@ -3339,8 +3387,17 @@
+         Rwd.Stop()
+         time.sleep(0.15)
+         _, _, hd = Rwd.GetGyro()
+-        for cls, conf, cx, cy, area in WebCam.PorteViste(WebCam.CamAr.capture_array()):
++        porte = WebCam.PorteViste(WebCam.CamAr.capture_array())
++        for cls, conf, cx, cy, area in porte:
+             viste.append(((hd + (cx - 112) * RwdConf.GradiPerPixelArena) % 360, cls, area))
++        if getattr(RwdConf, "USCITA_CONFERMA_RAPIDA", False):  # [FIX 182]
++            confermata = ConfermaUscitaVisibile(porte, hd, viste)
++            if SwitchSpento("la ricerca della porta") or getattr(WebCam, "CameraArenaFerma", [0])[0]:
++                return False
++            if confermata is not None:
++                print(f"Uscita: due immagini concordi verso {confermata:.0f} gradi, verifico il pavimento")
++                # Dopo un ingresso scartato la posa è cambiata. Si prosegue lungo i muri.
++                return VaiAllUscitaVista(confermata) == "uscito"
+     ingressi = [r for r, c, _ in viste if c == 1]
+     uscite = [(a, r) for r, c, a in viste if c == 0
+               and all(abs(angle_difference(r, ri)) > getattr(RwdConf, "USCITA_GUARDA_STESSA_GRADI", 10) for ri in ingressi)
+@@ -4842,6 +4899,10 @@
+     # [FIX 54] Si avvicina PIANO al bordo del triangolo tenendo la direzione col giroscopio, finché il laser
+     # frontale legge SCARICO_CM oppure finché il robot non avanza più (sta già toccando il bordo).
+     # Così la pallina, aprendo la pinza, cade DENTRO il triangolo.
++    # [FIX 181] V33, seme 2000, urto a 321,51 s. Margine per l'inerzia dopo lo stop.
++    arresto = RwdConf.SCARICO_CM
++    if getattr(RwdConf, "SCARICO_GRADUALE", False):
++        arresto += getattr(RwdConf, "SCARICO_MARGINE_CM", 1)
+     _, _, rotta = Rwd.GetGyro()
+     for tentativo in range(3):
+         t0 = time.time()
+@@ -4849,7 +4910,7 @@
+         fermo = False
+         while time.time() - t0 < 2.5:
+             _, dFr, _ = LaserVeri()
+-            if dFr <= RwdConf.SCARICO_CM:
++            if dFr <= arresto:
+                 break
+             storico = (storico + [dFr])[-6:]
+             if len(storico) == 6 and dFr < 12 and max(storico) - min(storico) < 1:
+@@ -4946,7 +5007,9 @@
+                     #time.sleep(0.5)
+                     #Rwd.Stop()
+                 
+-            else:
++            elif not getattr(RwdConf, "SCARICO_GRADUALE", False):
++                # [FIX 181] Con l'accostamento graduale si passa direttamente al laser qui sotto.
++                # V33, seme 2002, urto a 260,08 s durante gli 1,3 s di avanzamento a tempo.
+                 Rwd.Stop()
+                 print("Scarico Palla")
+                 Rwd.Sterzo(VelArena,0)
+@@ -5718,6 +5781,12 @@
+                         print("Scarica Argento")
+                         Arg+=1
+                         ScaricaPalla(3)
++                        # [FIX 183] V33, seme 2007, 209–234 s di trasporto conteggiati
++                        # come ricerca. La modalità libera anticipava la vittima nera.
++                        if Arg == 1 and getattr(RwdConf, "ARENA_TEMPO_DA_SCARICO", False):
++                            trattenuta, acceso = Rwd.GetSensori()['switch']
++                            if acceso and not trattenuta:
++                                t_presa = time.time()
+                         GiraInArena(Verso*160)         # [FIX 74] prima Rwd.Gira(Verso*160) (vedi GiraInArena)
+                         print("Fermo")
+                         Rwd.Stop()
+@@ -5725,6 +5794,19 @@
+                         print("Scarica Nero")
+                         Nera+=1
+                         ScaricaPalla(2)
++                        # [FIX 182] V33, seme 2000, 383–399 s. Dopo l'ultimo deposito
++                        # basta staccarsi dal triangolo, non occorre ripartire alla ricerca di palline.
++                        if Arg >= 2 and getattr(RwdConf, "USCITA_DIRETTA", False):
++                            trattenuta, acceso = Rwd.GetSensori()['switch']
++                            if not acceso:
++                                Rwd.Stop()
++                                break
++                            if not trattenuta:
++                                print("Ultimo deposito: mi stacco e cerco la porta")
++                                Rwd.Dritto(-int(VelArena * 0.7), getattr(RwdConf, "USCITA_DISTACCO_S", 1.1), ruota=False)
++                                Rwd.Stop()
++                                ArenaCompleta = True
++                                break
+                         GiraInArena(Verso*(-160))      # [FIX 74] prima Rwd.Gira(Verso*(-160))
+                         Rwd.Sterzo(-VelArena,0)
+                         time.sleep(0.5) 
+--- a/ViennaDataConf.py
++++ b/ViennaDataConf.py
+@@ -260,6 +260,20 @@
+ OSCILLA_GIRA_GRADI = 30       # [FIX 141] per uscire: giro di tanto, poi finché la linea è davanti
+ OSCILLA_AVANTI_S = 0.5        # [FIX 141] poi avanzo tanto
+ OSCILLA_PAUSA_S = 8.0         # [FIX 141] dopo, per tanto non ricontrollo
++# V72 sperimentale. Valori da provare sulla pista. Ogni modifica si può spegnere separatamente.
++CURVA_RECUPERO = True         # [FIX 180] spinta da un solo lato e rotta quasi ferma
++CURVA_QUOTA_SPINTE = 0.30     # [FIX 180] frazione minima di campioni con la stessa spinta
++CURVA_STALLO_GRADI = 16       # [FIX 180] scarto massimo dalla rotta iniziale nella finestra
++CURVA_RICENTRA_GRADI = 12     # [FIX 180] correzione verso la curva
++CURVA_AVANZA_S = 0.65         # [FIX 180] breve passo solo dopo la rotazione riuscita
++SCARICO_GRADUALE = True       # [FIX 181] avvicinamento finale guidato dal laser
++SCARICO_MARGINE_CM = 1        # [FIX 181] spazio in più per fermarsi prima del bordo
++USCITA_DIRETTA = True         # [FIX 182] dopo l'ultima nera passa alla ricerca della porta
++USCITA_DISTACCO_S = 1.1       # [FIX 182] arretra dal triangolo lungo il tratto appena percorso
++USCITA_CONFERMA_RAPIDA = True # [FIX 182] due immagini concordi consentono di terminare la scansione
++USCITA_CONFERMA_MIN = 0.75    # [FIX 182] confidenza minima in entrambe le immagini
++USCITA_CONFERMA_PX = 60       # [FIX 182] scarto massimo dal centro dell'immagine 224x224
++ARENA_TEMPO_DA_SCARICO = True # [FIX 183] il trasporto della prima argento non consuma il tempo di ricerca
+ OST_RAMPA_VERIFICA = True     # [FIX 142] interruttore: muso che si alza davanti a qualcosa: rampa solo se sale davvero
+ OST_RAMPA_VERIFICA_S = 1.5    # [FIX 142] secondi in cui continua per vedere se sale
+ OST_RAMPA_VEL = 34            # [FIX 142] a questa velocità (quella del seguilinea in salita)
+@@ -377,7 +391,7 @@
+ ROLLIO_POSITIVO_A_DESTRA = False
+ 
+ # [FIX 37] Terminale, scatola nera e cruscotto 3D (ViennaMonitor.py)
+-VERSIONE = "ClaudeRob V71"  # [FIX 178] switch spento durante l'ingresso: l'arena non conta; [FIX 179] Arduino scollegato: niente laser a zero; [FIX 176] LEGO SPIKE (Pybricks) come compagno di squadra; [FIX 177] impostazioni della squadra dal BIOS; [FIX 171] comunicazione con il robot compagno (SuperTeam); [FIX 175] interruttori cambiati dal BIOS (impostazioni.json); [FIX 172] il programma parte anche senza Arduino; [FIX 173] niente decisioni con i laser a zero; [FIX 174] rotta che continua dopo un riavvio dell'Arduino; [FIX 157] ostacolo aggirato seguendone il contorno col laser laterale; [FIX 158] camera arena che si ferma non blocca più il programma; [FIX 153] uscita corta: fermo appena fuori, sulla linea giusta; [FIX 154] uscita con la camera che usciva davvero; [FIX 155] uscita: prima la camera, poi i muri; [FIX 156] argento a fine nastro = ingresso; [FIX 151] Arduino staccato: riconnessione e motori fermi; [FIX 152] stato dell'Arduino in cabina; [FIX 149] salti della bussola tolti; [FIX 150] uscita in discesa riconosciuta; [FIX 147] la scatola dell'ostacolo non è l'ingresso; [FIX 148] ostacolo da tutti e due i lati (bordo della pista); [FIX 145] ostacolo e altalena superati nella cabina; [FIX 146] sul muso: solo ruote davanti indietro; [FIX 142] ostacolo che fa alzare il muso non è una rampa; [FIX 143] niente "fine salita" sull'altalena; [FIX 144] cabina più chiara
++VERSIONE = "ClaudeRob V72"  # [FIX 180] curva, [FIX 181] accostamento, [FIX 182] uscita e [FIX 183] ricerca  # [FIX 178] switch spento durante l'ingresso: l'arena non conta; [FIX 179] Arduino scollegato: niente laser a zero; [FIX 176] LEGO SPIKE (Pybricks) come compagno di squadra; [FIX 177] impostazioni della squadra dal BIOS; [FIX 171] comunicazione con il robot compagno (SuperTeam); [FIX 175] interruttori cambiati dal BIOS (impostazioni.json); [FIX 172] il programma parte anche senza Arduino; [FIX 173] niente decisioni con i laser a zero; [FIX 174] rotta che continua dopo un riavvio dell'Arduino; [FIX 157] ostacolo aggirato seguendone il contorno col laser laterale; [FIX 158] camera arena che si ferma non blocca più il programma; [FIX 153] uscita corta: fermo appena fuori, sulla linea giusta; [FIX 154] uscita con la camera che usciva davvero; [FIX 155] uscita: prima la camera, poi i muri; [FIX 156] argento a fine nastro = ingresso; [FIX 151] Arduino staccato: riconnessione e motori fermi; [FIX 152] stato dell'Arduino in cabina; [FIX 149] salti della bussola tolti; [FIX 150] uscita in discesa riconosciuta; [FIX 147] la scatola dell'ostacolo non è l'ingresso; [FIX 148] ostacolo da tutti e due i lati (bordo della pista); [FIX 145] ostacolo e altalena superati nella cabina; [FIX 146] sul muso: solo ruote davanti indietro; [FIX 142] ostacolo che fa alzare il muso non è una rampa; [FIX 143] niente "fine salita" sull'altalena; [FIX 144] cabina più chiara
+ PANNELLO = False            # [FIX 42] finestra "ClaudeRob - STATO" con tutti i sensori e l'operazione in corso
+                             # [FIX 109] dalla V44 spenta: la cabina del terminale (FIX 107) ha già tutto, camere comprese.
+                             # True = si apre anche lei (per vedere le camere grandi)
