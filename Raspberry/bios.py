@@ -40,8 +40,8 @@ SECONDI_ATTESA = 5
 # Gruppi degli interruttori: si riconoscono dall'inizio del nome (il primo che corrisponde vince)
 GRUPPI = [
     ("Ostacolo", ("OST_",)),
-    ("Linea, verdi, incroci", ("VERDE_", "CONTROLLO_VERDE", "DIETRO_", "INCROCI_", "RECUPERO_", "GAP_", "OSCILLA_",
-                               "CURVA_")),
+    ("Linea, verdi, incroci", ("VERDE_", "CONTROLLO_VERDE", "DIETRO_", "INCROCI_", "INCROCIO_", "RECUPERO_", "GAP_",
+                               "OSCILLA_", "CURVA_")),
     ("Salite, altalena, muso", ("FINE_SALITA", "ALTALENA", "IMPENNATA", "ROLLIO")),
     ("Ingresso dell'arena", ("INGRESSO_", "ARGENTO_", "GAP_ARGENTO")),
     ("Arena e palline", ("ARENA_", "RICERCA_", "PALLINA_", "LOP_", "AZZERA_", "SCARICO_")),

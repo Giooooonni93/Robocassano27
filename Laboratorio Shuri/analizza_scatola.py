@@ -72,15 +72,21 @@ def impronta_cartella(cart):
 
 
 def num_versione(testo):
-    m = re.search(r"V(\d+)", str(testo or ""))
-    return int(m.group(1)) if m else None
+    # (18/12, Claude, chiesto dal prof) anche le versioni col punto: "ClaudeRob V72.1" = (72, 1); prima diventava 72
+    m = re.search(r"V(\d+)(?:\.(\d+))?", str(testo or ""))
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else None
+
+
+def nome_versione(n):
+    """(72, 1) -> "72.1", (71, 0) -> "71"."""
+    return f"{n[0]}.{n[1]}" if n[1] else f"{n[0]}"
 
 
 def cartella_codice(versione):
     n = num_versione(versione)
     if n is None:
         return None
-    c = ROBOTICA / f"ClaudeRob_V{n}"
+    c = ROBOTICA / f"ClaudeRob_V{nome_versione(n)}"
     return c if (c / "RwdFoto.py").exists() else None
 
 

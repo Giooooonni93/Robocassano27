@@ -1,4 +1,4 @@
-# Gli interruttori spiegati (ClaudeRob_V72.1)
+# Gli interruttori spiegati (ClaudeRob_V72.2)
 
 Le stesse spiegazioni del BIOS (menu **2 Interruttori**, tasto **I** per la spiegazione intera). Il testo sta in [`Raspberry/interruttori_spiegati.json`](Raspberry/interruttori_spiegati.json): se una frase non si capisce, si corregge lì e si rifà questa pagina con `python3 Strumenti_prove_Claude/spiega_interruttori.py`. L'elenco tecnico (righe del codice, FIX) è in [`INTERRUTTORI.md`](INTERRUTTORI.md).
 
@@ -178,6 +178,17 @@ Incrocio SENZA quadrati verdi: per regolamento si va dritto. Decide COME il robo
 - **Cambialo se:** Il robot prende una curva normale per un incrocio e la "taglia" (succede nel simulatore prima del tunnel).
 - **Consiglio:** lascia ACCESO
 
+### `INCROCIO_MASCHERA_ROBOT`  ·  nel codice ACCESO  ·  FIX 188
+
+Dal 03/12 la camera della linea (lente grandangolare) vede in fondo all'immagine anche il BORDO DEL ROBOT: una striscia scura negli angoli in basso. Questo interruttore la copre, solo quando il robot controlla se davanti c'è un incrocio senza verde.
+
+- 🟢 **ACCESO:** I due angoli in basso dell'immagine contano come pavimento bianco: il bordo del robot non diventa un ramo della linea e non nascono incroci finti.
+  - *Esempio:* Dopo l'ostacolo la linea fa una N: il robot la segue normalmente, senza scrivere "Incrocio senza verde".
+- 🔴 **SPENTO:** La striscia del robot conta come linea: curve, zig-zag e righe sottili sembrano incroci e il robot gira di 75-85 gradi verso la sua ombra.
+  - *Esempio:* 18/12 09:13, V72.1: 11 volte "Incrocio senza verde"; a 106 s, appena superato il primo ostacolo, il robot è uscito dalla linea ed è arrivato al secondo ostacolo di lato.
+- **Cambialo se:** Il robot non riconosce più un incrocio vero (senza verde) che arriva da un angolo in basso dell'immagine; oppure se la camera viene spostata e non vede più il bordo del robot.
+- **Consiglio:** lascia ACCESO
+
 ## Salite, altalena, muso
 
 ### `IMPENNATA_RADDRIZZA`  ·  nel codice ACCESO  ·  FIX 125
@@ -325,6 +336,17 @@ Dopo essere uscito dall'arena, un'altra striscia argento non lo fa rientrare.
 - 🔴 **SPENTO:** Può rientrare nell'arena.
   - *Esempio:* Il robot rientra nell'arena e rifà tutto, perdendo minuti.
 - **Cambialo se:** Mai: rientrare fa perdere tempo.
+- **Consiglio:** lascia ACCESO
+
+### `SCARICO_LASER_FILTRATO`  ·  nel codice ACCESO  ·  FIX 189
+
+Quando porta una pallina al triangolo, il robot decide quando aprire la pinza guardando il laser davanti. Questo interruttore usa il laser FILTRATO (che sa che una lettura 0 vuol dire "niente davanti") e controlla che il triangolo sia davvero vicino.
+
+- 🟢 **ACCESO:** La pinza si apre solo quando il triangolo è vicino. Se dopo l'avvicinamento il triangolo è ancora a più di 20 cm, il robot non lascia la pallina e si riavvicina (al massimo 2 volte).
+  - *Esempio:* Il laser legge 0 per un attimo con il triangolo a 67 cm: il robot non ci crede, continua ad avvicinarsi e lascia la pallina a 4 cm dal bordo (prova).
+- 🔴 **SPENTO:** Come la V72.1: si usa il laser grezzo, e uno 0 sembra "muro vicino".
+  - *Esempio:* 18/12 09:13: "Lascio la pallina nel triangolo" con il triangolo a 67 cm, pinza aperta a 37 cm: seconda argento FUORI dal verde.
+- **Cambialo se:** Il robot continua a riavvicinarsi al triangolo senza mai lasciare la pallina.
 - **Consiglio:** lascia ACCESO
 
 ### `LOP_TIENE_LA_GARA`  ·  nel codice ACCESO  ·  FIX 128
