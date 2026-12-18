@@ -517,7 +517,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - **V61 sul robot**: impronta `6d5af7d95a142136`. Davanti all'ostacolo: "Ingresso ANNULLATO: ... è l'OSTACOLO" invece di entrare;
   sul bordo "Ostacolo: BORDO DELLA PISTA a ...". Il bordo vero non è ancora provato (solo simulatore + 2 immagini del 05/11 e 13/11):
   se si ferma senza motivo `OST_BORDO = False`, o scegliere il lato con `OST_LATO_PREFERITO`. Se peggio: `ARGENTO_OGGETTO = False`.
-- **Modelli YOLO su GitHub** (prof, 26/11): non sono qui (stanno sul Raspberry); da caricare (4 x ~10 MB) in `Modelli_YOLO/`.
+- **Modelli YOLO** (18/12): i 4 modelli di gara NCNN sono in `Modelli_YOLO/` (Cross3 17/05, PalCol3 10/03, TrianFull3 04/06, Exit3 17/05;
+  YOLO11n 224 x 224; `LEGGIMI.md` con classi, md5 e come ricopiarli). Per riaddestrarli servono dal PC di D'Agostino i `best.pt`
+  (`C:\Users\gbdag\ResNet50\runs\detect\train10/train/train15/train11\weights\`) e i dataset (`yolo_IA\datasets\crociinroaugm7`,
+  `PalleColFakeAugm3`, `triinexaugx5`, `ArenaInOut5`), oppure foto nuove con `SALVA_FOTO`. Il prof vuole che Claude migliori YOLO (18/12).
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
   da progettare insieme dopo le misure (3 run: luci normali, spente, torcia/sole) e le risposte su come sono collegati i LED.
