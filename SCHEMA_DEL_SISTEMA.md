@@ -48,7 +48,7 @@ flowchart LR
 
     RPI -- "I2C" --> PCAM
     RPI -- "I2C" --> PCAB
-    PCAM --> R["4 servo Feetech FS5106R<br/>a rotazione continua<br/>(uno per ruota)"]
+    PCAM --> R["4 servo digitali DS04-NFC<br/>a rotazione continua (360°)<br/>(uno per ruota)"]
     PCAB --> ARM["servo DM996<br/>braccio"]
     PCAB --> PINZA["servo della pinza"]
     FC["finecorsa<br/>pallina nella pinza"] --> RPI

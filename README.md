@@ -50,7 +50,7 @@ palline 3 su 3, ostacolo e altalena superati, uscita subito dopo l'ultima pallin
 | **Cervello** | Raspberry Pi 5 |
 | **Occhi** | 2 camere (linea + arena) con reti neurali **YOLO** |
 | **Sensi** | Arduino Nano con 3 laser **VL53L1X**, giroscopio **BNO055**, switch |
-| **Gambe** | 4 servo Feetech FS5106R a rotazione continua, uno per ruota |
+| **Gambe** | 4 servo digitali DS04-NFC a rotazione continua (360°), uno per ruota |
 | **Mani** | braccio con servo DM996 e pinza per le vittime (palline argento e nera) |
 | **Misure** | 15,6 cm di larghezza, ~20 cm di lunghezza |
 | **Memoria** | una **scatola nera** che registra tutto, 10 volte al secondo |
@@ -156,7 +156,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 | [`Laboratorio Shuri/`](Laboratorio%20Shuri/) | gli strumenti di Shuri: batteria di prove, analisi delle scatole nere, ultimo rapporto |
 | [`ScatoleNere/`](ScatoleNere/) | le scatole nere delle gare vere e la foto dell'arena dall'alto |
 | [`Meccanica_STL/`](Meccanica_STL/) | i pezzi stampati in 3D del robot (millimetri), compreso il braccio, e **`esploso_robot.html`**: il robot in 3D che si smonta (doppio clic) |
-| [`Meccanica_STL/componenti/`](Meccanica_STL/componenti/) | i componenti in 3D semplificato: servo FS5106R e DM996, LiPo, buck, Arduino Nano, PCA9685, Raspberry Pi 5, relè |
+| [`Meccanica_STL/componenti/`](Meccanica_STL/componenti/) | i componenti in 3D semplificato: servo DS04-NFC e DM996, LiPo, buck, Arduino Nano, PCA9685, Raspberry Pi 5, relè |
 | [`immagini/`](immagini/) | il banner, il robot in 3D e le [foto del robot vero](immagini/foto_robot/) |
 | [`.claude/skills/anatomia/`](.claude/skills/anatomia/) | la skill **anatomia**: chiedete a Claude *"smontami il sistema dei laser"* e vi spiega ogni pezzo, nel robot e nel codice |
 | [`COME_LAVORARE.md`](COME_LAVORARE.md) | **per chi entra nella squadra**: GitHub, regole delle versioni, prove nel simulatore |

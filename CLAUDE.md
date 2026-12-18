@@ -98,7 +98,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   10 campi `d1,d2,d3,hd,rl,pt,sw1,sw2,t0,t1`. **Quando il prof spegne lo switch l'Arduino smette di mandare dati**: non è
   un guasto (verificato su 4 scatole nere il 5/11).
 - Servo a rotazione continua: sotto circa 40 di sterzo (a velocità 47) non girano. VelCrs 47, VelArena 68.
-- Hardware (dal prof, 10/11): 4 servo **Feetech FS5106R** a rotazione continua (uno per ruota) sulla PCA9685 0x41; braccio
+- Hardware (dal prof, 10/11): 4 servo **digitali DS04-NFC** a rotazione continua (uno per ruota; il 10/11 scritto per sbaglio Feetech FS5106R, corretto dal prof il 18/12) sulla PCA9685 0x41; braccio
   con servo **DM996 all metal** e pinza sulla seconda PCA9685 (0x40); **3 buck DC-DC** (tensioni da confermare); batteria
   **LiPo Zeee 3S 2200 mAh 50C (24,4 Wh)**. Camera **linea** = quella che punta in basso, camera **arena** = quella inclinata.
   Tre livelli: 1 (piastra dei servo) batteria e buck; 2 (base della logica) le due PCA9685 e l'Arduino; 3 (copertura)
