@@ -12,13 +12,13 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Si scrive in **italiano**, in modo diretto e semplice (i ragazzi devono capire).
 
 ## Regole fisse (da rispettare sempre)
-1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V72.1**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34; la V72 è di Gioele).
+1. Ogni modifica al codice del robot = **versione nuova** in una cartella nuova: `ClaudeRob_V<n>` (ultima: **V72.2**; la V66 è di Gioele, la V67 (PR #79) è dentro la V70; la V49 è prenotata da Gioele, issue #34; la V72 è di Gioele).
    **Dal 15/12 (scelta del prof) i numeri possono avere il punto**: `ClaudeRob_V72.1`, `VERSIONE = "ClaudeRob V72.1"`; viene dopo la V72 e
    prima della V73 (BIOS 1.7, `avvia_ultima_versione.sh` con `sort -V`, `controlla_versione.py`, `confronta_simulatore.py`, il controllo su GitHub).
    Il simulatore ha la sua numerazione: `ClaudeRob_Simulatore_V<n>` (ultimo: **V32**).
 2. **Non modificare mai** le cartelle delle versioni già consegnate: si copia l'ultima e si lavora sulla copia.
 3. I **nomi dei file** delle classi non cambiano mai (`RwdFoto.py`, `ViennaClsRobot.py`, `ViennaDataConf.py`, ...).
-4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 187**; 160-170 e 180-183 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
+4. Ogni modifica è commentata nel codice con **`[FIX n]`** (ultimo: **FIX 189**; 160-170 e 180-183 di Gioele, 171 nella V67), con il motivo (di solito: quale scatola
    nera, quale secondo, cosa si vede nei dati).
 5. In ogni versione aggiornare **`CHANGELOG.md`** (sezione nuova in cima + riga nella tabella delle versioni) e
    **`LEGGIMI_MODIFICHE.md`** (una riga per FIX), con **fine riga CRLF** (Windows).
@@ -110,7 +110,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   lato corto accanto al triangolo rosso; i triangoli (rosso e verde) vengono spostati tra le prove; c'è una parete a
   destra di una parte della pista e un'altalena dopo l'uscita.
 
-## Il codice (ClaudeRob_V72.1, impronta 5c62265e6791a023; V72 (Gioele): 6384d236472cf2eb; V71: 57b9ec3309b33f45; V70: 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
+## Il codice (ClaudeRob_V72.2, impronta b4be36d41fecb169; V72.1: 5c62265e6791a023; V72 (Gioele): 6384d236472cf2eb; V71: 57b9ec3309b33f45; V70: 4044980a4880e9c6; V69: 5391cf895ecedb7a; V68: 9613e8592dbd9126; V65: afe4eaeb1aaee538; V64: a07d35c733bb6559; V63: bbd2dfdcea289d97; V62: c78ff05998c36fa0; V61: 6d5af7d95a142136; V60: bdac1c5d365d28c1; V59: e11ddb3971ebe3cb; V58: 60f168cd052764d4; V57: d921fe098ebf45a3; V56: 816c8c0d0f014299; V55: 052b1a78147ba806; V54: 827ba647e7af4612; V53: dc7b78167084f7c3; V52: 11f7931a83461ae6; V51: 097307d16e30102c; V50: 2a38890a5a015989; V48: 2be0cb5b232b454e; V47: 5dde2b42d0fdd213; V46: c87470334e619b43; V45: c6bb6bcc58a393e3; V44: a0669f32449f6c26; V43: 166f805b56cee80a; V42: ebaf44adfcfb2e81; V41: 7fa6d06745b2776b; V40: dcd59068b49486ac; V39: 9ef3d48e550bc741)
 - `RwdFoto.py` – programma di gara (~4500 righe): seguilinea `InseguitoreIA`, verdi e incroci, ostacolo, ingresso
   (`TrovaIngressoArena`, `DirezioneIngresso`, `CentraSullIngresso`, `EntraDallaPorta`), palline (`ArenaAI`), uscita
   (`TrovaUscitaArena` → `AvvicinatiAlMuro` / `GiroDeiMuri` / `SeguiParete` / `EsciDallaPortaDavanti` /
@@ -372,6 +372,13 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   LoP (`CAM_LINEA_RITARA_DOPO_SOCCORSO`, `WebCam.LineaDaRitarare`). FIX 187: scatola nera `_V72.1.jsonl`. Scatola nera 15/12 09:06: 515 us
   bloccati col sole, all'ombra V=24-40, tutto nero per 259 s. Prova `prova_luce_sole.py` (funzioni vere, camera finta): V72 cieca 90 / 30 / 90 s,
   V72.1 0 / 1 / 2 s; LED spenti: nessun soccorso. Simulatore identico alla V72 (la luce non gira nel simulatore).
+- **V72.2** (18/12, issue #93) FIX 188: **il bordo del robot non è una linea**: dal 03/12 (lente Wide) la camera linea vede negli angoli in
+  basso una striscia scura a "sorriso" (bordo del robot e la sua ombra); `AnalizzaIncrocio` la prendeva per un braccio → falsi "incrocio senza
+  verde" con correzioni di 52-84 gradi (18/12: 11, a 106 s fuori linea dopo l'ostacolo e secondo ostacolo preso di lato). `MascheraRobot`
+  copre `INCROCIO_ZONA_ROBOT` (due triangoli su 440 x 260) solo per gli incroci (`INCROCIO_MASCHERA_ROBOT`). FIX 189: lo scarico usa il laser
+  filtrato (`FrontaleScarico`, 0 = lontano) e non lascia la pallina se dopo `AccostaTriangolo` il triangolo è oltre 20 cm (`SCARICO_*`; 18/12
+  541 s: laser grezzo 0 col triangolo a 67 cm, pallina a 37 cm). Prove: `prova_incroci_bordo.py` (foto vere della scatola nera: 18/12 11 → 6
+  incroci, 15/12 23 → 14), `prova_scarico_laser_zero.py` (V72.1 37 cm fuori, V72.2 4 cm). Da guardare: la striscia anche in `CalcolaErrore`.
 ## Com'è andata sul robot vero
 - 12/11 10:09 (**V43**): percorso completo, 3 vittime, uscita in 10 s, altalena, linea rossa a 547 s; **8 LoP**, una sola scatola nera
   (FIX 108 ok). Errori: rotonda (gira 3 volte a destra), verdi in diagonale (riprende il ramo dritto, 2 volte), falso argento
@@ -445,6 +452,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - 03-04/12 (**V64**, camera della linea nuova con la lente Wide): stesso campo visivo e stesso verso, taratura normale, un po' meno nitida.
   03/12 15:32 programma fermo 53 minuti (camera arena, → FIX 158); 04/12 10:16 ostacolo aggirato 3 volte (16,6, 23, 22,5 s, giro largo, →
   FIX 157 da provare), giroscopio bloccato 67-109 s, 7 LoP.
+- 18/12 09:13 (**V72.1**, impronta giusta; dal BIOS AZZERA_CONTATORI_A_OGNI_AVVIO e USCITA_DISCESA_FUORI SPENTI, OST_SEGUI_CONTORNO ACCESO): taratura normale (7090 us, soglia 114);
+  11 "incrocio senza verde" (9 da 52-84 gradi, → FIX 188); primo ostacolo: LoP, poi superato in 17 s; secondo preso di lato fuori linea;
+  altalena 2 volte superata (ruote davanti ok); 1 ingresso interrotto da LoP (FIX 178 ok); palline 3/3 ma seconda argento a 37 cm (→ FIX 189);
+  uscita: giro dei muri lento, 9 riconnessioni dell'Arduino (una di 51 s a 363-414 s).
 - 15/12 08:48 (**V72**, sketch V6, BIOS 1.6): bussola viva (STOP solo alle LoP), ostacolo e altalena superati, palline 3/3, FIX 181 e 182 ok
   ("Ultimo deposito: mi stacco e cerco la porta"); uscita dall'arena 143 s. 09:06: sole durante la taratura (515 us), poi tutto nero (→ V72.1).
   A ogni LoP la Nano ESP32 si scollega e si ricollega (Bi-Switch sui 5 V, scelta del prof): "ARDUINO STACCATO" e poi "di nuovo OK".
@@ -454,6 +465,9 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
+- **V72.2 sul robot**: impronta `b4be36d41fecb169`. Gli "Incrocio senza verde" devono essere pochi e con correzioni piccole; allo scarico
+  eventuale "Il triangolo è ancora lontano: non lascio la pallina". Se peggio: `INCROCIO_MASCHERA_ROBOT`, `SCARICO_LASER_FILTRATO` SPENTI dal BIOS.
+  Se la camera linea viene spostata, ricontrollare `INCROCIO_ZONA_ROBOT` (con `prova_incroci_bordo.py` su una scatola nera nuova).
 - **V72.1 sul robot**: impronta `5c62265e6791a023`. Ricopiare anche `~/bios.py` (1.7), `~/avvia_ultima_versione.sh` e `~/interruttori_spiegati.json`.
   Col sole all'avvio: "ATTENZIONE CAMERA LINEA ... esposizione troppo corta"; in gara "LUCE: ... SOCCORSO". Se peggio: `LUCE_SOCCORSO`,
   `CAM_LINEA_RITARA_DOPO_SOCCORSO` SPENTI dal BIOS. Soluzione vera: **gonna** (paraluce) intorno alla camera linea e ai LED (proposta al prof).
