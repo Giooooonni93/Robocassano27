@@ -521,6 +521,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   YOLO11n 224 x 224; `LEGGIMI.md` con classi, md5 e come ricopiarli). Per riaddestrarli servono dal PC di D'Agostino i `best.pt`
   (`C:\Users\gbdag\ResNet50\runs\detect\train10/train/train15/train11\weights\`) e i dataset (`yolo_IA\datasets\crociinroaugm7`,
   `PalleColFakeAugm3`, `triinexaugx5`, `ArenaInOut5`), oppure foto nuove con `SALVA_FOTO`. Il prof vuole che Claude migliori YOLO (18/12).
+- **Laboratorio YOLO** (`YOLO/`, 18/12): `strumenti/yolo_ncnn.py` fa girare i modelli NCNN senza robot (`pip install ncnn`; usare
+  `ncnn.Mat.from_pixels`, non `ncnn.Mat(numpy)` che dà risposte sbagliate). Cross3 sul dataset vecchio (`YOLO/dati/incroci_vecchi`, 3.670
+  foto dalla cartella "RETEIA Robot" del prof: Dx/Sx/Fr prima dell'incrocio, FDx/FSx/FFr dopo) vede il verde 98-100%; sulle foto vere delle
+  scatole nere 23/11-18/12 solo il 42% (pista nuova dal 24/11, lente Wide dal 03/12; le miniature non c'entrano). Piano in `YOLO/LEGGIMI.md`:
+  foto dalle scatole nere, etichette semi-automatiche controllate dai ragazzi, YOLO11n nel cloud, prova prima/dopo, poi versione nuova.
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
   da progettare insieme dopo le misure (3 run: luci normali, spente, torcia/sole) e le risposte su come sono collegati i LED.
