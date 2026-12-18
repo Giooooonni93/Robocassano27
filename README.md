@@ -142,6 +142,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 
 | Cartella | Cosa c'è |
 |---|---|
+| [`docs/Confronto_con_i_campioni.md`](docs/Confronto_con_i_campioni.md) | **stiamo lavorando nel modo giusto?** Confronto con i campioni del mondo 2024 (Overengineering²): metodo, linea, arena, alimentazione, documenti |
 | [`SCHEMA_DEL_SISTEMA.md`](SCHEMA_DEL_SISTEMA.md) | **il sistema tutto insieme, in 7 diagrammi**: pezzi e collegamenti, programma sul Raspberry, la gara fase per fase, i 4 YOLO, come si addestra YOLO, il giro della squadra |
 | [`ClaudeRob_V72.2/`](ClaudeRob_V72.2/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
 | [`ClaudeRob_V72/`](ClaudeRob_V72/) · [`docs/Prove_V72/`](docs/Prove_V72/README.md) | la V72 di Gioele (FIX 180-183) e il suo rapporto delle 200 gare nel simulatore V33 |
