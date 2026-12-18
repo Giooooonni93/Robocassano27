@@ -530,7 +530,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   dicembre, 2.013 foto) Cross3 fa 96% e 33 verdi su 38. Modello nuovo addestrato qui (`prepara_foto_pista.py`, `crea_dataset.py`,
   `addestra.py` senza specchio, `confronta_modelli.py`; revisioni a mano in `YOLO/dati/pista_nuova/revisioni.json`): 82%, 29/38, 0 verdi
   inventati → **non va sul robot**. Per fare meglio: le foto 224 x 224 di `SALVA_FOTO` (`/home/pi/OneDrive/Incroci/`, chieste al prof)
-  e/o il `best.pt` di Cross3. Trovato: `VerdiGeometria` dà `ValueError` se `conta.max() == soglia` (72): correggere con `>=` (versione nuova).
+  e/o il `best.pt` di Cross3. Il dataset "RETEIA Robot" (`incroci_vecchi`) è del modello vecchio `bestLine2.pt` (classi Dx/FDx/FFr/Fr/FSx/Sx),
+  scartato perché non andava bene (D'Agostino, 18/12): non è quello di Cross3 (`crociinroaugm7`). Trovato: `VerdiGeometria` dà `ValueError` se `conta.max() == soglia` (72): correggere con `>=` (versione nuova).
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
   da progettare insieme dopo le misure (3 run: luci normali, spente, torcia/sole) e le risposte su come sono collegati i LED.

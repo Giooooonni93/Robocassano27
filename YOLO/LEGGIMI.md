@@ -12,7 +12,7 @@ serve per fare meglio in fondo, "Il lavoro del 18/12".
 | `strumenti/yolo_ncnn.py` | fa girare un modello del robot (cartella `best_ncnn_model_*`) su qualsiasi computer: `pip install ncnn opencv-python numpy pyyaml` |
 | `strumenti/misura_dataset.py` | misura un modello della linea sul dataset degli incroci (Dx, Sx, Fr da seguire; FDx, FSx, FFr da ignorare) |
 | `strumenti/verdi_nelle_scatole.py` | quante volte un modello vede i quadrati verdi nelle foto vere delle scatole nere |
-| `dati/incroci_vecchi/` | 3.670 foto 224 x 224 di incroci con i verdi, divise per tipo (dalla cartella "RETEIA Robot", parti test e val) |
+| `dati/incroci_vecchi/` | 3.670 foto 224 x 224 di incroci con i verdi, divise per tipo (dalla cartella "RETEIA Robot", parti test e val). **Sono del modello VECCHIO** `bestLine2.pt` (stesse 6 classi, riga commentata in `VerificaVerde`), scartato perché non andava bene (D'Agostino, 18/12): non sono le foto di Cross3 (`crociinroaugm7`). Servono come foto di prova e di riserva per i verdi |
 | `risultati/` | le immagini di questa pagina |
 
 I modelli di gara sono in [`../Modelli_YOLO/`](../Modelli_YOLO/LEGGIMI.md).
@@ -113,6 +113,8 @@ Le etichette automatiche avevano anche degli errori (falsi "Fr" sulla rotonda e 
 `prepara_foto_pista.py` (un quadrato che non è saturo manda la foto "da controllare").
 
 ### Cosa serve per battere Cross3
+- Il dataset vecchio "RETEIA Robot" **non** è quello di Cross3 (è di `bestLine2.pt`, il modello scartato): il dataset giusto
+  sarebbe `crociinroaugm7` sul PC di D'Agostino.
 - **Le foto vere a 224 x 224 che il robot salva già**: `SALVA_FOTO = True`, cartella `/home/pi/OneDrive/Incroci/`, nomi
   `<classe>Cross<data>.jpg` (es. `SxCross20261215_084912_123456.jpg`). Sono esattamente quello che vede YOLO, a piena qualità.
   Sul robot: `cd ~/OneDrive/Incroci && ls | wc -l && zip -q ~/incroci_dicembre.zip *Cross202611[23]* *Cross202612*` e mandare lo zip.
