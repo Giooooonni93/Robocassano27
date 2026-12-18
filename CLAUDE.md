@@ -473,8 +473,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   `CAM_LINEA_RITARA_DOPO_SOCCORSO` SPENTI dal BIOS. Soluzione vera: **gonna** (paraluce) intorno alla camera linea e ai LED (proposta al prof).
 - **Uscita dall'arena lenta** (15/12 08:48, V72): ultima pallina a 361 s, fuori a 504 s; la camera non vede mai l'uscita, 15 "rotazione bloccata"
   nel giro dei muri, ingresso trovato a 466 s. Da analizzare (versione a parte).
-- **Strumenti di Shuri e versioni col punto**: `Laboratorio Shuri/batteria.py` e `analizza_scatola.py` cercano `V(\d+)`: con la V72.1 prendono la
-  V72. Sono file di Shuri: li cambia solo il prof (o lo chiede).
+- **Shuri** (attività programmata ogni sera alle 22:13 sul Mac, senza notifiche: i risultati vanno nel briefing di Fury e in
+  `Laboratorio Shuri/SHURI_rapporto.md`). 18/12: ha provato la V72 (12 arrivi su 16, V71 10) e segnala che in 7 gare su 16 il robot tocca lo
+  stipite andando verso l'uscita (~13 s persi). Il 18/12, su richiesta del prof, `batteria.py`, `analizza_scatola.py` e `confronta_versioni.py`
+  capiscono le versioni col punto (prima "V72.1" valeva 1 e provava la V72). Scatole nere dal 10/12 al 18/12 caricate in `ScatoleNere/`:
+  Shuri le trova solo lì (quelle mandate in chat non arrivano sul Mac; dopo ogni prova: `Scarica scatole nere.command` o caricarle su GitHub).
 - **Nano ESP32 alimentata dallo switch** (dmesg 11/12: a ogni switch spento "USB disconnect" e la porta torna solo allo switch acceso,
   1787→2039 s): il cavo USB non la alimenta. Prova: collegarla direttamente a una porta USB del Raspberry col cavo del Mac, switch spento,
   `lsusb | grep -i nano`. Lo switch deve essere solo un segnale su D2.

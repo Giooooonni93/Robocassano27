@@ -16,7 +16,10 @@ QUI = Path(__file__).resolve().parent
 ROBOTICA = QUI.parent
 
 def num(p):
-    n = re.findall(r"\d+", p.name); return int(n[-1]) if n else -1
+    # (18/12, Claude, chiesto dal prof) anche le versioni col punto: V72 = (72, 0) < V72.1 = (72, 1) < V73 = (73, 0).
+    # Prima prendeva l'ultimo numero del nome: "ClaudeRob_V72.1" valeva 1 e Shuri provava la V72 (rapporto del 18/12).
+    m = re.search(r"_V(\d+)(?:\.(\d+))?$", p.name)
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else (-1, 0)
 
 def ultimo_simulatore():
     c = [p for p in ROBOTICA.glob("ClaudeRob_Simulatore_V*") if p.is_dir() and (p / "esegui.py").exists()]

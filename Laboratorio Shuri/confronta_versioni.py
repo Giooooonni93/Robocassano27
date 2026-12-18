@@ -14,7 +14,10 @@ import matplotlib.pyplot as plt
 QUI = Path(__file__).resolve().parent
 ROB = QUI.parent
 st = pd.read_csv(QUI / "storico.csv", sep=";")
-def num(n): return int(re.findall(r"\d+", n)[-1])
+def num(n):
+    # (18/12, Claude, chiesto dal prof) anche le versioni col punto: V72 < V72.1 < V73
+    m = re.search(r"_V(\d+)(?:\.(\d+))?$", n)
+    return (int(m.group(1)), int(m.group(2) or 0)) if m else (-1, 0)
 if len(sys.argv) >= 3: A, B = sys.argv[1], sys.argv[2]
 else:
     vers = sorted(st.codice.unique(), key=num); A, B = vers[-2], vers[-1]
