@@ -224,9 +224,8 @@ vuole imparare a costruire un robot a camera. Il robot e le idee sono della squa
 | [`ISTRUZIONI_PROVE.md`](ISTRUZIONI_PROVE.md) | **come si fa una prova del robot**, in una pagina: BIOS, controllo dei pezzi, versione, LoP, scatole nere |
 | [`INTERRUTTORI_SPIEGATI.md`](INTERRUTTORI_SPIEGATI.md) | **gli interruttori spiegati semplici**, con un esempio da ACCESO e uno da SPENTO e le regole delle LoP (le stesse del BIOS, tasto I) |
 | [`INTERRUTTORI.md`](INTERRUTTORI.md) | tutti i `True` / `False` di `ViennaDataConf.py`, con cosa fanno (si cambiano dal BIOS); si rifà con `Strumenti_prove_Claude/elenco_interruttori.py` |
-| `ClaudeRob_V39/` … [`ClaudeRob_V72.1/`](ClaudeRob_V72.1/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V72.2/CHANGELOG.md)) |
+| [`ClaudeRob_V72.1/`](ClaudeRob_V72.1/) · [`archivio/`](archivio/LEGGIMI.md) | la versione precedente; le versioni vecchie (V39-V71) e il simulatore V31 sono in `archivio/`, **senza cambiamenti**, per i confronti (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V72.2/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
-| [`ClaudeRob_Simulatore_V31/`](ClaudeRob_Simulatore_V31/) | il simulatore precedente, tenuto per i confronti |
 | [`YOLO/`](YOLO/LEGGIMI.md) · [`Modelli_YOLO/`](Modelli_YOLO/LEGGIMI.md) | il laboratorio per migliorare YOLO (foto dalle scatole nere, etichette, addestramento, prova contro Cross3) e i 4 modelli di gara |
 | [`Strumenti_prove_Claude/`](Strumenti_prove_Claude/) | prove automatiche di porte e altalena nel simulatore |
 | [`Laboratorio Shuri/`](Laboratorio%20Shuri/) | gli strumenti di Shuri: batteria di prove, analisi delle scatole nere, ultimo rapporto |

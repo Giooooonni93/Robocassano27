@@ -59,7 +59,9 @@ italiano semplice"*, *"cosa fa questa riga?"*. E spiegatevelo a vicenda: insegna
 
 1. **Ogni modifica al codice del robot è una versione nuova**, in una cartella nuova: si copia l'ultima
    (`ClaudeRob_V40`) in `ClaudeRob_V41` e si lavora **solo** sulla copia.
-2. **Non si modifica mai** una cartella già consegnata (V39, V40, …): serve per i confronti.
+2. **Non si modifica mai** una cartella già consegnata (V39, V40, …): serve per i confronti. Le versioni vecchie stanno in
+   `archivio/` (dal 18/12: V39-V71 e il simulatore V31); nella radice restano le ultime. Per provarne una:
+   `python3 gira.py ../archivio/ClaudeRob_V45 ...`. Spostarle in `archivio/` senza cambiarle è permesso (il controllo lo riconosce).
 3. **Le versioni si prenotano con le issue.** Prima di cominciare guarda la scheda **Issues** e le **Pull requests**
    aperte, poi apri una issue tipo "V41 – Battista – altalena" e assegnala a te. **Chi apre per primo l'issue prende quel
    numero** (e i FIX successivi): se la V41 è già presa, tu prendi la V42. Così nessuno fa due versioni con lo stesso numero.

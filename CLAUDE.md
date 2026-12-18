@@ -46,9 +46,15 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   una pull request) → un'issue per pezzo (es. Battista l'altalena, Gioele l'uscita) → ognuno la sua versione, analisi della
   scatola nera, simulatore, pull request con prima/dopo → il prof controlla e unisce → chi arriva secondo si aggiorna → la
   versione nuova va sul robot. Dettagli per gli studenti in `COME_LAVORARE.md`.
-- Il repository contiene le **ultime versioni** del codice (V39-V64 come riferimento, V65), i simulatori V31 e V32, gli strumenti
+- Il repository contiene nella radice le **ultime versioni** del codice (V72, V72.1, V72.2) e il simulatore V32; **dal 18/12**
+  le versioni V39-V71 e il simulatore V31 sono in **`archivio/`** (spostate senza cambiamenti, `archivio/LEGGIMI.md`). Poi gli strumenti
   di prova, il Laboratorio Shuri (solo gli strumenti), i pezzi stampati (`Meccanica_STL/`) e alcune scatole nere recenti, con gli **stessi nomi di cartella** del Mac (così i percorsi relativi funzionano uguale). Le versioni
   vecchie (V25-V38) restano sul Mac; la loro storia è nel `CHANGELOG.md`.
+- **Archivio** (18/12, chiesto dal prof): quando una versione non serve più nella radice si sposta in `archivio/` con `git mv`, senza
+  toccarla. `controlla_versione.py` lo permette (stessa impronta git della cartella) e conta lo stesso i suoi FIX; `confronta_simulatore.py`
+  e gli strumenti di Shuri la trovano anche lì; i `prova_*.py` vogliono il percorso (`../archivio/ClaudeRob_V45`). Sul Mac
+  `Aggiorna da GitHub.command` sposta le stesse cartelle in `02_Robotica/archivio/` (mai cancellare). `SIMULA.*` del simulatore V32 usano
+  l'ultima `ClaudeRob_V*` della radice.
 - **Come nelle aziende (dal 12/11, dopo V46 e V47 partite tutte e due dalla V45 e unite senza aggiornarsi)**: sezione 3bis di
   `COME_LAVORARE.md`. **Controllo automatico** a ogni pull request (`.github/workflows/controllo.yml`):
   `Strumenti_prove_Claude/controlla_versione.py` (compila con Python 3.11, VERSIONE = cartella, **contiene tutti i FIX delle
