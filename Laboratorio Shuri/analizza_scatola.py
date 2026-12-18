@@ -86,12 +86,16 @@ def cartella_codice(versione):
     n = num_versione(versione)
     if n is None:
         return None
-    c = ROBOTICA / f"ClaudeRob_V{nome_versione(n)}"
-    return c if (c / "RwdFoto.py").exists() else None
+    # (18/12) le versioni vecchie sono in archivio/: si cercano anche lì
+    for base in (ROBOTICA, ROBOTICA / "archivio"):
+        c = base / f"ClaudeRob_V{nome_versione(n)}"
+        if (c / "RwdFoto.py").exists():
+            return c
+    return None
 
 
 def ultima_versione():
-    c = [p for p in ROBOTICA.glob("ClaudeRob_V*") if (p / "RwdFoto.py").exists()]
+    c = [p for p in list(ROBOTICA.glob("ClaudeRob_V*")) + list(ROBOTICA.glob("archivio/ClaudeRob_V*")) if (p / "RwdFoto.py").exists()]
     c = [(num_versione(p.name), p) for p in c if num_versione(p.name) is not None]
     return max(c)[1] if c else None
 

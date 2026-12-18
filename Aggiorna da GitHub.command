@@ -6,7 +6,9 @@
 # rovina (file spostati nel cloud, due Mac che scrivono insieme), quindi la copia di GitHub sta FUORI da iCloud,
 # nella cartella nascosta ~/.robocassano27_git (una per ogni Mac). Lo script:
 #   1. aggiorna quella copia da GitHub;
-#   2. copia in 02_Robotica i file nuovi o cambiati. Non cancella niente.
+#   2. (dal 18/12) le versioni che su GitHub sono in archivio/ le SPOSTA anche sul Mac in 02_Robotica/archivio/
+#      (spostare, non cancellare: altrimenti avresti due copie di ogni versione vecchia);
+#   3. copia in 02_Robotica i file nuovi o cambiati. Non cancella niente.
 # I file che Shuri scrive sul Mac (rapporti, schede, storico, analisi) non vengono mai sovrascritti: si copiano
 # solo se mancano. iCloud poi porta tutto anche sull'altro Mac: basta lanciarlo su uno dei due.
 DEST="$(cd "$(dirname "$0")" && pwd)"
@@ -54,6 +56,22 @@ def di_shuri(f):
     return (f.startswith("Laboratorio Shuri/SHURI_") or f in ("Laboratorio Shuri/storico.csv", "Laboratorio Shuri/ultimo_stato.json")
             or f.startswith("ScatoleNere/analisi/") or f.startswith("ScatoleNere/schede/")
             or f in ("ScatoleNere/SHURI_scheda_reale.md", "ScatoleNere/storico_reale.csv"))
+# (18/12) versioni vecchie spostate in archivio/ su GitHub: sul Mac si spostano le cartelle che ci sono già
+# (con dentro anche i file che su GitHub non ci sono, es. i replay). Le cartelle V25-V38 e gli zip restano dove sono.
+spostate, doppie = [], []
+arch_git = os.path.join(copia, "archivio")
+if os.path.isdir(arch_git):
+    for nome in sorted(os.listdir(arch_git)):
+        if not nome.startswith("ClaudeRob_") or not os.path.isdir(os.path.join(arch_git, nome)):
+            continue
+        vecchia, nuova = os.path.join(dest, nome), os.path.join(dest, "archivio", nome)
+        if os.path.isdir(vecchia):
+            if os.path.exists(nuova):
+                doppie.append(nome)       # c'è già in archivio/: non tocco niente, lo dico
+                continue
+            os.makedirs(os.path.join(dest, "archivio"), exist_ok=True)
+            shutil.move(vecchia, nuova)
+            spostate.append(nome)
 file = subprocess.run(["git", "-C", copia, "ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
 nuovi, cambiati, tenuti = [], [], []
 for f in filter(None, file):
@@ -71,6 +89,11 @@ for f in filter(None, file):
     shutil.copy2(a, b)
 ultimo = subprocess.run(["git", "-C", copia, "log", "--oneline", "-1"], capture_output=True, text=True).stdout.strip()
 print()
+if spostate:
+    print(f"Spostate in 02_Robotica/archivio/: {len(spostate)} versioni vecchie ({spostate[0]} ... {spostate[-1]}).")
+if doppie:
+    print(f"ATTENZIONE: {len(doppie)} cartelle sono sia in 02_Robotica che in archivio/ ({', '.join(doppie[:5])}...):")
+    print("    non ho toccato niente; quella fuori da archivio/ si può spostare a mano nel Cestino dopo un controllo.")
 if not nuovi and not cambiati:
     print("Già aggiornata: niente di nuovo su GitHub.")
 else:

@@ -26,7 +26,7 @@ def ultimo_simulatore():
     return sorted(c, key=num)[-1] if c else None
 
 def ultimo_codice():
-    c = [p for p in ROBOTICA.glob("ClaudeRob_V*") if p.is_dir() and (p / "RwdFoto.py").exists()]
+    c = [p for p in list(ROBOTICA.glob("ClaudeRob_V*")) + list(ROBOTICA.glob("archivio/ClaudeRob_V*")) if p.is_dir() and (p / "RwdFoto.py").exists()]
     return sorted(c, key=num)[-1] if c else None
 
 def impronta(cartella):
@@ -81,7 +81,9 @@ def main():
     corso_f = QUI / "in_corso.json"
     if corso_f.exists():
         corso = json.loads(corso_f.read_text())
-        codice, cartella = ROBOTICA / Path(corso["codice_path"]).name, QUI / "Prove" / corso["cartella"]  # percorso relativo: la cartella montata cambia a ogni sessione
+        codice, cartella = ROBOTICA / Path(corso["codice_path"]).name, QUI / "Prove" / corso["cartella"]
+        if not codice.exists() and (ROBOTICA / "archivio" / codice.name).exists():
+            codice = ROBOTICA / "archivio" / codice.name   # (18/12) versione spostata in archivio/  # percorso relativo: la cartella montata cambia a ogni sessione
     else:
         codice = Path(argv[0]).resolve() if argv else ultimo_codice()
         if not codice or not sim:

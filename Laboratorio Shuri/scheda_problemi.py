@@ -14,6 +14,8 @@ prove_dir = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else sorted((QUI / 
 riep = json.loads((prove_dir / "riepilogo.json").read_text())
 meta = riep["batteria"]
 codice_dir = QUI.parent / meta["codice"]
+if not codice_dir.exists() and (QUI.parent / "archivio" / meta["codice"]).exists():
+    codice_dir = QUI.parent / "archivio" / meta["codice"]   # (18/12) versione spostata in archivio/
 sorgenti = {f.name: f.read_text(encoding="utf-8", errors="ignore").splitlines() for f in sorted(codice_dir.glob("*.py"))}
 esiti_lancio = {}
 chiuso = prove_dir / "in_corso_chiuso.json"

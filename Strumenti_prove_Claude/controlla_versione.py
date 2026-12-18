@@ -40,8 +40,31 @@ def nome_numero(n):
 
 
 def versioni():
-    c = [p for p in glob.glob(os.path.join(RADICE, "ClaudeRob_V*")) if os.path.isdir(p) and numero(p) >= (0,)]
+    # (18/12) le versioni vecchie sono in archivio/ (senza cambiamenti): contano lo stesso per i FIX
+    c = glob.glob(os.path.join(RADICE, "ClaudeRob_V*")) + glob.glob(os.path.join(RADICE, "archivio", "ClaudeRob_V*"))
+    c = [p for p in c if os.path.isdir(p) and numero(p) >= (0,)]
     return sorted(c, key=numero)
+
+
+def cartella_versione(nome):
+    """ClaudeRob_V45 -> la cartella in radice oppure in archivio/."""
+    nome = os.path.basename(nome.rstrip("/"))
+    for base in (RADICE, os.path.join(RADICE, "archivio")):
+        if os.path.isdir(os.path.join(base, nome)):
+            return os.path.join(base, nome)
+    return os.path.join(RADICE, nome)
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=RADICE, capture_output=True, text=True, check=True).stdout
+
+
+def albero(rev, percorso):
+    """Impronta git di una cartella in una revisione (None se non c'è)."""
+    try:
+        return git("rev-parse", f"{rev}:{percorso}").strip()
+    except subprocess.CalledProcessError:
+        return None
 
 
 def fix_di(cartella):
@@ -67,7 +90,7 @@ def main():
     base = a[a.index("--base") + 1] if "--base" in a else None
     nomi = [x for x in a if x.startswith("ClaudeRob_V") or "/ClaudeRob_V" in x]
     tutte = versioni()
-    nuova = os.path.join(RADICE, os.path.basename(nomi[0].rstrip("/"))) if nomi else tutte[-1]
+    nuova = cartella_versione(nomi[0]) if nomi else tutte[-1]
     n = numero(nuova)
     nome = os.path.basename(nuova)
     errori, avvisi = [], []
@@ -127,13 +150,35 @@ def main():
     # 5. versioni vecchie non toccate
     if base:
         try:
-            out = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=RADICE,
-                                 capture_output=True, text=True, check=True).stdout.split()
-            esistenti = subprocess.run(["git", "ls-tree", "-d", "--name-only", base], cwd=RADICE,
-                                       capture_output=True, text=True, check=True).stdout.split()
-            toccate = sorted({f.split("/")[0] for f in out
-                              if f.startswith("ClaudeRob_V") and f.split("/")[0] in esistenti
-                              and numero(f.split("/")[0]) >= (0,) and "__pycache__" not in f})
+            out = git("diff", "--name-only", "--no-renames", f"{base}...HEAD").splitlines()
+            mb = git("merge-base", base, "HEAD").strip()
+            esistenti = set(git("ls-tree", "-d", "--name-only", mb).split())
+            in_archivio = {os.path.basename(x) for x in git("ls-tree", "-d", "--name-only", mb, "archivio/").split()}
+            # (18/12) spostare una versione in archivio/ SENZA cambiarla va bene: stessa impronta git della cartella
+            spostata = lambda v: (albero(mb, v) is not None and albero(mb, v) == albero("HEAD", f"archivio/{v}")
+                                  and albero("HEAD", v) is None)
+            toccate, spostate = set(), set()
+            for f in out:
+                parti = f.split("/")
+                if "__pycache__" in f:
+                    continue
+                if parti[0].startswith("ClaudeRob_V") and parti[0] in esistenti and numero(parti[0]) >= (0,):
+                    v = parti[0]
+                elif parti[0] == "archivio" and len(parti) > 2 and parti[1].startswith("ClaudeRob_V") and numero(parti[1]) >= (0,):
+                    v = parti[1]
+                    if v in in_archivio:
+                        toccate.add(f"archivio/{v}")
+                        continue
+                    if v not in esistenti:
+                        avvisi.append(f"archivio/{v} è nuova: le versioni nuove vanno nella radice")
+                        continue
+                else:
+                    continue
+                (spostate if spostata(v) else toccate).add(v)
+            toccate = sorted(toccate)
+            if spostate:
+                print(f"   spostate in archivio/ senza cambiamenti: {len(spostate)} versioni "
+                      f"({min(spostate, key=numero)} ... {max(spostate, key=numero)})")
             if toccate:
                 errori.append(f"la pull request modifica versioni già unite: {toccate} "
                               f"(si copia l'ultima in una cartella nuova e si lavora lì)")
