@@ -121,7 +121,11 @@ Prove:
 | stessa prova sulle 540 foto del 15/12 08:48 | 23 incroci, 16 >= 45 gradi | 14 incroci, 8 (la T vera della striscia d'uscita, 529-577 s) |
 | `prova_scarico_laser_zero.py` (triangolo a 67 cm, laser grezzo a 0 una volta su due) | pinza aperta a 37 cm: FUORI (come il 18/12) | pinza aperta a 4 cm: dentro |
 
-Simulatore: CONFRONTO_V722
+Simulatore V32 (`confronta_simulatore.py`, contro la V72.1): scuola_nuova 1 289 → 283 s, scuola_nuova 2 319 s con 1 LoP →
+277 s senza LoP, scuola 1 236 → 230 s, rcj2026 1 368 → 433 s. Il seguilinea di rcj2026 è identico (stessi incroci e punti,
+0,2-0,8 s di differenza): i 65 s li perde nell'arena (la nera portata prima della seconda argento), e con un FIX alla volta
+fa 390 e 374 s; rcj2026 semi 2-5: V72.1 367 / 385 / 372 / 384 s, V72.2 370 / 385 / 375 / 383 s (uguali). L'arena amplifica
+differenze piccolissime di tempo: il seme 1 è un caso, non una regressione.
 
 Ancora da fare: la stessa striscia entra anche nelle colonne di destra e di sinistra del seguilinea (`CalcolaErrore`):
 da guardare; e l'incrocio vero con il verde a 180 s che YOLO non ha visto.
