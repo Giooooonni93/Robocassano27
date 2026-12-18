@@ -142,6 +142,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 
 | Cartella | Cosa c'è |
 |---|---|
+| [`SCHEMA_DEL_SISTEMA.md`](SCHEMA_DEL_SISTEMA.md) | **il sistema tutto insieme, in 7 diagrammi**: pezzi e collegamenti, programma sul Raspberry, la gara fase per fase, i 4 YOLO, come si addestra YOLO, il giro della squadra |
 | [`ClaudeRob_V72.2/`](ClaudeRob_V72.2/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
 | [`ClaudeRob_V72/`](ClaudeRob_V72/) · [`docs/Prove_V72/`](docs/Prove_V72/README.md) | la V72 di Gioele (FIX 180-183) e il suo rapporto delle 200 gare nel simulatore V33 |
 | [`ISTRUZIONI_PROVE.md`](ISTRUZIONI_PROVE.md) | **come si fa una prova del robot**, in una pagina: BIOS, controllo dei pezzi, versione, LoP, scatole nere |
@@ -150,6 +151,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 | `ClaudeRob_V39/` … [`ClaudeRob_V72.1/`](ClaudeRob_V72.1/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V72.2/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
 | [`ClaudeRob_Simulatore_V31/`](ClaudeRob_Simulatore_V31/) | il simulatore precedente, tenuto per i confronti |
+| [`YOLO/`](YOLO/LEGGIMI.md) · [`Modelli_YOLO/`](Modelli_YOLO/LEGGIMI.md) | il laboratorio per migliorare YOLO (foto dalle scatole nere, etichette, addestramento, prova contro Cross3) e i 4 modelli di gara |
 | [`Strumenti_prove_Claude/`](Strumenti_prove_Claude/) | prove automatiche di porte e altalena nel simulatore |
 | [`Laboratorio Shuri/`](Laboratorio%20Shuri/) | gli strumenti di Shuri: batteria di prove, analisi delle scatole nere, ultimo rapporto |
 | [`ScatoleNere/`](ScatoleNere/) | le scatole nere delle gare vere e la foto dell'arena dall'alto |

@@ -584,6 +584,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
 
+## Schema del sistema
+- `SCHEMA_DEL_SISTEMA.md` (18/12, chiesto dal prof): 7 diagrammi Mermaid (GitHub li disegna) aggiornati alla V72.2, partendo
+  dal TDP 2026 della squadra di Vienna: pezzi e collegamenti, programma sul Raspberry, gara fase per fase, 4 YOLO, addestramento
+  di YOLO (prima/adesso), giro della squadra, tutto insieme. Provati con mermaid-cli. Quando cambia un sistema, aggiornarlo.
+
 ## Skill anatomia
 - `.claude/skills/anatomia/`: "smontare" il robot sistema per sistema (`anatomia.md`: mappa, hardware, collegamenti, funzioni,
   parametri, campi della scatola nera, FIX) ed esploso 3D (`costruisci_esploso.py` → `Meccanica_STL/esploso_robot.html`).
