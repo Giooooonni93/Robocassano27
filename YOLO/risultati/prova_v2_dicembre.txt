@@ -1,0 +1,18 @@
+2013 foto in /tmp/claude-0/s/590246663762/scratchpad/ds2/test
+
+classe giusta   foto        Cross3         Linea
+Dx                16          100%           88%
+Fr                 2            0%            0%
+Sx                20           85%           75%
+Bi               241           97%           47%
+Di                35           94%            0%
+In               159           94%           48%
+Ln              1519           96%           94%
+Ro                21           76%           52%
+TUTTE           2013           96%           82%
+
+Cross3: verdi giusti 33/38; verdi INVENTATI (svolte sbagliate) 2/1975
+Linea: verdi giusti 29/38; verdi INVENTATI (svolte sbagliate) 0/1975
+
+foto in cui i due modelli rispondono diverso: 385
+  pn_2026-12-10_12-09-58_t0032.8.jpg         giusta In  Cross3 In  Linea No 

@@ -526,6 +526,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   foto dalla cartella "RETEIA Robot" del prof: Dx/Sx/Fr prima dell'incrocio, FDx/FSx/FFr dopo) vede il verde 98-100%; sulle foto vere delle
   scatole nere 23/11-18/12 solo il 42% (pista nuova dal 24/11, lente Wide dal 03/12; le miniature non c'entrano). Piano in `YOLO/LEGGIMI.md`:
   foto dalle scatole nere, etichette semi-automatiche controllate dai ragazzi, YOLO11n nel cloud, prova prima/dopo, poi versione nuova.
+  **18/12 pomeriggio**: il 42% era sbagliato (contava anche i verdi dopo l'incrocio). Sulle foto etichettate una per una (10 gare di
+  dicembre, 2.013 foto) Cross3 fa 96% e 33 verdi su 38. Modello nuovo addestrato qui (`prepara_foto_pista.py`, `crea_dataset.py`,
+  `addestra.py` senza specchio, `confronta_modelli.py`; revisioni a mano in `YOLO/dati/pista_nuova/revisioni.json`): 82%, 29/38, 0 verdi
+  inventati → **non va sul robot**. Per fare meglio: le foto 224 x 224 di `SALVA_FOTO` (`/home/pi/OneDrive/Incroci/`, chieste al prof)
+  e/o il `best.pt` di Cross3. Trovato: `VerdiGeometria` dà `ValueError` se `conta.max() == soglia` (72): correggere con `>=` (versione nuova).
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
   da progettare insieme dopo le misure (3 run: luci normali, spente, torcia/sole) e le risposte su come sono collegati i LED.
