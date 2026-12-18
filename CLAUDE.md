@@ -592,6 +592,12 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   Da fare: documenti presto; `vcgencmd get_throttled` / `pmic_read_adc` (il Pi 5 arriva a 7,5 A, loro buck da 12 A solo per il Pi);
   magazzino per più palline (arena in 1:40); LED alti senza ombre. Regole 2026/2027 non lette (junior.robocup.org non raggiungibile).
 
+## Documenti di gara (18/12)
+- **Engineering Journal 2027**: documento Claude Docs https://claude.ai/artifact/33yGkeedDK8nxs3b3oHw3u (inglese, diario giorno per
+  giorno 6/10-18/12 dal CHANGELOG, 3 figure). **TDP 2027**: `docs/TDP_2027/` (docx + pdf, 9 pagine, struttura e grafica del modello
+  ufficiale RCJ Rescue 2024 = TDP 2026; in giallo i dati mancanti; rigenerabile con `sorgenti/crea_tdp.js`). Modello 2027 non
+  raggiungibile da qui (junior.robocup.org e docs.google.com fuori rete).
+
 ## Schema del sistema
 - `SCHEMA_DEL_SISTEMA.md` (18/12, chiesto dal prof): 7 diagrammi Mermaid (GitHub li disegna) aggiornati alla V72.2, partendo
   dal TDP 2026 della squadra di Vienna: pezzi e collegamenti, programma sul Raspberry, gara fase per fase, 4 YOLO, addestramento

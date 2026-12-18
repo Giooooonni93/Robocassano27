@@ -1,0 +1,16 @@
+flowchart TB
+    BIOS["bios.py<br/>boot menu: version, switches, part check"] --> MAIN
+    subgraph PROG["RwdFoto.py - main program"]
+        MAIN["main loop<br/>every phase wrapped: an error never ends the run"]
+        MAIN --> LF["LINE FOLLOWING<br/>PID, intersections, gaps,<br/>obstacle, ramps, seesaw"]
+        LF -- "silver confirmed" --> ENT["ZONE ENTRY<br/>centre on door, enter"]
+        ENT --> ZONE["VICTIMS<br/>find, confirm, grab, deliver"]
+        ZONE --> EXIT["EXIT<br/>camera first, then walls"]
+        EXIT --> LF
+        LF -- "red line" --> END["STOP on the red line"]
+    end
+    CONF["ViennaDataConf.py<br/>all parameters + on/off switches"] --> MAIN
+    ROB["ViennaClsRobot.py<br/>motors, lasers, gyro<br/>(Arduino reader thread)"] <--> MAIN
+    CAM["ViennaClsWebCam.py<br/>2 cameras, 4 YOLO models (NCNN),<br/>colour checks (OpenCV)"] <--> MAIN
+    MAIN --> MON["ViennaMonitor.py<br/>black box: 10 samples/s + events + photos"]
+    MON --> CAB["ViennaCabina.py<br/>cockpit in the terminal"]
