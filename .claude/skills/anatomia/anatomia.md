@@ -53,7 +53,7 @@ Il modello del cruscotto (`ClaudeRob_V*/cruscotto/robot.stl`, 19092 triangoli, i
 **Esploso 3D**: `python3 .claude/skills/anatomia/costruisci_esploso.py` → `Meccanica_STL/esploso_robot.html`.
 
 **Componenti in 3D semplificato** (`Meccanica_STL/componenti/`, fatti da `componenti.py` con le misure dei datasheet): i 4
-servo FS5106R, il servo DM996, la LiPo, i 3 buck, l'Arduino Nano, le 2 PCA9685; nell'esploso sono montati
+servo DS04-NFC, il servo DM996, la LiPo, i 3 buck, l'Arduino Nano, le 2 PCA9685; nell'esploso sono montati
 al loro livello (vedi "I tre livelli"); in più il Raspberry Pi 5 e la scheda a 2 relè. **Ancora senza modello 3D**: il servo della
 pinza, le camere, laser, giroscopio e le strisce LED. Il braccio c'è: `Braccio.stl` (vedi la scheda 6), con le due ganasce della
 pinza (`PinzaParteSxSfera.stl`, `PinzaParteDxSfera.stl`, 10/11) agganciate sotto; c'è anche il supporto degli interruttori
@@ -176,8 +176,10 @@ Foto in `immagini/foto_robot/`: `sotto.jpg`, `fianco.jpg`, `fianco_elettronica.j
 
 ## 5. Le gambe: 4 servo a rotazione continua  [codice]
 
-- **Un servo per ogni ruota**, 4 in tutto: **Feetech FS5106R** a rotazione continua [dal prof]. Dal datasheet (valori
-  indicativi): circa 41 x 20 x 38 mm, 4,8-6 V, coppia circa 5-6 kg·cm, circa 100 giri al minuto senza carico. Non si dice
+- **Un servo per ogni ruota**, 4 in tutto: servo **digitali DS04-NFC** a rotazione continua (360°) [dal prof e dal TDP
+  2026; il 10/11 qui c'era per sbaglio "Feetech FS5106R"]. Valori indicativi del venditore, da controllare: circa 40,8 x 20 x
+  39,5 mm, 4,8-6 V, coppia circa 5,5 kg·cm. Digitali: niente trimmer da regolare per il "fermo" (nel TDP: con i servo vecchi
+  a trimmer il robot a volte si muoveva quando doveva stare fermo). Non si dice
   "vai a 30°" ma "gira a questa velocità": per questo il codice ragiona in velocità (`Sterzo`) e non in angoli.
 
 - Scheda **PCA9685 all'indirizzo I2C 0x41**: canali **15** (avanti sinistra), **4** (dietro sinistra), **0** (avanti destra),

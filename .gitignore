@@ -15,3 +15,9 @@ Laboratorio Shuri/Prove/
 Laboratorio Shuri/Confronti/
 Laboratorio Shuri/*_prima_del_*
 anteprima_bios/
+
+# YOLO: le foto della pista nuova si rigenerano dalle scatole nere (prepara_foto_pista.py); i dataset e gli addestramenti sono grandi
+YOLO/dati/pista_nuova/images/
+YOLO/dati/pista_nuova/labels/
+YOLO/dataset/
+YOLO/addestramenti/

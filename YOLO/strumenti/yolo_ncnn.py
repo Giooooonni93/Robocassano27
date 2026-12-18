@@ -20,6 +20,9 @@ import yaml
 class Modello:
     def __init__(self, cartella):
         self.net = ncnn.Net()
+        # un thread solo: con più thread, se il computer è occupato (per esempio da un addestramento) ncnn rallenta
+        # moltissimo; per una foto 224 x 224 un thread basta
+        self.net.opt.num_threads = int(os.environ.get("NCNN_THREADS", "1"))
         self.net.load_param(os.path.join(cartella, "model.ncnn.param"))
         self.net.load_model(os.path.join(cartella, "model.ncnn.bin"))
         with open(os.path.join(cartella, "metadata.yaml"), encoding="utf-8") as f:

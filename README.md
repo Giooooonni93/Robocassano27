@@ -50,7 +50,7 @@ palline 3 su 3, ostacolo e altalena superati, uscita subito dopo l'ultima pallin
 | **Cervello** | Raspberry Pi 5 |
 | **Occhi** | 2 camere (linea + arena) con reti neurali **YOLO** |
 | **Sensi** | Arduino Nano con 3 laser **VL53L1X**, giroscopio **BNO055**, switch |
-| **Gambe** | 4 servo Feetech FS5106R a rotazione continua, uno per ruota |
+| **Gambe** | 4 servo digitali DS04-NFC a rotazione continua (360°), uno per ruota |
 | **Mani** | braccio con servo DM996 e pinza per le vittime (palline argento e nera) |
 | **Misure** | 15,6 cm di larghezza, ~20 cm di lunghezza |
 | **Memoria** | una **scatola nera** che registra tutto, 10 volte al secondo |
@@ -142,6 +142,7 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 
 | Cartella | Cosa c'è |
 |---|---|
+| [`SCHEMA_DEL_SISTEMA.md`](SCHEMA_DEL_SISTEMA.md) | **il sistema tutto insieme, in 7 diagrammi**: pezzi e collegamenti, programma sul Raspberry, la gara fase per fase, i 4 YOLO, come si addestra YOLO, il giro della squadra |
 | [`ClaudeRob_V72.2/`](ClaudeRob_V72.2/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
 | [`ClaudeRob_V72/`](ClaudeRob_V72/) · [`docs/Prove_V72/`](docs/Prove_V72/README.md) | la V72 di Gioele (FIX 180-183) e il suo rapporto delle 200 gare nel simulatore V33 |
 | [`ISTRUZIONI_PROVE.md`](ISTRUZIONI_PROVE.md) | **come si fa una prova del robot**, in una pagina: BIOS, controllo dei pezzi, versione, LoP, scatole nere |
@@ -150,11 +151,12 @@ e uscita sullo stesso muro, esce prima della V63 e non si blocca più quando arr
 | `ClaudeRob_V39/` … [`ClaudeRob_V72.1/`](ClaudeRob_V72.1/) | le versioni precedenti, tenute per i confronti nel simulatore (la storia di tutte è nel [`CHANGELOG`](ClaudeRob_V72.2/CHANGELOG.md)) |
 | [`ClaudeRob_Simulatore_V32/`](ClaudeRob_Simulatore_V32/) | il simulatore (Python 3 + `numpy` + `opencv-python`), con la pista della scuola **a piastrelle**: ponte sopra il tunnel, rampe di 21°, altalena, luci e ombre, cono vero del laser ([mappa](ClaudeRob_Simulatore_V32/mappa_scuola.png)) |
 | [`ClaudeRob_Simulatore_V31/`](ClaudeRob_Simulatore_V31/) | il simulatore precedente, tenuto per i confronti |
+| [`YOLO/`](YOLO/LEGGIMI.md) · [`Modelli_YOLO/`](Modelli_YOLO/LEGGIMI.md) | il laboratorio per migliorare YOLO (foto dalle scatole nere, etichette, addestramento, prova contro Cross3) e i 4 modelli di gara |
 | [`Strumenti_prove_Claude/`](Strumenti_prove_Claude/) | prove automatiche di porte e altalena nel simulatore |
 | [`Laboratorio Shuri/`](Laboratorio%20Shuri/) | gli strumenti di Shuri: batteria di prove, analisi delle scatole nere, ultimo rapporto |
 | [`ScatoleNere/`](ScatoleNere/) | le scatole nere delle gare vere e la foto dell'arena dall'alto |
 | [`Meccanica_STL/`](Meccanica_STL/) | i pezzi stampati in 3D del robot (millimetri), compreso il braccio, e **`esploso_robot.html`**: il robot in 3D che si smonta (doppio clic) |
-| [`Meccanica_STL/componenti/`](Meccanica_STL/componenti/) | i componenti in 3D semplificato: servo FS5106R e DM996, LiPo, buck, Arduino Nano, PCA9685, Raspberry Pi 5, relè |
+| [`Meccanica_STL/componenti/`](Meccanica_STL/componenti/) | i componenti in 3D semplificato: servo DS04-NFC e DM996, LiPo, buck, Arduino Nano, PCA9685, Raspberry Pi 5, relè |
 | [`immagini/`](immagini/) | il banner, il robot in 3D e le [foto del robot vero](immagini/foto_robot/) |
 | [`.claude/skills/anatomia/`](.claude/skills/anatomia/) | la skill **anatomia**: chiedete a Claude *"smontami il sistema dei laser"* e vi spiega ogni pezzo, nel robot e nel codice |
 | [`COME_LAVORARE.md`](COME_LAVORARE.md) | **per chi entra nella squadra**: GitHub, regole delle versioni, prove nel simulatore |

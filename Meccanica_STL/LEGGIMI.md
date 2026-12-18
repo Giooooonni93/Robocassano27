@@ -28,7 +28,7 @@ coordinate di `Braccio.stl`) e si muovono con lui. Posizione indicativa; manca i
 ## Componenti (modelli semplificati)
 
 In `componenti/` ci sono i modelli 3D **semplificati** (scatole e cilindri con le misure dei datasheet, valori indicativi) di
-servo FS5106R, servo DM996, Arduino Nano, PCA9685 a 16 canali, buck DC-DC (tipo LM2596), LiPo Zeee 3S 2200 mAh, Raspberry Pi 5
+servo DS04-NFC, servo DM996, Arduino Nano, PCA9685 a 16 canali, buck DC-DC (tipo LM2596), LiPo Zeee 3S 2200 mAh, Raspberry Pi 5
 e scheda a 2 relè. Li costruisce
 `python3 .claude/skills/anatomia/componenti.py`: sono nostri, nessun problema di licenza. Servono per gli ingombri e
 l'esploso, non per stampare. Nell'esploso sono montati ai tre livelli (dal prof): livello 1 batteria e buck, livello 2 le due

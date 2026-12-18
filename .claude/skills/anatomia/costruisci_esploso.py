@@ -71,7 +71,7 @@ PEZZI = [
     # 10/11): livello 1 = piastra dei servo (piano a Y -41): batteria e buck; livello 2 = base della logica (Y +4): le due
     # PCA9685 e l'Arduino; livello 3 = copertura alta (Y +41): Raspberry e relè. Il livello è giusto; il punto preciso
     # dentro il livello è INDICATIVO. "via" = quella del loro livello, così si smontano insieme. I servo stanno sotto.
-    {"file": "componenti/Servo_FS5106R.stl", "nome": "Servo delle ruote Feetech FS5106R (x4)", "colore": "#2b2b2b", "componente": True,
+    {"file": "componenti/Servo_DS04NFC.stl", "nome": "Servo delle ruote DS04-NFC digitali (x4)", "colore": "#2b2b2b", "componente": True,
      "via": [0, -70, 0], "copie": [[-15, -90, -275], [-15, -90, -170], [110, -90, -275], [110, -90, -170]],
      "dove": "Sotto il robot, uno per ruota, nelle culle sotto la piastra dei servo (foto 'sotto'). Posizione indicativa.",
      "porta": "Servo a rotazione continua: si comanda la velocità, non l'angolo. Datasheet: 40,8 x 20,1 x 38 mm, 4,8-6 V.",

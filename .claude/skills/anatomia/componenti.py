@@ -56,8 +56,8 @@ def scheda(L, W, pezzi):
 
 # nome file -> (descrizione, triangoli)
 MODELLI = {
-    # Feetech FS5106R (datasheet): 40,8 x 20,1 x 38,0 mm, alette 54 mm a circa 28 mm da sotto
-    "Servo_FS5106R.stl": servo(40.8, 20.1, 38.0, 54.0, 27.5, 10.0),
+    # DS04-NFC (servo digitale a 360°, formato standard; misure del venditore): 40,8 x 20 x 39,5 mm, alette 54 mm a circa 28 mm
+    "Servo_DS04NFC.stl": servo(40.8, 20.0, 39.5, 54.0, 28.0, 10.0),
     # DM996 (formato MG996R): 40,7 x 19,7 x 42,9 mm, alette 54 mm a circa 30 mm
     "Servo_DM996.stl": servo(40.7, 19.7, 42.9, 54.0, 30.0, 10.0),
     # Arduino Nano: 45 x 18 mm, porta USB su un lato corto, chip al centro

@@ -98,7 +98,7 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   10 campi `d1,d2,d3,hd,rl,pt,sw1,sw2,t0,t1`. **Quando il prof spegne lo switch l'Arduino smette di mandare dati**: non è
   un guasto (verificato su 4 scatole nere il 5/11).
 - Servo a rotazione continua: sotto circa 40 di sterzo (a velocità 47) non girano. VelCrs 47, VelArena 68.
-- Hardware (dal prof, 10/11): 4 servo **Feetech FS5106R** a rotazione continua (uno per ruota) sulla PCA9685 0x41; braccio
+- Hardware (dal prof, 10/11): 4 servo **digitali DS04-NFC** a rotazione continua (uno per ruota; il 10/11 scritto per sbaglio Feetech FS5106R, corretto dal prof il 18/12) sulla PCA9685 0x41; braccio
   con servo **DM996 all metal** e pinza sulla seconda PCA9685 (0x40); **3 buck DC-DC** (tensioni da confermare); batteria
   **LiPo Zeee 3S 2200 mAh 50C (24,4 Wh)**. Camera **linea** = quella che punta in basso, camera **arena** = quella inclinata.
   Tre livelli: 1 (piastra dei servo) batteria e buck; 2 (base della logica) le due PCA9685 e l'Arduino; 3 (copertura)
@@ -526,6 +526,12 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   foto dalla cartella "RETEIA Robot" del prof: Dx/Sx/Fr prima dell'incrocio, FDx/FSx/FFr dopo) vede il verde 98-100%; sulle foto vere delle
   scatole nere 23/11-18/12 solo il 42% (pista nuova dal 24/11, lente Wide dal 03/12; le miniature non c'entrano). Piano in `YOLO/LEGGIMI.md`:
   foto dalle scatole nere, etichette semi-automatiche controllate dai ragazzi, YOLO11n nel cloud, prova prima/dopo, poi versione nuova.
+  **18/12 pomeriggio**: il 42% era sbagliato (contava anche i verdi dopo l'incrocio). Sulle foto etichettate una per una (10 gare di
+  dicembre, 2.013 foto) Cross3 fa 96% e 33 verdi su 38. Modello nuovo addestrato qui (`prepara_foto_pista.py`, `crea_dataset.py`,
+  `addestra.py` senza specchio, `confronta_modelli.py`; revisioni a mano in `YOLO/dati/pista_nuova/revisioni.json`): 82%, 29/38, 0 verdi
+  inventati → **non va sul robot**. Per fare meglio: le foto 224 x 224 di `SALVA_FOTO` (`/home/pi/OneDrive/Incroci/`, chieste al prof)
+  e/o il `best.pt` di Cross3. Il dataset "RETEIA Robot" (`incroci_vecchi`) è del modello vecchio `bestLine2.pt` (classi Dx/FDx/FFr/Fr/FSx/Sx),
+  scartato perché non andava bene (D'Agostino, 18/12): non è quello di Cross3 (`crociinroaugm7`). Trovato: `VerdiGeometria` dà `ValueError` se `conta.max() == soglia` (72): correggere con `>=` (versione nuova).
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
   da progettare insieme dopo le misure (3 run: luci normali, spente, torcia/sole) e le risposte su come sono collegati i LED.
@@ -577,6 +583,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 9. Dal simulatore V32: nel tunnel, se il robot entra storto, il cono del laser davanti vede la parete e la V41 la prende per un
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
+
+## Schema del sistema
+- `SCHEMA_DEL_SISTEMA.md` (18/12, chiesto dal prof): 7 diagrammi Mermaid (GitHub li disegna) aggiornati alla V72.2, partendo
+  dal TDP 2026 della squadra di Vienna: pezzi e collegamenti, programma sul Raspberry, gara fase per fase, 4 YOLO, addestramento
+  di YOLO (prima/adesso), giro della squadra, tutto insieme. Provati con mermaid-cli. Quando cambia un sistema, aggiornarlo.
 
 ## Skill anatomia
 - `.claude/skills/anatomia/`: "smontare" il robot sistema per sistema (`anatomia.md`: mappa, hardware, collegamenti, funzioni,
