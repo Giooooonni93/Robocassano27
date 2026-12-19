@@ -540,7 +540,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   dicembre, 2.013 foto) Cross3 fa 96% e 33 verdi su 38. Modello nuovo addestrato qui (`prepara_foto_pista.py`, `crea_dataset.py`,
   `addestra.py` senza specchio, `confronta_modelli.py`; revisioni a mano in `YOLO/dati/pista_nuova/revisioni.json`): 82%, 29/38, 0 verdi
   inventati → **non va sul robot**. Per fare meglio: le foto 224 x 224 di `SALVA_FOTO` (`/home/pi/OneDrive/Incroci/`, chieste al prof)
-  e/o il `best.pt` di Cross3. Il dataset "RETEIA Robot" (`incroci_vecchi`) è del modello vecchio `bestLine2.pt` (classi Dx/FDx/FFr/Fr/FSx/Sx),
+  e/o il `best.pt` di Cross3. Il dataset "RETEIA Robot" (`incroci_vecchi`) è dei modelli vecchi del 2025 (classi Dx/FDx/FFr/Fr/FSx/Sx: best2-7, bestAltro*,
+  bestClas*; il commento accanto a `bestLine2.pt` in `VerificaVerde` è sbagliato: il `bestLine2.pt` vero, del 28/01/2026, ha le 8 classi di Cross3),
   scartato perché non andava bene (D'Agostino, 18/12): non è quello di Cross3 (`crociinroaugm7`). Trovato: `VerdiGeometria` dà `ValueError` se `conta.max() == soglia` (72): correggere con `>=` (versione nuova).
 - **V60 sul robot**: impronta `bdac1c5d365d28c1`. Sul muso: "SOLO RUOTE DAVANTI indietro al massimo" e "Di nuovo su quattro ruote con le
   ruote davanti"; nella cabina la riga "prove:". Se peggio: `IMPENNATA_ANTERIORI = False`. Luce (prof, 24/11: 2 LED potenti sul muso):
@@ -601,7 +602,9 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   LoP vere = "LoP n: si riparte dopo >= 2 s" (663 STOP finti 11-14/12, sketch V5); prima del 12/11 le LoP non si contano.
 - Trovato: **laser davanti a 0 nel 16-53% del tempo dal 10/12** (sinistro 18-78%), prima 0%: lo sketch V4-V6 (`leggiLaser`) manda 0 se
   `range_status != RangeValid`; prima dello 0 il laser leggeva 25-100 cm → proposta sketch V7 (ultima misura buona per 0,3 s).
-  **Rotazione sul posto più lenta a destra** in tutte le gare: vel 47 34/42 gradi/s (destra/sinistra), vel 68 44/58 (servo o neutro).
+  **Rotazione sul posto più lenta a destra** in tutte le gare: vel 47 34/42 gradi/s (destra/sinistra), vel 68 44/58. Causa probabile (19/12):
+  in `Sterzo` i coefficienti 1,17/0,83 (fatti per andare dritto) valgono anche sul posto → verso destra le ruote di destra hanno 41 tick
+  dal neutro, verso sinistra 54-70 → prossima versione: stessi tick sul posto (interruttore), insieme agli zeri dei laser.
   Zona morta: vel 68 sterzo 45 = 0 gradi/s, 50 = 11. Avanti: vel 47 ≈ 10 cm/s, 68 ≈ 13. Tempo: palline 28%, seguilinea 28%, **uscita 17%**
   (mediana 84 s; nov 65, dic 146), ingresso 9%. LoP vere dal 12/11 (233): incroci e verdi 33% (57 circa 5 s dopo una svolta al verde),
   linea persa/interruzioni 22%, ingresso 18%, ostacolo 9%. Incrocio senza verde 14,8 ogni 10 min dal 14/12 (→ FIX 188). Con la lente Wide
