@@ -608,7 +608,8 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   Zona morta: vel 68 sterzo 45 = 0 gradi/s, 50 = 11. Avanti: vel 47 ≈ 10 cm/s, 68 ≈ 13. Tempo: palline 28%, seguilinea 28%, **uscita 17%**
   (mediana 84 s; nov 65, dic 146), ingresso 9%. LoP vere dal 12/11 (233): incroci e verdi 33% (57 circa 5 s dopo una svolta al verde),
   linea persa/interruzioni 22%, ingresso 18%, ostacolo 9%. Incrocio senza verde 14,8 ogni 10 min dal 14/12 (→ FIX 188). Con la lente Wide
-  Dx/Sx nell'1,2% delle miniature (prima 3,5-3,7%): da controllare. 3 false linee rosse (16/11, 14/12, 15/12) → rossa solo dopo l'uscita.
+  Dx/Sx nell'1,2% delle miniature (prima 3,5-3,7%): controllato sulle foto 224 di SALVA_FOTO, nessun verde perso (meno incroci; il
+  verde in basso è il bordo del robot). Foto SALVA_FOTO dal Mac (incomplete, fino al 15/12): `YOLO/risultati/foto_di_salva_foto.md`. 3 false linee rosse (16/11, 14/12, 15/12) → rossa solo dopo l'uscita.
   `batt_v` sempre vuoto (batteria non misurata). 69% dei campioni con lo switch spento. Miniature 176 x 104 (linea 46k, arena 25k).
 
 ## Confronto con i campioni (18/12)
