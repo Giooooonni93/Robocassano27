@@ -58,9 +58,22 @@ peggiora verso la fine della gara. Sono i servo DS04-NFC che non sono uguali tra
 Le rotazioni col giroscopio (anello chiuso) arrivano lo stesso, ma più lente a destra. Le manovre a tempo e i limiti
 di tempo, invece, vanno storti.
 
+**La causa più probabile è nel codice, non nei servo** (trovata il 19/12 guardando i programmi del Raspberry).
+In `Sterzo` (`ViennaClsRobot.py`) i coefficienti 1,17 / 0,83 servono ad andare dritto: le ruote di destra sono
+montate a specchio e gli impulsi "indietro" vanno più lontano dal neutro (fino a 200) di quelli "avanti" (fino a 410).
+Gli stessi coefficienti però si usano anche nella rotazione sul posto. Calcolo con la tabella dei servo
+(`motor_range`, a velocità 47):
+
+| Rotazione | Ruote di sinistra | Ruote di destra |
+|---|---|---|
+| verso destra | 54 tick dal neutro | **41 tick** (impulso "avanti" e in più x 0,83) |
+| verso sinistra | 70 tick | 54 tick |
+
+Verso destra le ruote di destra spingono meno: il verso è quello misurato.
+
 **Proposta:**
-- Gabriel e Antonio misurano le 4 ruote una per una (prova dei pezzi nel BIOS) e regolano il neutro.
-- Se non basta: un fattore per lato in `ViennaDataConf.py`, con interruttore.
+- Nella prossima versione, sul posto, lo stesso numero di tick su tutte e 4 le ruote (circa 54 tick sia a destra sia a sinistra), con un interruttore. La scatola nera dopo dirà se le due rotazioni sono diventate uguali: lo script misura da solo i gradi al secondo nei due versi.
+- Se resta una differenza: Gabriel e Antonio provano le 4 ruote una per una (prova dei pezzi nel BIOS).
 - Il simulatore oggi gira uguale nei due versi (35 gradi/s): da correggere.
 
 Altre misure vere, utili per il simulatore (`taratura.json`):
