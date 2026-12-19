@@ -239,6 +239,7 @@ vuole imparare a costruire un robot a camera. Il robot e le idee sono della squa
 | [`CLAUDE.md`](CLAUDE.md) | regole del progetto, storia delle versioni e cose da fare (lo legge Claude Code) |
 | [`Raspberry/`](Raspberry/) | l'avvio del robot: il **BIOS** (`bios.py`, schermata blu all'accensione: versione e interruttori) e gli script che fanno partire l'ultima versione copiata sul Raspberry |
 | `Aggiorna da GitHub.command` | doppio clic sul Mac: aggiorna la cartella `02_Robotica` con l'ultima versione |
+| `Pulizia 02_Robotica.command` | doppio clic sul Mac: mette nel Cestino le scatole nere simulate e le batterie vecchie di Shuri (tiene le ultime 2); prima mostra l'elenco e chiede SI |
 
 ## 🚀 Provare il robot nel simulatore
 
