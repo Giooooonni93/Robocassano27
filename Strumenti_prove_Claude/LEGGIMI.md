@@ -4,6 +4,9 @@ Script usati per provare le porte e l'altalena nel simulatore (dal 10/11 il Simu
 da soli il simulatore in `../ClaudeRob_Simulatore_V32` (oppure nella variabile d'ambiente `SIMULATORE`). Si lanciano da questa
 cartella. Le copie di prova delle versioni finiscono in `copie_di_prova/` (si possono cancellare); i replay nel simulatore.
 
+**Dal 18/12** le versioni vecchie (V39-V71) sono in `archivio/`: negli esempi qui sotto `../ClaudeRob_V39` diventa
+`../archivio/ClaudeRob_V39`. Le ultime (V72, V72.1, V72.2) restano accanto a questa cartella.
+
 | Script | Cosa prova | Risultato V39 |
 |---|---|---|
 | `gira.py` | una gara intera con riassunto | scuola semi 1-6 arrivo; rcj2026 1468, lunga 1893, contorto 1989 |

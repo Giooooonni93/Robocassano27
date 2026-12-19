@@ -24,7 +24,12 @@ else:
 out = QUI / "Confronti" / f"{A}_vs_{B}"; out.mkdir(parents=True, exist_ok=True)
 
 # --- codice ---
-da, a = ROB / A, ROB / B
+def cartella(v):
+    # (18/12) le versioni vecchie sono in archivio/: si cercano anche lì
+    v = Path(v).name
+    return ROB / v if (ROB / v).exists() or not (ROB / "archivio" / v).exists() else ROB / "archivio" / v
+A, B = Path(A).name, Path(B).name
+da, a = cartella(A), cartella(B)
 fa = {f.name for f in da.glob("*.py")}; fb = {f.name for f in b.glob("*.py")} if (b := a) else set()
 diff_tot, righe_piu, righe_meno, cambiati = [], 0, 0, []
 for nome in sorted(fa | fb):

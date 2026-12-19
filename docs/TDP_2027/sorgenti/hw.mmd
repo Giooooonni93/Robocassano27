@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph POWER["Power"]
+        direction LR
+        BAT["LiPo 3S 2200 mAh"] --> SW["main switch"] --> BK["3 x XL4015 step-down<br/>Pi + Arduino | wheels | arm"]
+    end
+    subgraph SENS["Sensors"]
+        direction LR
+        CL["LINE camera<br/>Pi Camera 3 Wide"]
+        CA["ZONE camera<br/>Pi Camera 3 Wide"]
+        NANO["Arduino Nano ESP32<br/>3 x VL53L1X, BNO055,<br/>start switch"]
+        FC["limit switch<br/>in the gripper"]
+    end
+    RPI["Raspberry Pi 5 (8 GB)<br/>strategy + 4 YOLO models"]
+    subgraph ACT["Actuators"]
+        direction LR
+        PCAM["PCA9685 0x41"] --> R["4 x DS04-NFC<br/>wheel servos"]
+        PCAB["PCA9685 0x40"] --> ARM["DM996 arm +<br/>gripper servo"]
+        REL["relay"] --> LED["line LEDs"]
+    end
+    POWER --> RPI
+    CL -- "CSI" --> RPI
+    CA -- "CSI" --> RPI
+    NANO -- "USB serial 230400" --> RPI
+    FC -- "GPIO" --> RPI
+    RPI -- "I2C" --> PCAM
+    RPI -- "I2C" --> PCAB
+    RPI -- "GPIO" --> REL

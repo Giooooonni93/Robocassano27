@@ -1,0 +1,203 @@
+{
+ "rotazione": {
+  "vel -68, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": -3.23,
+   "p90": 7.32,
+   "tratti": 40
+  },
+  "vel -47, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": -2.38,
+   "p90": 0.97,
+   "tratti": 171
+  },
+  "vel 22, sterzo +0": {
+   "gradi_al_s": 0.19,
+   "p10": -1.39,
+   "p90": 2.59,
+   "tratti": 14
+  },
+  "vel 30, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": -3.23,
+   "p90": 3.13,
+   "tratti": 56
+  },
+  "vel 34, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": 0.0,
+   "p90": 0.0,
+   "tratti": 20
+  },
+  "vel 47, sterzo -100": {
+   "gradi_al_s": -41.99,
+   "p10": -48.78,
+   "p90": -28.57,
+   "tratti": 862
+  },
+  "vel 47, sterzo -80": {
+   "gradi_al_s": -54.73,
+   "p10": -57.5,
+   "p90": -51.35,
+   "tratti": 15
+  },
+  "vel 47, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": -2.38,
+   "p90": 11.11,
+   "tratti": 681
+  },
+  "vel 47, sterzo +70": {
+   "gradi_al_s": 39.81,
+   "p10": 27.16,
+   "p90": 44.53,
+   "tratti": 30
+  },
+  "vel 47, sterzo +80": {
+   "gradi_al_s": 46.54,
+   "p10": 41.28,
+   "p90": 49.71,
+   "tratti": 16
+  },
+  "vel 47, sterzo +100": {
+   "gradi_al_s": 33.75,
+   "p10": 19.67,
+   "p90": 37.84,
+   "tratti": 927
+  },
+  "vel 57, sterzo +0": {
+   "gradi_al_s": 0.0,
+   "p10": 0.0,
+   "p90": 2.38,
+   "tratti": 23
+  },
+  "vel 68, sterzo -100": {
+   "gradi_al_s": -57.74,
+   "p10": -62.84,
+   "p90": -38.71,
+   "tratti": 369
+  },
+  "vel 68, sterzo -60": {
+   "gradi_al_s": -14.55,
+   "p10": -19.35,
+   "p90": -11.74,
+   "tratti": 33
+  },
+  "vel 68, sterzo -50": {
+   "gradi_al_s": -10.9,
+   "p10": -15.38,
+   "p90": -9.52,
+   "tratti": 50
+  },
+  "vel 68, sterzo -45": {
+   "gradi_al_s": 0.94,
+   "p10": -6.06,
+   "p90": 12.2,
+   "tratti": 8
+  },
+  "vel 68, sterzo -6": {
+   "gradi_al_s": 0.0,
+   "p10": 0.0,
+   "p90": 0.0,
+   "tratti": 45
+  },
+  "vel 68, sterzo -3": {
+   "gradi_al_s": 0.0,
+   "p10": 0.0,
+   "p90": 1.45,
+   "tratti": 46
+  },
+  "vel 68, sterzo +0": {
+   "gradi_al_s": 0.87,
+   "p10": -2.13,
+   "p90": 3.58,
+   "tratti": 396
+  },
+  "vel 68, sterzo +3": {
+   "gradi_al_s": 0.0,
+   "p10": 0.0,
+   "p90": 1.92,
+   "tratti": 5
+  },
+  "vel 68, sterzo +45": {
+   "gradi_al_s": -3.33,
+   "p10": -9.37,
+   "p90": 13.27,
+   "tratti": 19
+  },
+  "vel 68, sterzo +50": {
+   "gradi_al_s": 11.3,
+   "p10": 9.94,
+   "p90": 15.56,
+   "tratti": 45
+  },
+  "vel 68, sterzo +60": {
+   "gradi_al_s": 14.91,
+   "p10": 13.03,
+   "p90": 17.81,
+   "tratti": 84
+  },
+  "vel 68, sterzo +80": {
+   "gradi_al_s": 39.09,
+   "p10": 27.33,
+   "p90": 42.18,
+   "tratti": 166
+  },
+  "vel 68, sterzo +100": {
+   "gradi_al_s": 43.93,
+   "p10": 29.03,
+   "p90": 49.26,
+   "tratti": 396
+  }
+ },
+ "avanti": {
+  "vel 30": {
+   "cm_al_s": 7.59,
+   "p10": 5.73,
+   "p90": 8.42,
+   "tratti": 5
+  },
+  "vel 47": {
+   "cm_al_s": 9.76,
+   "p10": 6.25,
+   "p90": 13.16,
+   "tratti": 340
+  },
+  "vel 57": {
+   "cm_al_s": 9.68,
+   "p10": 5.63,
+   "p90": 29.41,
+   "tratti": 7
+  },
+  "vel 68": {
+   "cm_al_s": 12.77,
+   "p10": 9.57,
+   "p90": 16.13,
+   "tratti": 275
+  }
+ },
+ "rumore_laser_da_fermo": {
+  "davanti": {
+   "dev_std_cm": 0.6,
+   "p90": 7.73,
+   "tratti": 706
+  },
+  "destro": {
+   "dev_std_cm": 0.49,
+   "p90": 1.13,
+   "tratti": 1031
+  },
+  "sinistro": {
+   "dev_std_cm": 0.46,
+   "p90": 1.43,
+   "tratti": 905
+  }
+ },
+ "arduino_zitto_switch_acceso": {
+  "volte": 916,
+  "mediana_s": 0.11,
+  "p90_s": 10.17,
+  "massimo_s": 660.9
+ }
+}

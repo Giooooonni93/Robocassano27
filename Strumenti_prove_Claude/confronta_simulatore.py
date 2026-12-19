@@ -57,10 +57,16 @@ def gara(sim, cartella, scen, seme, cartella_tmp):
 
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith("-")]
-    tutte = sorted([c for c in glob.glob(os.path.join(RADICE, "ClaudeRob_V*")) if numero(c) >= (0,)], key=numero)
-    nuova = os.path.join(RADICE, os.path.basename(a[0].rstrip("/"))) if a else tutte[-1]
+    # (18/12) anche le versioni in archivio/ (per confrontare con una vecchia)
+    tutte = glob.glob(os.path.join(RADICE, "ClaudeRob_V*")) + glob.glob(os.path.join(RADICE, "archivio", "ClaudeRob_V*"))
+    tutte = sorted([c for c in tutte if numero(c) >= (0,)], key=numero)
+    def cartella(x):
+        x = os.path.basename(x.rstrip("/"))
+        arch = os.path.join(RADICE, "archivio", x)
+        return arch if not os.path.isdir(os.path.join(RADICE, x)) and os.path.isdir(arch) else os.path.join(RADICE, x)
+    nuova = cartella(a[0]) if a else tutte[-1]
     if len(a) > 1:
-        vecchia = os.path.join(RADICE, os.path.basename(a[1].rstrip("/")))
+        vecchia = cartella(a[1])
     else:
         prima = [c for c in tutte if numero(c) < numero(nuova)]
         vecchia = prima[-1] if prima else None

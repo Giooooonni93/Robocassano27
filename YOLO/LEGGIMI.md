@@ -75,6 +75,7 @@ programma del robot usa solo la classe del riquadro più sicuro, la sua altezza 
 | `crea_dataset.py` | mette insieme pista nuova + incroci vecchi (riquadri calcolati coi colori); le gare in `--prova` non entrano mai nell'addestramento |
 | `addestra.py` | YOLO11n 224 x 224 sul processore (niente CUDA), **senza specchio destra-sinistra** (Dx diventerebbe Sx) e senza mosaico; esporta in NCNN come i modelli del robot |
 | `confronta_modelli.py` | due modelli "come il robot" (riquadro più sicuro sopra 0,7, regola y < 80) sulle foto di prova |
+| `velocita_sul_robot.py` | **sul Raspberry**: millisecondi a foto di ogni modello (niente finestre, camere o motori: va bene via SSH, col programma di gara fermo). Serve a sapere se c'è spazio per un modello più grande (s, 320) o se serve l'AI HAT |
 
 `dati/pista_nuova/proposte.json` ha le proposte, `dati/pista_nuova/revisioni.json` le correzioni fatte a mano (le foto si
 rigenerano con `prepara_foto_pista.py`, non sono su GitHub). Per rifare tutto:

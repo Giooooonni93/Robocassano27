@@ -1,0 +1,34 @@
+{
+ "pista vecchia": {
+  "nessuna": 18085,
+  "Ln": 5440,
+  "Bi": 995,
+  "In": 691,
+  "Dx": 564,
+  "Sx": 418,
+  "Di": 226,
+  "Ro": 176,
+  "Fr": 5
+ },
+ "pista nuova, lente vecchia": {
+  "nessuna": 7153,
+  "Ln": 2162,
+  "Bi": 537,
+  "In": 322,
+  "Sx": 211,
+  "Di": 196,
+  "Dx": 171,
+  "Ro": 76,
+  "Fr": 32
+ },
+ "pista nuova, lente Wide": {
+  "nessuna": 5683,
+  "Ln": 2173,
+  "Bi": 552,
+  "In": 220,
+  "Di": 148,
+  "Sx": 59,
+  "Dx": 44,
+  "Ro": 25
+ }
+}

@@ -46,9 +46,15 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   una pull request) → un'issue per pezzo (es. Battista l'altalena, Gioele l'uscita) → ognuno la sua versione, analisi della
   scatola nera, simulatore, pull request con prima/dopo → il prof controlla e unisce → chi arriva secondo si aggiorna → la
   versione nuova va sul robot. Dettagli per gli studenti in `COME_LAVORARE.md`.
-- Il repository contiene le **ultime versioni** del codice (V39-V64 come riferimento, V65), i simulatori V31 e V32, gli strumenti
+- Il repository contiene nella radice le **ultime versioni** del codice (V72, V72.1, V72.2) e il simulatore V32; **dal 18/12**
+  le versioni V39-V71 e il simulatore V31 sono in **`archivio/`** (spostate senza cambiamenti, `archivio/LEGGIMI.md`). Poi gli strumenti
   di prova, il Laboratorio Shuri (solo gli strumenti), i pezzi stampati (`Meccanica_STL/`) e alcune scatole nere recenti, con gli **stessi nomi di cartella** del Mac (così i percorsi relativi funzionano uguale). Le versioni
   vecchie (V25-V38) restano sul Mac; la loro storia è nel `CHANGELOG.md`.
+- **Archivio** (18/12, chiesto dal prof): quando una versione non serve più nella radice si sposta in `archivio/` con `git mv`, senza
+  toccarla. `controlla_versione.py` lo permette (stessa impronta git della cartella) e conta lo stesso i suoi FIX; `confronta_simulatore.py`
+  e gli strumenti di Shuri la trovano anche lì; i `prova_*.py` vogliono il percorso (`../archivio/ClaudeRob_V45`). Sul Mac
+  `Aggiorna da GitHub.command` sposta le stesse cartelle in `02_Robotica/archivio/` (mai cancellare). `SIMULA.*` del simulatore V32 usano
+  l'ultima `ClaudeRob_V*` della radice.
 - **Come nelle aziende (dal 12/11, dopo V46 e V47 partite tutte e due dalla V45 e unite senza aggiornarsi)**: sezione 3bis di
   `COME_LAVORARE.md`. **Controllo automatico** a ogni pull request (`.github/workflows/controllo.yml`):
   `Strumenti_prove_Claude/controlla_versione.py` (compila con Python 3.11, VERSIONE = cartella, **contiene tutti i FIX delle
@@ -583,6 +589,34 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 9. Dal simulatore V32: nel tunnel, se il robot entra storto, il cono del laser davanti vede la parete e la V41 la prende per un
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
+
+## Tutte le scatole nere insieme (19/12)
+- Il prof ha mandato lo zip di `~/OneDrive/ScatolaNera` (161 file): in `ScatoleNere/` ora **173** scatole nere (117 nuove + 15 che su
+  GitHub erano tagliate: quelle dello zip le contengono dall'inizio). `Strumenti_prove_Claude/analizza_tutte_le_scatole.py` (21 s) →
+  `docs/Analisi_scatole_nere/` (`RAPPORTO.md`, `gare.csv`, `lop.csv`, `tempi_fasi.csv`, `momenti.csv`, `taratura.json`, `foto.json`, grafici).
+  LoP vere = "LoP n: si riparte dopo >= 2 s" (663 STOP finti 11-14/12, sketch V5); prima del 12/11 le LoP non si contano.
+- Trovato: **laser davanti a 0 nel 16-53% del tempo dal 10/12** (sinistro 18-78%), prima 0%: lo sketch V4-V6 (`leggiLaser`) manda 0 se
+  `range_status != RangeValid`; prima dello 0 il laser leggeva 25-100 cm → proposta sketch V7 (ultima misura buona per 0,3 s).
+  **Rotazione sul posto più lenta a destra** in tutte le gare: vel 47 34/42 gradi/s (destra/sinistra), vel 68 44/58 (servo o neutro).
+  Zona morta: vel 68 sterzo 45 = 0 gradi/s, 50 = 11. Avanti: vel 47 ≈ 10 cm/s, 68 ≈ 13. Tempo: palline 28%, seguilinea 28%, **uscita 17%**
+  (mediana 84 s; nov 65, dic 146), ingresso 9%. LoP vere dal 12/11 (233): incroci e verdi 33% (57 circa 5 s dopo una svolta al verde),
+  linea persa/interruzioni 22%, ingresso 18%, ostacolo 9%. Incrocio senza verde 14,8 ogni 10 min dal 14/12 (→ FIX 188). Con la lente Wide
+  Dx/Sx nell'1,2% delle miniature (prima 3,5-3,7%): da controllare. 3 false linee rosse (16/11, 14/12, 15/12) → rossa solo dopo l'uscita.
+  `batt_v` sempre vuoto (batteria non misurata). 69% dei campioni con lo switch spento. Miniature 176 x 104 (linea 46k, arena 25k).
+
+## Confronto con i campioni (18/12)
+- `docs/Confronto_con_i_campioni.md`: Overengineering² (campioni del mondo 2024, codice e documenti su GitHub). Punteggi
+  Eindhoven 2024: ErodotoTeam 8° su 32 in pista ma 15° finale perché Engineering Journal, Poster e TDP = 0 (pesi 2024: 70% gare,
+  20% documenti, 10% Technical Challenge; con documenti medi ~36,6%, 8°-9°). Loro: linea e verdi solo OpenCV; provato sulle nostre
+  foto (`prova_verdi_quattro_zone.py`): 76/185 verdi contro 170 di Cross3, che sbaglia davvero 3 volte su 263 → resta Cross3.
+  Da fare: documenti presto; `vcgencmd get_throttled` / `pmic_read_adc` (il Pi 5 arriva a 7,5 A, loro buck da 12 A solo per il Pi);
+  magazzino per più palline (arena in 1:40); LED alti senza ombre. Regole 2026/2027 non lette (junior.robocup.org non raggiungibile).
+
+## Documenti di gara (18/12)
+- **Engineering Journal 2027**: documento Claude Docs https://claude.ai/artifact/33yGkeedDK8nxs3b3oHw3u (inglese, diario giorno per
+  giorno 6/10-18/12 dal CHANGELOG, 3 figure). **TDP 2027**: `docs/TDP_2027/` (docx + pdf, 9 pagine, struttura e grafica del modello
+  ufficiale RCJ Rescue 2024 = TDP 2026; in giallo i dati mancanti; rigenerabile con `sorgenti/crea_tdp.js`). Modello 2027 non
+  raggiungibile da qui (junior.robocup.org e docs.google.com fuori rete).
 
 ## Schema del sistema
 - `SCHEMA_DEL_SISTEMA.md` (18/12, chiesto dal prof): 7 diagrammi Mermaid (GitHub li disegna) aggiornati alla V72.2, partendo

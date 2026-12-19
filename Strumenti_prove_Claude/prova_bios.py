@@ -17,9 +17,10 @@ shutil.rmtree(CASA, ignore_errors=True)
 os.makedirs(os.path.join(CASA, "OneDrive", "ScatolaNera"))
 for v in ("ClaudeRob_V64", "ClaudeRob_V65", "ClaudeRob_V70", "ClaudeRob_V72", "ClaudeRob_V72.1"):   # (1.7) anche col punto
     os.makedirs(os.path.join(CASA, v))
-    for f in os.listdir(os.path.join(REPO, v)):
+    src = os.path.join(REPO, v) if os.path.isdir(os.path.join(REPO, v)) else os.path.join(REPO, "archivio", v)   # (18/12) archivio/
+    for f in os.listdir(src):
         if f.endswith(".py") or f == "avvia.sh":
-            shutil.copy(os.path.join(REPO, v, f), os.path.join(CASA, v, f))
+            shutil.copy(os.path.join(src, f), os.path.join(CASA, v, f))
     if v != "ClaudeRob_V64":
         for m in ("best_ncnn_model_Cross3", "best_ncnn_model_PalCol3", "best_ncnn_model_TrianFull3", "best_ncnn_model_Exit3"):
             os.makedirs(os.path.join(CASA, v, m))
