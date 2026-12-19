@@ -1,0 +1,214 @@
+{
+ "scatole_nere": 173,
+ "dal": "2026-10-21",
+ "al": "2026-12-18",
+ "ore_switch_acceso": 6.9,
+ "gare_vere_oltre_60s": 69,
+ "gare_arrivate": 28,
+ "lop_vere": 236,
+ "stop_finti": 663,
+ "lop_vere_dal_12_11": 233,
+ "lop_per_fase_dal_12_11": [
+  [
+   "Seguilinea",
+   100
+  ],
+  [
+   "Ingresso dell'arena",
+   37
+  ],
+  [
+   "Incroci e verdi",
+   26
+  ],
+  [
+   "Linea persa",
+   20
+  ],
+  [
+   "Ostacolo",
+   16
+  ],
+  [
+   "Palline",
+   15
+  ],
+  [
+   "Interruzioni",
+   8
+  ],
+  [
+   "Altro",
+   8
+  ],
+  [
+   "Uscita dall'arena",
+   3
+  ]
+ ],
+ "lop_per_argomento_dal_12_11": [
+  [
+   "Incroci e verdi",
+   76
+  ],
+  [
+   "Linea persa / interruzioni",
+   52
+  ],
+  [
+   "Ingresso dell'arena",
+   41
+  ],
+  [
+   "Ostacolo",
+   20
+  ],
+  [
+   "Palline",
+   15
+  ],
+  [
+   "Altalena / sul muso",
+   13
+  ],
+  [
+   "Senza un evento chiaro",
+   9
+  ],
+  [
+   "Arduino / bussola",
+   4
+  ],
+  [
+   "Uscita dall'arena",
+   3
+  ]
+ ],
+ "lop_ultimo_evento_dal_12_11": [
+  [
+   "verde_dx",
+   32
+  ],
+  [
+   "-",
+   31
+  ],
+  [
+   "linea_ritrovata_girando",
+   28
+  ],
+  [
+   "interruzione",
+   27
+  ],
+  [
+   "verde_sx",
+   25
+  ],
+  [
+   "incrocio_senza_verde",
+   17
+  ],
+  [
+   "ingresso_non_avanzo",
+   14
+  ],
+  [
+   "argento_falso",
+   13
+  ],
+  [
+   "sul_muso",
+   10
+  ],
+  [
+   "ostacolo_confermato",
+   7
+  ],
+  [
+   "bussola_salto",
+   6
+  ],
+  [
+   "ostacolo_non_aggirabile",
+   4
+  ],
+  [
+   "arduino_staccato",
+   4
+  ],
+  [
+   "altalena_superata",
+   3
+  ],
+  [
+   "ostacolo_tocco",
+   3
+  ],
+  [
+   "giroscopio_bloccato",
+   2
+  ],
+  [
+   "uscita_non_avanzo",
+   2
+  ],
+  [
+   "luce_scura",
+   2
+  ],
+  [
+   "rampa",
+   1
+  ],
+  [
+   "gira_timeout",
+   1
+  ],
+  [
+   "doppio_verde",
+   1
+  ]
+ ],
+ "eventi_totali": {
+  "verde_dx": 276,
+  "verde_sx": 243,
+  "doppio_verde": 11,
+  "incrocio_senza_verde": 219,
+  "linea_ritrovata_girando": 227,
+  "linea_non_ritrovata": 7,
+  "interruzione": 425,
+  "ostacolo_confermato": 203,
+  "ostacolo_superato": 45,
+  "ostacolo_non_aggirabile": 43,
+  "ostacolo_tocco": 145,
+  "falso_ostacolo": 1360,
+  "rampa": 84,
+  "altalena_superata": 90,
+  "sul_muso": 58,
+  "argento_visto": 206,
+  "argento_falso": 268,
+  "entrato_arena": 108,
+  "ingresso_non_avanzo": 104,
+  "dietrofront_argento": 79,
+  "pallina_presa": 138,
+  "pallina_mancata": 27,
+  "pallina_lasciata": 151,
+  "uscita_non_avanzo": 25,
+  "uscito": 66,
+  "rotazione_bloccata": 86,
+  "gira_timeout": 34,
+  "arrivo": 28,
+  "arduino_zitto": 1113,
+  "arduino_staccato": 169,
+  "arduino_non_risponde": 22,
+  "giroscopio_bloccato": 16,
+  "bussola_salto": 24,
+  "luce_bruciata": 47,
+  "luce_scura": 25,
+  "camera_linea_attenzione": 67,
+  "errore_codice": 12,
+  "switch_disturbo": 123
+ },
+ "miniature_linea": 46364
+}

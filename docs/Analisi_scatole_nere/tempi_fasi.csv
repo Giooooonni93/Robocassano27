@@ -1,0 +1,619 @@
+file;versione;fase;secondi
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Altro;0.9
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Seguilinea;27.8
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Incroci e verdi;8.7
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Linea persa;2.7
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Ostacolo;13.4
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Ingresso dell'arena;2.9
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Palline;223.2
+run_2026-10-21_10-44-29.jsonl;ClaudeRob V18;Uscita dall'arena;175.8
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Altro;2.3
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Seguilinea;58.1
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Incroci e verdi;34.9
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Interruzioni;3.6
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Ingresso dell'arena;5.5
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Palline;211.4
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Uscita dall'arena;292.6
+run_2026-10-23_10-26-28.jsonl;ClaudeRob V24;Linea persa;8.2
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Altro;0.9
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Seguilinea;3.4
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Incroci e verdi;1.9
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Ingresso dell'arena;4.3
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Palline;185.7
+run_2026-10-26_12-43-25.jsonl;ClaudeRob V25;Uscita dall'arena;127.5
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Altro;0.6
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Seguilinea;62.8
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Incroci e verdi;29.4
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Linea persa;1.1
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Ingresso dell'arena;8.0
+run_2026-10-29_09-33-01.jsonl;ClaudeRob V26;Palline;8.0
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Altro;0.3
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Seguilinea;33.4
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Incroci e verdi;61.2
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Ingresso dell'arena;4.5
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Linea persa;28.6
+run_2026-11-03_09-23-08.jsonl;ClaudeRob V27;Ostacolo;35.9
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Altro;0.6
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Seguilinea;75.7
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Incroci e verdi;45.1
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Ingresso dell'arena;8.1
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Interruzioni;2.7
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Ostacolo;49.7
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Linea persa;12.7
+run_2026-11-03_10-50-09_V30.jsonl;ClaudeRob V30;Palline;106.4
+run_2026-11-05_11-47-50_V30.jsonl;ClaudeRob V30;Altro;0.3
+run_2026-11-05_11-47-50_V30.jsonl;ClaudeRob V30;Seguilinea;33.1
+run_2026-11-05_11-47-50_V30.jsonl;ClaudeRob V30;Incroci e verdi;39.3
+run_2026-11-05_11-47-50_V30.jsonl;ClaudeRob V30;Linea persa;11.9
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Altro;1.4
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Seguilinea;30.8
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Incroci e verdi;5.6
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Ingresso dell'arena;13.9
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Palline;144.9
+run_2026-11-05_12-20-26_V33.jsonl;ClaudeRob V33;Uscita dall'arena;107.3
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Altro;1.5
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Seguilinea;102.6
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Incroci e verdi;38.7
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Linea persa;20.7
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Ingresso dell'arena;38.9
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Interruzioni;13.8
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Palline;140.7
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Uscita dall'arena;136.3
+run_2026-11-05_15-12-32_V34.jsonl;ClaudeRob V34;Ostacolo;0.3
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Altro;1.1
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Seguilinea;80.7
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Incroci e verdi;21.0
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Linea persa;2.6
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Ingresso dell'arena;33.5
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Interruzioni;3.6
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Palline;129.1
+run_2026-11-05_15-52-24_V35.jsonl;ClaudeRob V35;Uscita dall'arena;12.7
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Altro;1.5
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Seguilinea;100.6
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Incroci e verdi;20.6
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Linea persa;5.9
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Ingresso dell'arena;34.9
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Interruzioni;15.7
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Ostacolo;1.7
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Palline;163.0
+run_2026-11-05_16-12-52_V36.jsonl;ClaudeRob V36;Uscita dall'arena;106.3
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Altro;1.7
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Seguilinea;66.8
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Incroci e verdi;3.8
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Ingresso dell'arena;20.2
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Palline;116.5
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Uscita dall'arena;8.8
+run_2026-11-05_17-02-14_V37.jsonl;ClaudeRob V37;Linea persa;16.4
+run_2026-11-05_17-06-23_V37.jsonl;ClaudeRob V37;Altro;0.7
+run_2026-11-05_17-06-23_V37.jsonl;ClaudeRob V37;Seguilinea;5.0
+run_2026-11-05_17-06-23_V37.jsonl;ClaudeRob V37;Incroci e verdi;2.7
+run_2026-11-05_17-06-23_V37.jsonl;ClaudeRob V37;Ingresso dell'arena;16.8
+run_2026-11-05_17-06-23_V37.jsonl;ClaudeRob V37;Palline;8.0
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Altro;0.6
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Seguilinea;20.7
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Incroci e verdi;13.6
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Linea persa;9.2
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Ostacolo;62.4
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Ingresso dell'arena;25.3
+run_2026-11-05_17-07-02_V37.jsonl;ClaudeRob V37;Palline;17.8
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Altro;2.0
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Seguilinea;68.3
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Incroci e verdi;21.2
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Interruzioni;3.8
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Ingresso dell'arena;38.4
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Palline;141.6
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Uscita dall'arena;62.2
+run_2026-11-06_10-09-30_V37.jsonl;ClaudeRob V37;Ostacolo;6.8
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Altro;1.5
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Seguilinea;10.7
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Incroci e verdi;3.4
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Ingresso dell'arena;13.4
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Palline;227.3
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Uscita dall'arena;10.3
+run_2026-11-06_10-15-28_V37.jsonl;ClaudeRob V37;Ostacolo;10.6
+run_2026-11-06_10-48-42_V38.jsonl;ClaudeRob V38;Altro;0.3
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Altro;1.4
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Seguilinea;57.1
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Incroci e verdi;19.0
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Ingresso dell'arena;39.5
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Palline;107.6
+run_2026-11-06_10-48-52_V38.jsonl;ClaudeRob V38;Uscita dall'arena;170.3
+run_2026-11-06_10-55-41_V38.jsonl;ClaudeRob V38;Altro;0.1
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Altro;1.5
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Seguilinea;66.9
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Incroci e verdi;13.0
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Linea persa;4.4
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Ingresso dell'arena;30.0
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Palline;104.5
+run_2026-11-06_10-58-51_V38.jsonl;ClaudeRob V38;Uscita dall'arena;8.2
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Altro;1.5
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Seguilinea;118.4
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Incroci e verdi;20.5
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Linea persa;2.9
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Ingresso dell'arena;55.7
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Interruzioni;14.2
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Palline;136.6
+run_2026-11-09_10-46-10_V40.jsonl;ClaudeRob V40;Uscita dall'arena;65.3
+run_2026-11-09_12-59-07_V41.jsonl;ClaudeRob V41;Altro;0.1
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Altro;1.5
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Seguilinea;110.7
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Incroci e verdi;31.0
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Ingresso dell'arena;17.0
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Interruzioni;3.1
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Linea persa;12.0
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Palline;125.0
+run_2026-11-09_13-00-16_V41.jsonl;ClaudeRob V41;Uscita dall'arena;182.1
+run_2026-11-12_10-08-51_V43.jsonl;ClaudeRob V43;Altro;0.1
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Altro;6.5
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Seguilinea;187.3
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Incroci e verdi;49.8
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Linea persa;9.9
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Ingresso dell'arena;46.5
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Interruzioni;14.6
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Palline;132.2
+run_2026-11-12_10-09-51_V43.jsonl;ClaudeRob V43;Uscita dall'arena;15.5
+run_2026-11-12_10-44-29_V43.jsonl;ClaudeRob V43;Altro;0.3
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Altro;4.4
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Seguilinea;138.1
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Incroci e verdi;28.9
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Ingresso dell'arena;78.9
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Linea persa;7.6
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Interruzioni;6.1
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Palline;129.2
+run_2026-11-12_10-48-12_V43.jsonl;ClaudeRob V43;Uscita dall'arena;174.9
+run_2026-11-12_11-55-04_V45.jsonl;ClaudeRob V45;Altro;0.2
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Altro;2.1
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Seguilinea;122.8
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Incroci e verdi;25.1
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Ingresso dell'arena;19.9
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Linea persa;7.2
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Interruzioni;5.8
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Palline;133.2
+run_2026-11-12_11-56-27_V45.jsonl;ClaudeRob V45;Uscita dall'arena;33.5
+run_2026-11-12_15-56-40_V47.jsonl;ClaudeRob V47;Altro;0.2
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Altro;6.0
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Seguilinea;143.5
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Incroci e verdi;40.0
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Linea persa;37.6
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Ingresso dell'arena;106.3
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Interruzioni;4.2
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Palline;115.6
+run_2026-11-12_15-58-17_V47.jsonl;ClaudeRob V47;Uscita dall'arena;96.5
+run_2026-11-12_17-46-03_V46.jsonl;ClaudeRob V46;Altro;0.3
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Altro;4.0
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Seguilinea;153.0
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Incroci e verdi;32.2
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Ingresso dell'arena;47.6
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Linea persa;9.9
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Interruzioni;9.0
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Palline;219.7
+run_2026-11-12_17-52-45_V46.jsonl;ClaudeRob V46;Uscita dall'arena;34.7
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Altro;5.1
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Seguilinea;154.8
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Incroci e verdi;27.9
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Linea persa;2.1
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Ingresso dell'arena;109.3
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Interruzioni;9.3
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Ostacolo;1.3
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Palline;118.2
+run_2026-11-13_09-54-59_V48.jsonl;ClaudeRob V48;Uscita dall'arena;8.3
+run_2026-11-16_10-16-52_V50.jsonl;ClaudeRob V50;Altro;0.1
+run_2026-11-16_10-30-16_V50.jsonl;ClaudeRob V50;Altro;2.4
+run_2026-11-16_10-30-16_V50.jsonl;ClaudeRob V50;Seguilinea;78.0
+run_2026-11-16_10-30-16_V50.jsonl;ClaudeRob V50;Incroci e verdi;2.2
+run_2026-11-16_10-30-16_V50.jsonl;ClaudeRob V50;Linea persa;26.2
+run_2026-11-16_10-30-16_V50.jsonl;ClaudeRob V50;Ingresso dell'arena;5.0
+run_2026-11-16_10-39-22_V50.jsonl;ClaudeRob V50;Altro;1.0
+run_2026-11-16_10-39-55_V50.jsonl;ClaudeRob V50;Altro;0.2
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Altro;6.8
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Seguilinea;189.8
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Palline;133.7
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Incroci e verdi;28.1
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Linea persa;12.4
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Ingresso dell'arena;27.2
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Interruzioni;6.0
+run_2026-11-16_10-40-07_V50.jsonl;ClaudeRob V50;Uscita dall'arena;102.6
+run_2026-11-16_11-44-25_V51.jsonl;ClaudeRob V51;Altro;0.2
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Altro;6.9
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Seguilinea;66.8
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Linea persa;118.1
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Incroci e verdi;8.0
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Interruzioni;6.1
+run_2026-11-16_11-45-03_V51.jsonl;ClaudeRob V51;Ingresso dell'arena;12.0
+run_2026-11-16_11-59-18_V51.jsonl;ClaudeRob V51;Altro;0.4
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Altro;3.9
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Seguilinea;178.7
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Incroci e verdi;31.6
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Linea persa;5.4
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Ingresso dell'arena;31.6
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Interruzioni;5.6
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Palline;107.1
+run_2026-11-16_12-00-13_V51.jsonl;ClaudeRob V51;Uscita dall'arena;13.9
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Altro;2.6
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Seguilinea;146.1
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Incroci e verdi;21.8
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Linea persa;4.5
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Ingresso dell'arena;19.3
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Interruzioni;2.7
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Palline;106.8
+run_2026-11-16_12-37-41_V52.jsonl;ClaudeRob V52;Uscita dall'arena;16.1
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Altro;3.9
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Seguilinea;165.1
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Incroci e verdi;31.1
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Linea persa;70.6
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Ingresso dell'arena;58.8
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Interruzioni;4.1
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Palline;115.6
+run_2026-11-16_13-17-18_V53.jsonl;ClaudeRob V53;Uscita dall'arena;65.3
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Altro;3.5
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Seguilinea;148.1
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Incroci e verdi;40.0
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Ingresso dell'arena;48.7
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Linea persa;2.5
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Interruzioni;3.5
+run_2026-11-19_11-33-52_V54.jsonl;ClaudeRob V54;Palline;193.0
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Altro;8.2
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Seguilinea;272.1
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Incroci e verdi;31.1
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Linea persa;7.9
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Ingresso dell'arena;48.5
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Ostacolo;1.4
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Interruzioni;1.7
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Palline;183.4
+run_2026-11-23_10-30-31_V56.jsonl;ClaudeRob V56;Uscita dall'arena;89.7
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Altro;6.7
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Seguilinea;274.6
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Incroci e verdi;47.0
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Linea persa;10.0
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Ingresso dell'arena;25.2
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Ostacolo;4.6
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Interruzioni;1.3
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Palline;110.5
+run_2026-11-23_10-58-39_V56.jsonl;ClaudeRob V56;Uscita dall'arena;31.2
+run_2026-11-23_11-08-45_V56.jsonl;ClaudeRob V56;Altro;4.4
+run_2026-11-23_11-08-53_V56.jsonl;ClaudeRob V56;Altro;0.3
+run_2026-11-23_11-08-53_V56.jsonl;ClaudeRob V56;Seguilinea;9.5
+run_2026-11-23_11-08-53_V56.jsonl;ClaudeRob V56;Linea persa;4.6
+run_2026-11-23_11-08-53_V56.jsonl;ClaudeRob V56;Ingresso dell'arena;3.9
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Altro;3.5
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Seguilinea;136.3
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Incroci e verdi;27.3
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Linea persa;40.9
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Ingresso dell'arena;21.3
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Ostacolo;1.6
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Interruzioni;0.7
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Palline;123.2
+run_2026-11-23_12-25-53_V57.jsonl;ClaudeRob V57;Uscita dall'arena;193.0
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Altro;4.5
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Seguilinea;139.8
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Incroci e verdi;29.5
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Linea persa;3.1
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Ingresso dell'arena;19.3
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Ostacolo;1.5
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Interruzioni;1.5
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Palline;167.6
+run_2026-11-23_12-35-58_V57.jsonl;ClaudeRob V57;Uscita dall'arena;99.6
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Altro;5.0
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Seguilinea;165.8
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Incroci e verdi;24.7
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Linea persa;2.5
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Ingresso dell'arena;25.8
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Ostacolo;1.6
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Interruzioni;1.8
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Palline;176.9
+run_2026-11-23_12-45-01_V57.jsonl;ClaudeRob V57;Uscita dall'arena;81.0
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Altro;3.5
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Seguilinea;118.0
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Incroci e verdi;26.0
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Interruzioni;8.1
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Linea persa;4.2
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Ostacolo;0.3
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Ingresso dell'arena;83.9
+run_2026-11-24_11-05-33_V58.jsonl;ClaudeRob V58;Palline;11.0
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Altro;3.8
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Seguilinea;110.8
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Incroci e verdi;21.6
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Interruzioni;3.8
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Ingresso dell'arena;71.1
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Palline;128.9
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Uscita dall'arena;172.5
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Linea persa;13.1
+run_2026-11-26_10-25-24_V58.jsonl;ClaudeRob V58;Ostacolo;1.6
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Altro;1.3
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Seguilinea;72.6
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Incroci e verdi;12.6
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Interruzioni;2.2
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Ingresso dell'arena;22.2
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Linea persa;4.6
+run_2026-11-26_11-03-54_V59.jsonl;ClaudeRob V59;Palline;15.6
+run_2026-11-26_12-41-30_V60.jsonl;ClaudeRob V60;Altro;7.8
+run_2026-11-26_12-41-30_V60.jsonl;ClaudeRob V60;Seguilinea;10.9
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Altro;2.3
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Seguilinea;60.6
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Incroci e verdi;13.9
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Interruzioni;6.7
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Ingresso dell'arena;47.4
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Ostacolo;5.2
+run_2026-11-26_12-53-00_V60.jsonl;ClaudeRob V60;Linea persa;1.4
+run_2026-11-26_12-58-50_V60.jsonl;ClaudeRob V60;Altro;0.9
+run_2026-11-26_12-58-50_V60.jsonl;ClaudeRob V60;Seguilinea;34.1
+run_2026-11-26_12-58-50_V60.jsonl;ClaudeRob V60;Incroci e verdi;8.1
+run_2026-11-26_12-58-50_V60.jsonl;ClaudeRob V60;Interruzioni;1.7
+run_2026-11-26_12-58-50_V60.jsonl;ClaudeRob V60;Ingresso dell'arena;25.8
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Altro;4.6
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Seguilinea;127.6
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Incroci e verdi;37.0
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Interruzioni;6.0
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Linea persa;19.0
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Ingresso dell'arena;22.3
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Ostacolo;52.3
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Palline;117.2
+run_2026-11-26_14-57-07_V61.jsonl;ClaudeRob V61;Uscita dall'arena;88.8
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Altro;1.9
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Seguilinea;77.8
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Incroci e verdi;30.9
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Interruzioni;3.0
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Ingresso dell'arena;46.8
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Ostacolo;72.7
+run_2026-11-26_15-17-57_V61.jsonl;ClaudeRob V61;Linea persa;5.4
+run_2026-11-26_15-23-57_V61.jsonl;ClaudeRob V61;Altro;4.3
+run_2026-11-26_15-24-05_V61.jsonl;ClaudeRob V61;Altro;0.3
+run_2026-11-26_15-24-05_V61.jsonl;ClaudeRob V61;Seguilinea;4.6
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Altro;4.6
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Seguilinea;129.8
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Incroci e verdi;27.5
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Ingresso dell'arena;34.6
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Interruzioni;1.1
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Linea persa;20.9
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Ostacolo;51.5
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Palline;188.6
+run_2026-11-26_15-29-06_V61.jsonl;ClaudeRob V61;Uscita dall'arena;48.3
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Altro;2.5
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Seguilinea;102.8
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Incroci e verdi;31.9
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Interruzioni;2.6
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Ingresso dell'arena;19.8
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Ostacolo;56.6
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Linea persa;47.4
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Palline;133.8
+run_2026-11-26_15-39-44_V61.jsonl;ClaudeRob V61;Uscita dall'arena;79.3
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Altro;4.3
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Seguilinea;102.0
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Incroci e verdi;33.7
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Interruzioni;5.9
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Linea persa;16.5
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Ostacolo;55.5
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;18.7
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Palline;125.8
+run_2026-11-26_16-28-53_V62.jsonl;ClaudeRob V62;Uscita dall'arena;94.2
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Altro;1.4
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Seguilinea;54.5
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Incroci e verdi;18.5
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Interruzioni;2.6
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;42.1
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Ostacolo;51.4
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Linea persa;5.3
+run_2026-11-26_16-39-11_V62.jsonl;ClaudeRob V62;Palline;10.8
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Altro;2.4
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Seguilinea;90.7
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Incroci e verdi;24.5
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Interruzioni;2.1
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;21.9
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Linea persa;8.1
+run_2026-11-26_16-45-50_V62.jsonl;ClaudeRob V62;Ostacolo;18.5
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Altro;3.7
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Seguilinea;100.1
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Incroci e verdi;28.2
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Interruzioni;2.1
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;21.9
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Ostacolo;69.5
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Linea persa;19.1
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Palline;129.3
+run_2026-11-27_11-19-02_V62.jsonl;ClaudeRob V62;Uscita dall'arena;98.2
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Altro;3.1
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Seguilinea;68.0
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Incroci e verdi;19.1
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Interruzioni;4.4
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;25.2
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Ostacolo;46.3
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Linea persa;16.8
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Palline;147.9
+run_2026-11-27_11-28-48_V62.jsonl;ClaudeRob V62;Uscita dall'arena;129.5
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Altro;1.8
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Seguilinea;47.5
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Incroci e verdi;15.6
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Interruzioni;1.1
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;29.2
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Ostacolo;64.6
+run_2026-11-27_11-38-51_V62.jsonl;ClaudeRob V62;Linea persa;0.9
+run_2026-12-01_11-02-08_V62.jsonl;ClaudeRob V62;Altro;0.3
+run_2026-12-01_11-02-08_V62.jsonl;ClaudeRob V62;Seguilinea;12.2
+run_2026-12-01_11-02-08_V62.jsonl;ClaudeRob V62;Ingresso dell'arena;2.3
+run_2026-12-01_11-02-08_V62.jsonl;ClaudeRob V62;Incroci e verdi;0.1
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Altro;0.2
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Seguilinea;18.1
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Ingresso dell'arena;6.0
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Incroci e verdi;24.2
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Linea persa;24.6
+run_2026-12-01_11-15-48_V63.jsonl;ClaudeRob V63;Ostacolo;11.7
+run_2026-12-01_11-18-10_V63.jsonl;ClaudeRob V63;Altro;0.3
+run_2026-12-01_11-18-10_V63.jsonl;ClaudeRob V63;Seguilinea;17.1
+run_2026-12-01_11-18-10_V63.jsonl;ClaudeRob V63;Incroci e verdi;2.2
+run_2026-12-01_11-18-10_V63.jsonl;ClaudeRob V63;Interruzioni;4.2
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Altro;1.1
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Seguilinea;47.2
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Incroci e verdi;7.5
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Interruzioni;7.3
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Ingresso dell'arena;15.7
+run_2026-12-01_11-19-45_V63.jsonl;ClaudeRob V63;Linea persa;2.4
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Altro;3.1
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Seguilinea;84.5
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Incroci e verdi;7.3
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Ingresso dell'arena;36.8
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Interruzioni;4.7
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Linea persa;1.0
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Ostacolo;23.9
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Palline;205.2
+run_2026-12-01_11-24-47_V63.jsonl;ClaudeRob V63;Uscita dall'arena;89.1
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Altro;4.8
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Seguilinea;77.3
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Incroci e verdi;7.7
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Interruzioni;6.7
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Ingresso dell'arena;34.0
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Ostacolo;6.2
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Palline;110.1
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Uscita dall'arena;171.1
+run_2026-12-01_11-35-23_V63.jsonl;ClaudeRob V63;Linea persa;26.3
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Altro;3.4
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Seguilinea;103.5
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Incroci e verdi;11.6
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Interruzioni;4.8
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;26.5
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Ostacolo;38.1
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Linea persa;3.6
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Palline;126.6
+run_2026-12-03_10-00-39_V64.jsonl;ClaudeRob V64;Uscita dall'arena;62.3
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Altro;0.2
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Seguilinea;16.0
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Incroci e verdi;4.5
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Linea persa;9.4
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;3.4
+run_2026-12-03_12-51-06_V64.jsonl;ClaudeRob V64;Interruzioni;0.6
+run_2026-12-03_13-25-49_V64.jsonl;ClaudeRob V64;Altro;0.3
+run_2026-12-03_13-25-49_V64.jsonl;ClaudeRob V64;Seguilinea;4.2
+run_2026-12-03_13-25-49_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;24.3
+run_2026-12-03_16-34-31_V64.jsonl;ClaudeRob V64;Altro;0.3
+run_2026-12-03_16-34-31_V64.jsonl;ClaudeRob V64;Seguilinea;25.4
+run_2026-12-03_16-34-31_V64.jsonl;ClaudeRob V64;Incroci e verdi;7.9
+run_2026-12-03_16-34-31_V64.jsonl;ClaudeRob V64;Linea persa;8.7
+run_2026-12-03_16-34-31_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;4.2
+run_2026-12-04_09-26-02_V64.jsonl;ClaudeRob V64;Altro;0.6
+run_2026-12-04_09-26-02_V64.jsonl;ClaudeRob V64;Seguilinea;8.5
+run_2026-12-04_09-26-02_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;13.2
+run_2026-12-04_09-26-02_V64.jsonl;ClaudeRob V64;Palline;4.2
+run_2026-12-04_09-26-59_V64.jsonl;ClaudeRob V64;Altro;0.3
+run_2026-12-04_09-26-59_V64.jsonl;ClaudeRob V64;Seguilinea;6.0
+run_2026-12-04_09-26-59_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;26.2
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Altro;4.9
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Seguilinea;119.2
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Incroci e verdi;19.1
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Interruzioni;4.5
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Linea persa;4.5
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;25.7
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Ostacolo;64.3
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Palline;133.4
+run_2026-12-04_10-16-02_V64.jsonl;ClaudeRob V64;Uscita dall'arena;125.3
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Altro;1.0
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Seguilinea;47.0
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Incroci e verdi;6.4
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;22.9
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Interruzioni;0.7
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Ostacolo;21.2
+run_2026-12-10_10-07-57_V64.jsonl;ClaudeRob V64;Linea persa;2.1
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Altro;4.8
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Seguilinea;108.0
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Incroci e verdi;6.4
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Interruzioni;2.2
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;38.7
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Ostacolo;79.4
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Linea persa;15.4
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Palline;127.3
+run_2026-12-10_10-20-45_V64.jsonl;ClaudeRob V64;Uscita dall'arena;124.0
+run_2026-12-10_10-31-36_V64.jsonl;ClaudeRob V64;Altro;7.7
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Altro;1.0
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Seguilinea;18.0
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Linea persa;0.9
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Interruzioni;3.3
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Ostacolo;18.3
+run_2026-12-10_10-31-44_V64.jsonl;ClaudeRob V64;Incroci e verdi;0.3
+run_2026-12-10_11-08-14_V64.jsonl;ClaudeRob V64;Altro;6.9
+run_2026-12-10_11-08-22_V64.jsonl;ClaudeRob V64;Altro;0.6
+run_2026-12-10_11-08-22_V64.jsonl;ClaudeRob V64;Seguilinea;10.2
+run_2026-12-10_11-08-22_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;33.7
+run_2026-12-10_11-08-22_V64.jsonl;ClaudeRob V64;Incroci e verdi;0.1
+run_2026-12-10_11-08-22_V64.jsonl;ClaudeRob V64;Palline;2.9
+run_2026-12-10_11-09-00_V64.jsonl;ClaudeRob V64;Altro;7.0
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Altro;2.4
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Seguilinea;74.9
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Incroci e verdi;6.6
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;13.3
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Interruzioni;1.6
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Ostacolo;44.2
+run_2026-12-10_11-09-08_V64.jsonl;ClaudeRob V64;Linea persa;24.2
+run_2026-12-10_12-08-12_V64.jsonl;ClaudeRob V64;Altro;7.6
+run_2026-12-10_12-08-35_V64.jsonl;ClaudeRob V64;Altro;8.2
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Altro;5.6
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Seguilinea;131.8
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Incroci e verdi;17.6
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Ingresso dell'arena;35.6
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Interruzioni;2.9
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Ostacolo;49.9
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Linea persa;4.5
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Palline;140.3
+run_2026-12-10_12-09-58_V64.jsonl;ClaudeRob V64;Uscita dall'arena;145.9
+run_2026-12-11_09-43-41_V70.jsonl;ClaudeRob V70;Altro;2.1
+run_2026-12-11_09-43-41_V70.jsonl;ClaudeRob V70;Seguilinea;44.8
+run_2026-12-11_09-43-41_V70.jsonl;ClaudeRob V70;Incroci e verdi;4.4
+run_2026-12-11_09-43-41_V70.jsonl;ClaudeRob V70;Ingresso dell'arena;22.0
+run_2026-12-11_09-43-41_V70.jsonl;ClaudeRob V70;Palline;23.5
+run_2026-12-11_10-12-18_V70.jsonl;ClaudeRob V70;Altro;0.3
+run_2026-12-11_10-12-18_V70.jsonl;ClaudeRob V70;Seguilinea;6.6
+run_2026-12-11_10-12-18_V70.jsonl;ClaudeRob V70;Ingresso dell'arena;19.3
+run_2026-12-11_10-37-41_V71.jsonl;ClaudeRob V71;Altro;0.3
+run_2026-12-11_10-37-41_V71.jsonl;ClaudeRob V71;Seguilinea;8.0
+run_2026-12-11_10-37-41_V71.jsonl;ClaudeRob V71;Linea persa;9.3
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Altro;4.2
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Seguilinea;93.6
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Incroci e verdi;4.1
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Ingresso dell'arena;6.3
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Interruzioni;5.8
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Linea persa;1.3
+run_2026-12-11_10-47-11_V71.jsonl;ClaudeRob V71;Ostacolo;22.1
+run_2026-12-11_11-40-11_V71.jsonl;ClaudeRob V71;Altro;0.3
+run_2026-12-11_11-40-11_V71.jsonl;ClaudeRob V71;Seguilinea;9.1
+run_2026-12-11_11-40-11_V71.jsonl;ClaudeRob V71;Linea persa;22.2
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Altro;1.7
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Seguilinea;147.5
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Incroci e verdi;20.1
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Interruzioni;6.7
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Ostacolo;64.9
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Ingresso dell'arena;4.8
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Linea persa;7.1
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Palline;94.2
+run_2026-12-14_12-14-41_V72.jsonl;ClaudeRob V72;Uscita dall'arena;37.1
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Altro;6.9
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Seguilinea;132.1
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Incroci e verdi;13.7
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Interruzioni;2.3
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Ostacolo;64.3
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Ingresso dell'arena;15.0
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Palline;29.7
+run_2026-12-14_12-47-48_V71.jsonl;ClaudeRob V71;Linea persa;1.6
+run_2026-12-15_08-39-15_V72.jsonl;ClaudeRob V72;Altro;0.3
+run_2026-12-15_08-39-15_V72.jsonl;ClaudeRob V72;Seguilinea;17.9
+run_2026-12-15_08-39-15_V72.jsonl;ClaudeRob V72;Ostacolo;2.0
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Altro;3.5
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Seguilinea;98.9
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Incroci e verdi;31.1
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Interruzioni;0.4
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Ostacolo;54.8
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Linea persa;85.6
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Ingresso dell'arena;19.3
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Palline;152.3
+run_2026-12-15_08-48-01_V72.jsonl;ClaudeRob V72;Uscita dall'arena;146.1
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Altro;6.4
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Seguilinea;58.5
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Incroci e verdi;10.7
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Linea persa;19.4
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Ingresso dell'arena;16.1
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Palline;13.0
+run_2026-12-15_09-06-08_V72.jsonl;ClaudeRob V72;Ostacolo;26.7
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Altro;7.1
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Seguilinea;102.1
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Incroci e verdi;32.0
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Linea persa;31.6
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Ostacolo;70.8
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Interruzioni;2.3
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Ingresso dell'arena;64.4
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Palline;186.3
+run_2026-12-18_09-13-35_V72.1.jsonl;ClaudeRob V72.1;Uscita dall'arena;101.4

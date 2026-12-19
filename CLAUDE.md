@@ -590,6 +590,20 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
 
+## Tutte le scatole nere insieme (19/12)
+- Il prof ha mandato lo zip di `~/OneDrive/ScatolaNera` (161 file): in `ScatoleNere/` ora **173** scatole nere (117 nuove + 15 che su
+  GitHub erano tagliate: quelle dello zip le contengono dall'inizio). `Strumenti_prove_Claude/analizza_tutte_le_scatole.py` (21 s) →
+  `docs/Analisi_scatole_nere/` (`RAPPORTO.md`, `gare.csv`, `lop.csv`, `tempi_fasi.csv`, `momenti.csv`, `taratura.json`, `foto.json`, grafici).
+  LoP vere = "LoP n: si riparte dopo >= 2 s" (663 STOP finti 11-14/12, sketch V5); prima del 12/11 le LoP non si contano.
+- Trovato: **laser davanti a 0 nel 16-53% del tempo dal 10/12** (sinistro 18-78%), prima 0%: lo sketch V4-V6 (`leggiLaser`) manda 0 se
+  `range_status != RangeValid`; prima dello 0 il laser leggeva 25-100 cm → proposta sketch V7 (ultima misura buona per 0,3 s).
+  **Rotazione sul posto più lenta a destra** in tutte le gare: vel 47 34/42 gradi/s (destra/sinistra), vel 68 44/58 (servo o neutro).
+  Zona morta: vel 68 sterzo 45 = 0 gradi/s, 50 = 11. Avanti: vel 47 ≈ 10 cm/s, 68 ≈ 13. Tempo: palline 28%, seguilinea 28%, **uscita 17%**
+  (mediana 84 s; nov 65, dic 146), ingresso 9%. LoP vere dal 12/11 (233): incroci e verdi 33% (57 circa 5 s dopo una svolta al verde),
+  linea persa/interruzioni 22%, ingresso 18%, ostacolo 9%. Incrocio senza verde 14,8 ogni 10 min dal 14/12 (→ FIX 188). Con la lente Wide
+  Dx/Sx nell'1,2% delle miniature (prima 3,5-3,7%): da controllare. 3 false linee rosse (16/11, 14/12, 15/12) → rossa solo dopo l'uscita.
+  `batt_v` sempre vuoto (batteria non misurata). 69% dei campioni con lo switch spento. Miniature 176 x 104 (linea 46k, arena 25k).
+
 ## Confronto con i campioni (18/12)
 - `docs/Confronto_con_i_campioni.md`: Overengineering² (campioni del mondo 2024, codice e documenti su GitHub). Punteggi
   Eindhoven 2024: ErodotoTeam 8° su 32 in pista ma 15° finale perché Engineering Journal, Poster e TDP = 0 (pesi 2024: 70% gare,

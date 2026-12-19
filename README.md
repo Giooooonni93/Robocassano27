@@ -217,6 +217,7 @@ vuole imparare a costruire un robot a camera. Il robot e le idee sono della squa
 | Cartella | Cosa c'è |
 |---|---|
 | [`docs/TDP_2027/`](docs/TDP_2027/LEGGIMI.md) | **il Team Description Paper 2027** (Word + PDF), compilato sul modello ufficiale; in giallo i dati da completare |
+| [`docs/Analisi_scatole_nere/`](docs/Analisi_scatole_nere/RAPPORTO.md) | **tutte le scatole nere insieme** (173, 21/10-18/12): dove va il tempo, dove si perdono le LoP, salute dei sensori, misure vere per il simulatore; si rifà con `Strumenti_prove_Claude/analizza_tutte_le_scatole.py` |
 | [`docs/Confronto_con_i_campioni.md`](docs/Confronto_con_i_campioni.md) | **stiamo lavorando nel modo giusto?** Confronto con i campioni del mondo 2024 (Overengineering²): metodo, linea, arena, alimentazione, documenti |
 | [`SCHEMA_DEL_SISTEMA.md`](SCHEMA_DEL_SISTEMA.md) | **il sistema tutto insieme, in 7 diagrammi**: pezzi e collegamenti, programma sul Raspberry, la gara fase per fase, i 4 YOLO, come si addestra YOLO, il giro della squadra |
 | [`ClaudeRob_V72.2/`](ClaudeRob_V72.2/) | il codice del robot (ultima versione). Sul Raspberry parte da solo con l'ultima versione copiata |
