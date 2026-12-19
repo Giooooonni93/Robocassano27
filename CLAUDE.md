@@ -471,6 +471,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 - Il prof: l'ingresso "funziona sempre" (dalla V37), ma "usciva in retromarcia" (9/11). La V41 **non è ancora stata provata**.
 
 ## Aperto / da fare
+- **Zeri finti dei laser (deciso col prof il 19/12)**: niente sketch V7 (ricaricare la Nano = smontare il robot). Si corregge nel programma
+  del Raspberry, in una versione nuova DOPO la prova della V72.2 sul robot: con l'Arduino vivo, un laser a 0 che 0,3 s prima leggeva una
+  distanza buona tiene quella distanza; uno 0 più lungo passa come adesso (laser morto, Arduino staccato); interruttore nel BIOS. Prova sulle
+  scatole nere vere del 10-18/12 (`docs/Analisi_scatole_nere/`) e nel simulatore; dentro anche l'analisi della scatola nera della V72.2.
 - **V72.2 sul robot**: impronta `b4be36d41fecb169`. Gli "Incrocio senza verde" devono essere pochi e con correzioni piccole; allo scarico
   eventuale "Il triangolo è ancora lontano: non lascio la pallina". Se peggio: `INCROCIO_MASCHERA_ROBOT`, `SCARICO_LASER_FILTRATO` SPENTI dal BIOS.
   Se la camera linea viene spostata, ricontrollare `INCROCIO_ZONA_ROBOT` (con `prova_incroci_bordo.py` su una scatola nera nuova).
