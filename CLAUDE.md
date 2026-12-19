@@ -531,6 +531,10 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   YOLO11n 224 x 224; `LEGGIMI.md` con classi, md5 e come ricopiarli). Per riaddestrarli servono dal PC di D'Agostino i `best.pt`
   (`C:\Users\gbdag\ResNet50\runs\detect\train10/train/train15/train11\weights\`) e i dataset (`yolo_IA\datasets\crociinroaugm7`,
   `PalleColFakeAugm3`, `triinexaugx5`, `ArenaInOut5`), oppure foto nuove con `SALVA_FOTO`. Il prof vuole che Claude migliori YOLO (18/12).
+- **.pt ricostruiti** (19/12): `YOLO/strumenti/ricostruisci_pt.py` rimette i pesi dei NCNN di gara in uno YOLO11n (testa Detect esportata
+  livello per livello: cv2[i], cv3[i]; BatchNorm neutra) → `Modelli_YOLO/pt_ricostruiti/` (Cross3, PalCol3, TrianFull3, Exit3). Cross3: stessa
+  classe del NCNN su 2.013/2.013 foto; gli altri 1.721/1.722 foto arena. Da qui si riaddestra con le foto di dicembre (SALVA_FOTO dal robot).
+  Chiesti comunque a D'Agostino (WhatsApp del prof, 19/12) i `best.pt` originali e i 4 dataset (`train10/train/train15/train11`).
 - **Laboratorio YOLO** (`YOLO/`, 18/12): `strumenti/yolo_ncnn.py` fa girare i modelli NCNN senza robot (`pip install ncnn`; usare
   `ncnn.Mat.from_pixels`, non `ncnn.Mat(numpy)` che dà risposte sbagliate). Cross3 sul dataset vecchio (`YOLO/dati/incroci_vecchi`, 3.670
   foto dalla cartella "RETEIA Robot" del prof: Dx/Sx/Fr prima dell'incrocio, FDx/FSx/FFr dopo) vede il verde 98-100%; sulle foto vere delle

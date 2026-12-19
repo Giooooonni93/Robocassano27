@@ -9,6 +9,7 @@ serve per fare meglio in fondo, "Il lavoro del 18/12".
 
 | Cartella | Cosa c'è |
 |---|---|
+| `strumenti/ricostruisci_pt.py` | ricostruisce il `.pt` di un modello di gara dalla sua cartella NCNN (19/12: i 4 modelli in `Modelli_YOLO/pt_ricostruiti/`, uguali a quelli di gara sulle foto vere): da lì si riaddestra con foto nuove |
 | `strumenti/leggi_pt.py` | legge data, classi, dataset e risultati scritti dentro un modello `.pt`, senza installare torch (19/12: i 38 modelli della cartella pi, in `risultati/modelli_del_raspberry.md`) |
 | `strumenti/yolo_ncnn.py` | fa girare un modello del robot (cartella `best_ncnn_model_*`) su qualsiasi computer: `pip install ncnn opencv-python numpy pyyaml` |
 | `strumenti/misura_dataset.py` | misura un modello della linea sul dataset degli incroci (Dx, Sx, Fr da seguire; FDx, FSx, FFr da ignorare) |

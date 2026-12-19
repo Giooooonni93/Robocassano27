@@ -33,8 +33,16 @@ d6f51e24af38390c254116ca582765e3  best_ncnn_model_TrianFull3/model.ncnn.bin
 90276a70210d9ed745bbaaace4d98bac  best_ncnn_model_Exit3/model.ncnn.bin
 ```
 
+## I .pt ricostruiti (19/12)
+In `pt_ricostruiti/` ci sono i 4 modelli di gara in formato PyTorch (`Cross3_ricostruito.pt`, `PalCol3_…`, `TrianFull3_…`,
+`Exit3_…`, 5,4 MB l'uno), ricostruiti dai pesi del NCNN con `YOLO/strumenti/ricostruisci_pt.py`. Rispondono come quelli di gara:
+Cross3 dà la stessa classe su 2.013 foto su 2.013 (le foto di dicembre etichettate); gli altri tre su 1.722 foto della camera arena
+1.721 uguali (l'altra è un pareggio tra due riquadri). Si usano come un `best.pt`: `YOLO("pt_ricostruiti/Cross3_ricostruito.pt")`
+per provarli e per **riaddestrarli con foto nuove partendo da loro** (non da zero). Differenze col `best.pt` originale di D'Agostino:
+la BatchNorm è "neutra" (i pesi sono quelli fusi del NCNN) e mancano i dati dell'addestramento (epoche, ottimizzatore, risultati).
+
 ## Per migliorarli
-Il formato NCNN serve solo a **usare** i modelli, non a **riaddestrarli**. Per riaddestrarli servono, dal PC di D'Agostino
+Il formato NCNN serve solo a **usare** i modelli; per riaddestrarli ci sono i `.pt` ricostruiti qui sopra. Restano utili, dal PC di D'Agostino
 (`C:\Users\gbdag\`): i pesi `ResNet50\runs\detect\train10`, `train`, `train15`, `train11` (cartella `weights\best.pt`) e i dataset
 `yolo_IA\datasets\crociinroaugm7`, `PalleColFakeAugm3`, `triinexaugx5`, `ArenaInOut5` (immagini, etichette e `data.yaml`).
 In alternativa si parte da foto nuove della nostra pista (`SALVA_FOTO` acceso dal BIOS: il robot salva le immagini 224 x 224 che dà a YOLO).
