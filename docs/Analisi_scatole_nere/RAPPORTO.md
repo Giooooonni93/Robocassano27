@@ -124,9 +124,9 @@ Per ogni LoP ho guardato la fase e l'ultimo evento importante nei 15 s prima.
 Dal 14/12 gli **"incrocio senza verde"** sono saliti a **14,8 ogni 10 minuti**: prima erano 3-5. È proprio quello che
 corregge la V72.2 (FIX 188, il bordo del robot preso per un braccio dell'incrocio).
 
-Da controllare: con la lente Wide (dal 03/12) YOLO vede i verdi **3 volte meno spesso**. Dx/Sx sono il 3,5-3,7% delle
-foto prima e l'1,2% dopo. Può dipendere anche dai pezzi di pista provati a dicembre. Il laboratorio YOLO deve guardare
-le foto con la lente Wide e vedere se ci sono verdi che Cross3 non vede.
+Con la lente Wide (dal 03/12) YOLO dice "verde" 3 volte meno spesso: Dx/Sx sono il 3,5-3,7% delle foto prima e l'1,2% dopo.
+**Controllato il 19/12** sulle foto 224 x 224 di `SALVA_FOTO` (`YOLO/risultati/foto_di_salva_foto.md`): dal 03/12 nessun verde
+visibile che YOLO non abbia detto. Nelle prove di dicembre c'erano meno incroci; il "verde" in basso nelle foto è il bordo del robot.
 
 ![problemi](grafici/problemi_nov_dic.png)
 
@@ -161,7 +161,7 @@ Su 31 "Linea ROSSA: arrivo!", 3 sono false:
 **Strumenti per lavorare meglio:**
 - **Simulatore tarato** (Simulatore V33): asimmetria destra/sinistra, zona morta, laser che dà 0 come quello vero, Arduino che tace come nelle scatole nere. Così le prove nel simulatore assomigliano di più al robot.
 - **Prove sulle foto vere**: per ogni problema ricorrente, una prova come `prova_incroci_bordo.py` che fa girare le funzioni vere sulle miniature di `momenti.csv`. Ogni versione nuova si confronta su centinaia di casi veri, non su uno.
-- **YOLO**: le miniature (176 x 104) sono troppo piccole per addestrare, ma vanno bene per controllare i modelli e trovare gli errori: verdi persi con la Wide, 285 falsi argento, 3 false rosse, uscita mai riconosciuta. Per addestrare servono le foto grandi (`SALVA_FOTO`).
+- **YOLO**: le miniature (176 x 104) sono troppo piccole per addestrare, ma vanno bene per controllare i modelli e trovare gli errori: 285 falsi argento, 3 false rosse. Per addestrare servono le foto grandi (`SALVA_FOTO`): vedi `YOLO/risultati/foto_di_salva_foto.md`.
 - **Dopo ogni giornata di prove**: scatole nere in `ScatoleNere/`, poi lo script, così il confronto con le giornate prima è pronto. Anche Shuri potrebbe lanciarlo la sera (le sue istruzioni le decidi tu).
 - **Documenti di gara**: questi numeri sono la parte "prove e controllo di qualità" del TDP e dell'Engineering Journal (173 prove, 6,9 ore).
 
