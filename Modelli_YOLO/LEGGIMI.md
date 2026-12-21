@@ -33,6 +33,12 @@ d6f51e24af38390c254116ca582765e3  best_ncnn_model_TrianFull3/model.ncnn.bin
 90276a70210d9ed745bbaaace4d98bac  best_ncnn_model_Exit3/model.ncnn.bin
 ```
 
+## Lo zip di D'Agostino (21/12, "IALevel3")
+D'Agostino ha mandato 4 cartelle NCNN (niente `.pt`, niente dataset). Cross3, PalCol3 ed Exit3 sono **identiche byte per byte** a
+quelle qui (stesso md5 del `.bin`). La quarta è **Trian3** (11/03/2026, dataset `TriangoliUsciteCol2`, classi Ex, Ro, Ve, md5 `.bin`
+2211b44d147f): la sorella più vecchia di TrianFull3, senza la classe In (ingresso). Su 800 foto della camera arena le due danno la
+stessa risposta nel 96% dei casi; dove l'ingresso c'è, Trian3 lo chiama "Ex" (uscita). Sul robot resta **TrianFull3**.
+
 ## I .pt ricostruiti (19/12)
 In `pt_ricostruiti/` ci sono i 4 modelli di gara in formato PyTorch (`Cross3_ricostruito.pt`, `PalCol3_…`, `TrianFull3_…`,
 `Exit3_…`, 5,4 MB l'uno), ricostruiti dai pesi del NCNN con `YOLO/strumenti/ricostruisci_pt.py`. Rispondono come quelli di gara:
