@@ -604,6 +604,12 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
 
+## Revisione del progetto (22/12): leggere prima di proporre lavoro nuovo
+- `docs/REVISIONE_PROGETTO.md`. Gare lunghe (>= 250 s) arrivate: 17 su 22 dal 12 al 26/11, **1 su 12 dal 27/11**; entro 8 minuti 6 su 34; mai senza
+  LoP. Pista, lente, Nano e programma cambiati insieme: causa non separabile. Il simulatore non lo prevede (arriva sempre).
+- Proposto al prof, DA DECIDERE: niente versioni nuove prima di 5 gare intere con la V72.2; una modifica alla volta; leggere il regolamento 2027
+  (IA, mentor); correggere il TDP (dice "programmed by five students" e Claude solo per analisi e prove: non è esatto).
+
 ## Tutte le scatole nere insieme (19/12)
 - Il prof ha mandato lo zip di `~/OneDrive/ScatolaNera` (161 file): in `ScatoleNere/` ora **173** scatole nere (117 nuove + 15 che su
   GitHub erano tagliate: quelle dello zip le contengono dall'inizio). `Strumenti_prove_Claude/analizza_tutte_le_scatole.py` (21 s) →
