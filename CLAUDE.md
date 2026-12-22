@@ -475,6 +475,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   del Raspberry, in una versione nuova DOPO la prova della V72.2 sul robot: con l'Arduino vivo, un laser a 0 che 0,3 s prima leggeva una
   distanza buona tiene quella distanza; uno 0 più lungo passa come adesso (laser morto, Arduino staccato); interruttore nel BIOS. Prova sulle
   scatole nere vere del 10-18/12 (`docs/Analisi_scatole_nere/`) e nel simulatore; dentro anche l'analisi della scatola nera della V72.2.
+  **Ricontrollato il 22/12** (`Strumenti_prove_Claude/misura_zeri_laser.py`, scatole nere 15 e 18/12): tenere la distanza per 0,3 s toglie solo
+  il 29% degli zeri del laser davanti (40% sinistro), per 1 s il 55% (73%); alla ripresa la distanza tenuta è sbagliata di oltre 31 cm 1 volta su
+  10. Quindi è solo una pezza: la distanza persa non si ricostruisce. In più `FrontaleFiltrato` conta lo 0 come LONTANO (150 cm). Che la causa sia
+  `range_status` è probabile, non provato. DA DECIDERE col prof: sketch V7 che manda anche il codice di stato (così la scatola nera lo prova),
+  caricato staccando il cavo USB della Nano dal lato del Raspberry, senza smontare (da verificare sul robot); se no la pezza nel Raspberry.
 - **V72.2 sul robot**: impronta `b4be36d41fecb169`. Gli "Incrocio senza verde" devono essere pochi e con correzioni piccole; allo scarico
   eventuale "Il triangolo è ancora lontano: non lascio la pallina". Se peggio: `INCROCIO_MASCHERA_ROBOT`, `SCARICO_LASER_FILTRATO` SPENTI dal BIOS.
   Se la camera linea viene spostata, ricontrollare `INCROCIO_ZONA_ROBOT` (con `prova_incroci_bordo.py` su una scatola nera nuova).
