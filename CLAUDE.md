@@ -475,6 +475,11 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
   del Raspberry, in una versione nuova DOPO la prova della V72.2 sul robot: con l'Arduino vivo, un laser a 0 che 0,3 s prima leggeva una
   distanza buona tiene quella distanza; uno 0 più lungo passa come adesso (laser morto, Arduino staccato); interruttore nel BIOS. Prova sulle
   scatole nere vere del 10-18/12 (`docs/Analisi_scatole_nere/`) e nel simulatore; dentro anche l'analisi della scatola nera della V72.2.
+  **Ricontrollato il 22/12** (`Strumenti_prove_Claude/misura_zeri_laser.py`, scatole nere 15 e 18/12): tenere la distanza per 0,3 s toglie solo
+  il 29% degli zeri del laser davanti (40% sinistro), per 1 s il 55% (73%); alla ripresa la distanza tenuta è sbagliata di oltre 31 cm 1 volta su
+  10. Quindi è solo una pezza: la distanza persa non si ricostruisce. In più `FrontaleFiltrato` conta lo 0 come LONTANO (150 cm). Che la causa sia
+  `range_status` è probabile, non provato. DA DECIDERE col prof: sketch V7 che manda anche il codice di stato (così la scatola nera lo prova),
+  caricato staccando il cavo USB della Nano dal lato del Raspberry, senza smontare (da verificare sul robot); se no la pezza nel Raspberry.
 - **V72.2 sul robot**: impronta `b4be36d41fecb169`. Gli "Incrocio senza verde" devono essere pochi e con correzioni piccole; allo scarico
   eventuale "Il triangolo è ancora lontano: non lascio la pallina". Se peggio: `INCROCIO_MASCHERA_ROBOT`, `SCARICO_LASER_FILTRATO` SPENTI dal BIOS.
   Se la camera linea viene spostata, ricontrollare `INCROCIO_ZONA_ROBOT` (con `prova_incroci_bordo.py` su una scatola nera nuova).
@@ -598,6 +603,12 @@ Va messo nella cartella `02_Robotica` sul Mac: Claude Code legge da solo un file
 9. Dal simulatore V32: nel tunnel, se il robot entra storto, il cono del laser davanti vede la parete e la V41 la prende per un
    ostacolo (1 prova su 6). Da guardare sul robot vero e, se serve, una versione nuova (es. niente ostacolo con le due pareti
    laterali a meno di 10 cm).
+
+## Revisione del progetto (22/12): leggere prima di proporre lavoro nuovo
+- `docs/REVISIONE_PROGETTO.md`. Gare lunghe (>= 250 s) arrivate: 17 su 22 dal 12 al 26/11, **1 su 12 dal 27/11**; entro 8 minuti 6 su 34; mai senza
+  LoP. Pista, lente, Nano e programma cambiati insieme: causa non separabile. Il simulatore non lo prevede (arriva sempre).
+- Proposto al prof, DA DECIDERE: niente versioni nuove prima di 5 gare intere con la V72.2; una modifica alla volta; leggere il regolamento 2027
+  (IA, mentor); correggere il TDP (dice "programmed by five students" e Claude solo per analisi e prove: non è esatto).
 
 ## Tutte le scatole nere insieme (19/12)
 - Il prof ha mandato lo zip di `~/OneDrive/ScatolaNera` (161 file): in `ScatoleNere/` ora **173** scatole nere (117 nuove + 15 che su

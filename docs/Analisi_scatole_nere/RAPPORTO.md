@@ -43,6 +43,18 @@ Il programma del robot prende quello 0 per "muro a 0 cm" o per "niente davanti".
 solo per il laser morto (`LASER_FERMO_MS`). Il codice del robot non cambia. Il laser sinistro va anche controllato
 (cavo o morsetto: arriva fino al 78% di zeri).
 
+**Ricontrollato il 22/12** (`Strumenti_prove_Claude/misura_zeri_laser.py`, gare del 15 e 18/12). Tenere l'ultima distanza buona nel
+programma del Raspberry serve meno di quanto pensavamo:
+
+| Distanza tenuta per | Zeri tolti, laser davanti | Zeri tolti, laser sinistro |
+|---|---|---|
+| 0,3 s | 29% | 40% |
+| 0,5 s | 41% | 56% |
+| 1 s | 55% | 73% |
+
+Più a lungo si tiene, più si sbaglia, perché il robot intanto si muove. Il rimedio vero è nello sketch. Che la causa sia
+`range_status` è molto probabile ma non provato: lo sketch V7 dovrebbe mandare anche il codice di stato, così la scatola nera lo dice.
+
 ## 2. Il robot gira più piano verso destra (in tutte le gare)
 
 Rotazione sul posto misurata col giroscopio, mediana di centinaia di rotazioni:
